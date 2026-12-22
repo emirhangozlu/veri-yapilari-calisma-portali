@@ -7,12 +7,11 @@ import {
   EyeOff,
   FileQuestion,
   Info,
-  Sparkles,
   Star,
   Trash2,
   X,
 } from 'lucide-react';
-import { ExamQuestion, PredictedQuestion, TableData, TopicData } from '../types';
+import { ExamQuestion, TableData, TopicData } from '../types';
 import { getTopicTheme } from '../utils/topicThemes';
 import { CodeBlock } from './CodeBlock';
 import { ImageLightbox } from './ImageLightbox';
@@ -27,23 +26,14 @@ interface StarredQuestionsModalProps {
   onClose: () => void;
 }
 
-type StarredItem =
-  | {
-      kind: 'exam';
-      id: string;
-      topicId: string;
-      topicNumber: string;
-      topicShortTitle: string;
-      exam: ExamQuestion;
-    }
-  | {
-      kind: 'predicted';
-      id: string;
-      topicId: string;
-      topicNumber: string;
-      topicShortTitle: string;
-      pred: PredictedQuestion;
-    };
+type StarredItem = {
+  kind: 'exam';
+  id: string;
+  topicId: string;
+  topicNumber: string;
+  topicShortTitle: string;
+  exam: ExamQuestion;
+};
 
 const StarTable: React.FC<{ table: TableData }> = ({ table }) => (
   <div className="my-3 overflow-x-auto rounded-lg border border-slate-800">
@@ -80,7 +70,6 @@ export const StarredQuestionsModal: React.FC<StarredQuestionsModalProps> = ({
   onGoToTopic,
   onClose,
 }) => {
-  const [kindFilter, setKindFilter] = useState<'ALL' | 'exam' | 'predicted'>('ALL');
   const [openSolutions, setOpenSolutions] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
@@ -108,29 +97,11 @@ export const StarredQuestionsModal: React.FC<StarredQuestionsModalProps> = ({
           });
         }
       }
-      for (const p of t.predictedQuestions) {
-        if (idSet.has(p.id)) {
-          list.push({
-            kind: 'predicted',
-            id: p.id,
-            topicId: t.id,
-            topicNumber: t.number,
-            topicShortTitle: t.shortTitle,
-            pred: p,
-          });
-        }
-      }
     }
     return list;
   }, [topics, starredIds]);
 
-  const examCount = items.filter((i) => i.kind === 'exam').length;
-  const predCount = items.filter((i) => i.kind === 'predicted').length;
-
-  const filtered = items.filter((item) => {
-    if (kindFilter === 'ALL') return true;
-    return item.kind === kindFilter;
-  });
+  const filtered = items;
 
   if (!isOpen) return null;
 
@@ -165,32 +136,6 @@ export const StarredQuestionsModal: React.FC<StarredQuestionsModalProps> = ({
               <X className="h-4 w-4" />
             </button>
           </div>
-
-          {items.length > 0 && (
-            <div className="flex flex-wrap gap-1.5">
-              {(
-                [
-                  ['ALL', 'Tümü', items.length],
-                  ['exam', 'Çıkmış Sorular', examCount],
-                  ['predicted', 'Tahmini Sorular', predCount],
-                ] as ['ALL' | 'exam' | 'predicted', string, number][]
-              ).map(([k, label, cnt]) => (
-                <button
-                  key={k}
-                  type="button"
-                  onClick={() => setKindFilter(k)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold transition cursor-pointer ${
-                    kindFilter === k
-                      ? 'bg-amber-500/25 border border-amber-400/50 text-amber-200'
-                      : 'border border-slate-800 bg-slate-900/70 text-slate-300 hover:bg-slate-800'
-                  }`}
-                >
-                  <span>{label}</span>
-                  <span className="rounded-full bg-black/30 px-1.5 text-[10px] font-mono">{cnt}</span>
-                </button>
-              ))}
-            </div>
-          )}
         </div>
 
         {/* Body */}
@@ -204,7 +149,7 @@ export const StarredQuestionsModal: React.FC<StarredQuestionsModalProps> = ({
                 {items.length === 0 ? 'Henüz Yıldızlı Sorun Yok' : 'Bu Kategoride Yıldızlı Soru Yok'}
               </h3>
               <p className="text-xs sm:text-sm text-slate-400 max-w-md mx-auto">
-                Herhangi bir konudaki çıkmış soruda, tahmini soruda veya Rastgele Çıkmış penceresinde{' '}
+                Herhangi bir konudaki çıkmış soruda veya Rastgele Çıkmış penceresinde{' '}
                 <strong className="text-amber-300">Yıldızla</strong> butonuna tıklayarak zorlandığın soruları burada toplayabilirsin.
               </p>
             </div>
@@ -352,84 +297,7 @@ export const StarredQuestionsModal: React.FC<StarredQuestionsModalProps> = ({
                   </article>
                 );
               }
-
-              // Predicted question
-              const p = item.pred;
-              return (
-                <article
-                  key={item.id}
-                  className="rounded-xl border border-slate-800 bg-slate-950/75 p-4 space-y-3"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div className="space-y-1">
-                      <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                        <span
-                          style={{
-                            backgroundColor: tTheme.soft,
-                            borderColor: tTheme.border,
-                            color: tTheme.accent,
-                          }}
-                          className="inline-flex items-center gap-1 rounded border px-2 py-0.5 font-semibold"
-                        >
-                          Konu {item.topicNumber}: {item.topicShortTitle}
-                        </span>
-                        <span className="inline-flex items-center gap-1 rounded bg-indigo-500/20 px-2 py-0.5 font-semibold text-indigo-300">
-                          <Sparkles className="h-3 w-3" />
-                          Tahmini • {p.difficulty}
-                        </span>
-                      </div>
-                      <h4 className="text-sm sm:text-base font-bold text-slate-100">{p.title}</h4>
-                    </div>
-
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onGoToTopic(item.topicId);
-                          onClose();
-                        }}
-                        className="inline-flex items-center gap-1 rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs text-sky-300 hover:bg-slate-800 cursor-pointer"
-                      >
-                        Konuya Git
-                        <ArrowRight className="h-3 w-3" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onToggleStar(item.id)}
-                        className="inline-flex items-center gap-1 rounded-md border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-xs text-rose-300 hover:bg-rose-500/20 cursor-pointer"
-                      >
-                        <Trash2 className="h-3 w-3" />
-                        Kaldır
-                      </button>
-                    </div>
-                  </div>
-
-                  <p className="text-xs sm:text-sm text-slate-200 whitespace-pre-line">{p.questionText}</p>
-
-                  <button
-                    type="button"
-                    onClick={() => setOpenSolutions((prev) => ({ ...prev, [item.id]: !prev[item.id] }))}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/10 px-3 py-1.5 text-xs font-semibold text-sky-300 hover:bg-sky-500/20 transition cursor-pointer"
-                  >
-                    {isOpen ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-                    {isOpen ? 'Çözümü Gizle' : 'Çözümü Göster'}
-                  </button>
-
-                  {isOpen && (
-                    <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-3 space-y-2">
-                      <p className="text-xs sm:text-sm text-emerald-100">{p.solutionSummary}</p>
-                      {p.traceTable && <StarTable table={p.traceTable} />}
-                      {p.code && p.codeKey && (
-                        <CodeBlock
-                          codeKey={p.codeKey}
-                          title={p.codeTitle || 'Örnek Çözüm'}
-                          defaultCode={p.code}
-                        />
-                      )}
-                    </div>
-                  )}
-                </article>
-              );
+              return null;
             })
           )}
         </div>

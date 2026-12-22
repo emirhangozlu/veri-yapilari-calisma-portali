@@ -14,5 +14,5 @@ Veri Yapıları dersi için hazırlanmış; etkileşimli konu anlatımları, can
 
 - **11 Konu Anlatımı:** Diziler, Bağlı Listeler, Yığın, Kuyruk, Hash Tabloları, Ağaçlar (BST, AVL, Splay, B-Tree), Heap, Sıralama Algoritmaları ve Graflar.
 - **Canlı Simülatörler:** Algoritmaların adım adım görsel çalışması.
-- **Çıkmış & Tahmini Sorular:** Orijinal sınav soruları, adım adım çözümler, rastgele soru çekme ve yıldızlı sorular listesi.
+- **Çıkmış Sorular:** Orijinal sınav soruları, adım adım çözümler, rastgele soru çekme ve yıldızlı sorular listesi.
 - **Java Kod Kütüphanesi:** Konulara göre sınıflandırılmış temiz Java örnekleri.

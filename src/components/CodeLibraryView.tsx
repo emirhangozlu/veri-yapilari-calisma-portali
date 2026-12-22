@@ -11,7 +11,7 @@ interface CodeLibraryViewProps {
   onSelectTopic: (topicId: string) => void;
 }
 
-const CATEGORY_ORDER: ('ALL' | CodeCategory)[] = ['ALL', 'concept', 'exam', 'extra', 'predicted'];
+const CATEGORY_ORDER: ('ALL' | CodeCategory)[] = ['ALL', 'concept', 'exam', 'extra'];
 
 export const CodeLibraryView: React.FC<CodeLibraryViewProps> = ({
   topics,

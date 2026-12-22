@@ -82,21 +82,6 @@ export function collectTopicCodes(topic: TopicData): CollectedCodeItem[] {
     }
   }
 
-  for (const p of topic.predictedQuestions) {
-    if (p.code && p.codeKey) {
-      pushUnique({
-        codeKey: p.codeKey,
-        codeTitle: p.codeTitle || p.title,
-        code: p.code,
-        category: 'predicted',
-        topicId: topic.id,
-        topicNumber: topic.number,
-        topicShortTitle: topic.shortTitle,
-        contextLabel: p.title,
-      });
-    }
-  }
-
   return items;
 }
 

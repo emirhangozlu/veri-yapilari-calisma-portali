@@ -4,13 +4,10 @@ import {
   BookOpen,
   Code2,
   Compass,
-  Eye,
-  EyeOff,
   FileQuestion,
   GraduationCap,
   Info,
   Lightbulb,
-  Sparkles,
   Star,
 } from 'lucide-react';
 import { CodeCategory, TableData, TopicData } from '../types';
@@ -20,7 +17,7 @@ import { ImageLightbox } from './ImageLightbox';
 import { SimRouter } from '../engines/SimRouter';
 import { TopicMotif } from '../utils/topicThemes';
 
-type TabKey = 'learn' | 'exam' | 'codes' | 'predicted';
+type TabKey = 'learn' | 'exam' | 'codes';
 
 interface TopicViewProps {
   topic: TopicData;
@@ -67,7 +64,6 @@ export const TopicView: React.FC<TopicViewProps> = ({
   searchQuery,
 }) => {
   const [tab, setTab] = useState<TabKey>('learn');
-  const [revealedPreds, setRevealedPreds] = useState<Record<string, boolean>>({});
   const [codeCatFilter, setCodeCatFilter] = useState<'ALL' | CodeCategory>('ALL');
 
   const qLower = searchQuery.trim().toLowerCase();
@@ -88,15 +84,6 @@ export const TopicView: React.FC<TopicViewProps> = ({
     if (onlyStarred && !starredIds.includes(q.id)) return false;
     if (qLower) {
       const hay = `${q.title} ${q.examName} ${q.questionText} ${q.finalResult}`.toLowerCase();
-      if (!hay.includes(qLower)) return false;
-    }
-    return true;
-  });
-
-  const filteredPreds = topic.predictedQuestions.filter((p) => {
-    if (onlyStarred && !starredIds.includes(p.id)) return false;
-    if (qLower) {
-      const hay = `${p.title} ${p.questionText} ${p.solutionSummary}`.toLowerCase();
       if (!hay.includes(qLower)) return false;
     }
     return true;
@@ -132,7 +119,6 @@ export const TopicView: React.FC<TopicViewProps> = ({
               ['learn', 'Konu + Canlı Sim + Kod', BookOpen, topic.concepts.length],
               ['exam', 'Çıkmış Sorular', FileQuestion, filteredExams.length],
               ['codes', 'Kodlar', Code2, topicCodes.length],
-              ['predicted', 'Tahmini Sorular', Sparkles, filteredPreds.length],
             ] as [TabKey, string, React.ElementType, number][]
           ).map(([key, label, Icon, count]) => (
             <button
@@ -431,7 +417,7 @@ export const TopicView: React.FC<TopicViewProps> = ({
               Bu konudaki tüm Java kodları kategoriye göre listelenir ({topicCodes.length} kod).
             </div>
             <div className="flex flex-wrap gap-1.5">
-              {(['ALL', 'concept', 'exam', 'extra', 'predicted'] as const).map((cat) => {
+              {(['ALL', 'concept', 'exam', 'extra'] as const).map((cat) => {
                 const count =
                   cat === 'ALL'
                     ? topicCodes.length
@@ -491,72 +477,6 @@ export const TopicView: React.FC<TopicViewProps> = ({
                 );
               })}
             </div>
-          )}
-        </div>
-      )}
-
-      {tab === 'predicted' && (
-        <div className="space-y-4">
-          {filteredPreds.length === 0 ? (
-            <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-6 text-center text-sm text-slate-400">
-              {topic.predictedQuestions.length === 0
-                ? 'Bu konunun tahmini soruları sonraki fazda eklenecektir.'
-                : 'Filtreye uyan tahmini soru bulunamadı.'}
-            </div>
-          ) : (
-            filteredPreds.map((p) => {
-              const isOpen = Boolean(revealedPreds[p.id]);
-              const isStarred = starredIds.includes(p.id);
-              return (
-                <article key={p.id} className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-3">
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <span className="rounded bg-indigo-500/20 px-2 py-0.5 text-[11px] font-semibold text-indigo-300">
-                        {p.difficulty}
-                      </span>
-                      <h3 className="mt-1 text-sm sm:text-base font-bold text-slate-100">{p.title}</h3>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => onToggleStar(p.id)}
-                      className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs transition cursor-pointer ${
-                        isStarred
-                          ? 'border-amber-400/50 bg-amber-500/20 text-amber-300'
-                          : 'border-slate-700 bg-slate-800 text-slate-400 hover:text-amber-300'
-                      }`}
-                    >
-                      <Star className={`h-3.5 w-3.5 ${isStarred ? 'fill-amber-400' : ''}`} />
-                      {isStarred ? 'Yıldızlı' : 'Yıldızla'}
-                    </button>
-                  </div>
-
-                  <p className="text-xs sm:text-sm text-slate-200 whitespace-pre-line">{p.questionText}</p>
-
-                  <button
-                    type="button"
-                    onClick={() => setRevealedPreds((prev) => ({ ...prev, [p.id]: !prev[p.id] }))}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/10 px-3 py-1.5 text-xs font-semibold text-sky-300 hover:bg-sky-500/20 transition cursor-pointer"
-                  >
-                    {isOpen ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-                    {isOpen ? 'Çözümü Gizle' : 'Çözümü Göster'}
-                  </button>
-
-                  {isOpen && (
-                    <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-3 space-y-2">
-                      <p className="text-xs sm:text-sm text-emerald-100">{p.solutionSummary}</p>
-                      {p.traceTable && <DataTable table={p.traceTable} />}
-                      {p.code && p.codeKey && (
-                        <CodeBlock
-                          codeKey={p.codeKey}
-                          title={p.codeTitle || 'Örnek Çözüm'}
-                          defaultCode={p.code}
-                        />
-                      )}
-                    </div>
-                  )}
-                </article>
-              );
-            })
           )}
         </div>
       )}
