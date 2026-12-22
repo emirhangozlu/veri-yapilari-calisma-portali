@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --accent: #38bdf8;
+    --accent-2: #6366f1;
+    --accent-soft: rgba(56, 189, 248, 0.16);
+    --accent-glow: rgba(56, 189, 248, 0.30);
+    --accent-border: rgba(56, 189, 248, 0.40);
+    --page-bg: #020617;
+    --sidebar-bg: #03091c;
+    --card-bg: rgba(13, 22, 42, 0.78);
+    --dot-color: rgba(56, 189, 248, 0.12);
+  }
+
+  code, pre, textarea.code-editor {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  }
+}
+
+/* Per-topic engineering dot-grid + atmospheric top glow */
+.portal-canvas {
+  background-color: var(--page-bg);
+  background-image:
+    radial-gradient(ellipse 80% 42% at 50% -12%, var(--accent-soft), transparent 72%),
+    radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+  background-attachment: fixed;
+  transition: background-color 0.3s ease;
+}
+
+.portal-sidebar {
+  background-color: var(--sidebar-bg);
+  transition: background-color 0.3s ease;
+}
+
+/* Ornate card with per-topic top accent shimmer */
+.ornate-card {
+  position: relative;
+  background-color: var(--card-bg);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
+}
+
+.ornate-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 14px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.ornate-card:hover {
+  border-color: var(--accent-border);
+}
+
+/* 4-corner L-shaped technical brackets (pure CSS, per-topic colored) */
+.corner-brackets {
+  position: relative;
+}
+
+.corner-brackets::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(to right, var(--accent) 2px, transparent 2px) 0 0,
+    linear-gradient(to bottom, var(--accent) 2px, transparent 2px) 0 0,
+    linear-gradient(to left, var(--accent) 2px, transparent 2px) 100% 0,
+    linear-gradient(to bottom, var(--accent) 2px, transparent 2px) 100% 0,
+    linear-gradient(to right, var(--accent-2) 2px, transparent 2px) 0 100%,
+    linear-gradient(to top, var(--accent-2) 2px, transparent 2px) 0 100%,
+    linear-gradient(to left, var(--accent-2) 2px, transparent 2px) 100% 100%,
+    linear-gradient(to top, var(--accent-2) 2px, transparent 2px) 100% 100%;
+  background-repeat: no-repeat;
+  background-size: 13px 13px;
+  opacity: 0.78;
+  transition: opacity 0.2s ease, background-size 0.2s ease;
+}
+
+.corner-brackets:hover::after {
+  opacity: 1;
+  background-size: 17px 17px;
+}
+
+/* Exam photo thumbnail frame */
+.photo-frame {
+  position: relative;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.photo-frame:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-border);
+  box-shadow: 0 8px 24px -4px var(--accent-glow);
+}
+
+/* Simulator frame with top gradient bar + corner brackets */
+.sim-frame {
+  position: relative;
+  border: 1px solid var(--accent-border);
+  background-color: var(--card-bg);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.65);
+}
+
+.sim-frame::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Per-topic accent utilities */
+.theme-accent-text {
+  color: var(--accent);
+}
+
+.theme-pill {
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+}
+
+.theme-tab-active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #020617;
+  font-weight: 700;
+  box-shadow: 0 4px 14px -4px var(--accent-glow);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--page-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}

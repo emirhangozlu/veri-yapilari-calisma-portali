@@ -1,0 +1,6 @@
+node_modules/
+dist/
+yedek_tema_oncesi/
+yedek_secilebilir_tema/
+.DS_Store
+*.log
