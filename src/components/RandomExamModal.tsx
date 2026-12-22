@@ -308,6 +308,19 @@ export const RandomExamModal: React.FC<RandomExamModalProps> = ({
                     </div>
                   )}
 
+                  {entry.question.sims && entry.question.sims.length > 0 && (
+                    <div className="space-y-4">
+                      {entry.question.sims.map((simCfg, si) => (
+                        <div key={`${entry.question.id}-sim-${si}`} className="space-y-1.5">
+                          {simCfg.title && (
+                            <div className="text-xs font-bold theme-accent-text">{simCfg.title}</div>
+                          )}
+                          <SimRouter config={simCfg} />
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
                   {entry.question.code && entry.question.codeKey && (
                     <CodeBlock
                       codeKey={entry.question.codeKey}

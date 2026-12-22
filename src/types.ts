@@ -46,6 +46,7 @@ export interface ConceptBlock {
   table?: TableData;
   workedExample?: WorkedExample;
   sim?: SimConfig;
+  sims?: SimConfig[];
   codeKey: string;
   codeTitle: string;
   code: string;
@@ -71,6 +72,7 @@ export interface ExamQuestion {
   traceTable?: TableData;
   steps?: string[];
   sim?: SimConfig;
+  sims?: SimConfig[];
   codeKey?: string;
   codeTitle?: string;
   code?: string;

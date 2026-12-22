@@ -216,7 +216,23 @@ export const TopicView: React.FC<TopicViewProps> = ({
                 </div>
               )}
 
-              {c.sim && <SimRouter config={c.sim} />}
+              {c.sim && (
+                <div className="space-y-1.5">
+                  {c.sim.title && <div className="text-xs font-bold theme-accent-text">{c.sim.title}</div>}
+                  <SimRouter config={c.sim} />
+                </div>
+              )}
+
+              {c.sims && c.sims.length > 0 && (
+                <div className="space-y-4">
+                  {c.sims.map((simCfg, si) => (
+                    <div key={`${c.id}-sim-${si}`} className="space-y-1.5">
+                      {simCfg.title && <div className="text-xs font-bold theme-accent-text">{simCfg.title}</div>}
+                      <SimRouter config={simCfg} />
+                    </div>
+                  ))}
+                </div>
+              )}
 
               <CodeBlock
                 codeKey={c.codeKey}
@@ -368,6 +384,19 @@ export const TopicView: React.FC<TopicViewProps> = ({
                         <div className="text-xs font-bold text-sky-300">{q.sim.title}</div>
                       )}
                       <SimRouter config={q.sim} />
+                    </div>
+                  )}
+
+                  {q.sims && q.sims.length > 0 && (
+                    <div className="space-y-4">
+                      {q.sims.map((simCfg, si) => (
+                        <div key={`${q.id}-sim-${si}`} className="space-y-1.5">
+                          {simCfg.title && (
+                            <div className="text-xs font-bold text-sky-300">{simCfg.title}</div>
+                          )}
+                          <SimRouter config={simCfg} />
+                        </div>
+                      ))}
                     </div>
                   )}
 

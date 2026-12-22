@@ -261,7 +261,25 @@ export const StarredQuestionsModal: React.FC<StarredQuestionsModalProps> = ({
 
                         {q.traceTable && <StarTable table={q.traceTable} />}
 
-                        {q.sim && <SimRouter config={q.sim} />}
+                        {q.sim && (
+                          <div className="space-y-1.5">
+                            {q.sim.title && <div className="text-xs font-bold text-sky-300">{q.sim.title}</div>}
+                            <SimRouter config={q.sim} />
+                          </div>
+                        )}
+
+                        {q.sims && q.sims.length > 0 && (
+                          <div className="space-y-4">
+                            {q.sims.map((simCfg, si) => (
+                              <div key={`${q.id}-sim-${si}`} className="space-y-1.5">
+                                {simCfg.title && (
+                                  <div className="text-xs font-bold text-sky-300">{simCfg.title}</div>
+                                )}
+                                <SimRouter config={simCfg} />
+                              </div>
+                            ))}
+                          </div>
+                        )}
 
                         {q.code && q.codeKey && (
                           <CodeBlock
