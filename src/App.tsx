@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Code2,
@@ -51,9 +50,6 @@ export const App: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [yearFilter, setYearFilter] = useState<string>('ALL');
   const [starredModalOpen, setStarredModalOpen] = useState<boolean>(false);
-  const [completedTopics, setCompletedTopics] = useState<string[]>(() =>
-    safeGetJson<string[]>('completed_topics', [])
-  );
   const [starredIds, setStarredIds] = useState<string[]>(() =>
     safeGetJson<string[]>('starred_ids', [])
   );
@@ -100,14 +96,6 @@ export const App: React.FC = () => {
   const isCodeLibrary = activeTopicId === 'codes';
   const totalCodeCount = useMemo(() => collectAllCodes(TOPICS).length, []);
 
-  const toggleComplete = (id: string) => {
-    setCompletedTopics((prev) => {
-      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
-      safeSetJson('completed_topics', next);
-      return next;
-    });
-  };
-
   const toggleStar = (id: string) => {
     setStarredIds((prev) => {
       const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
@@ -115,8 +103,6 @@ export const App: React.FC = () => {
       return next;
     });
   };
-
-  const progressPct = Math.round((completedTopics.length / TOPICS.length) * 100);
 
   const filteredSidebarTopics = TOPICS.filter((t) => {
     if (!searchQuery.trim()) return true;
@@ -144,21 +130,6 @@ export const App: React.FC = () => {
             <X className="h-5 w-5" />
           </button>
         </div>
-
-        <div className="mt-3">
-          <div className="flex items-center justify-between text-[11px] text-slate-400 mb-1">
-            <span>İlerleme</span>
-            <span className="font-mono text-emerald-400">
-              {completedTopics.length}/{TOPICS.length} (%{progressPct})
-            </span>
-          </div>
-          <div className="h-2 w-full rounded-full bg-slate-800 overflow-hidden">
-            <div
-              style={{ width: `${progressPct}%` }}
-              className="h-full bg-emerald-500 transition-all duration-300"
-            />
-          </div>
-        </div>
       </div>
 
       <nav className="flex-1 overflow-y-auto p-2 space-y-1">
@@ -185,7 +156,6 @@ export const App: React.FC = () => {
 
         {filteredSidebarTopics.map((t) => {
           const isActive = !isCodeLibrary && t.id === activeTopic.id;
-          const isDone = completedTopics.includes(t.id);
           const tTheme = getTopicTheme(t.id);
           return (
             <button
@@ -217,9 +187,6 @@ export const App: React.FC = () => {
                 />
                 <span className="font-mono text-[11px] text-slate-400">{t.number}</span>
                 <span className="truncate">{t.shortTitle}</span>
-              </div>
-              <div className="flex items-center gap-1 shrink-0">
-                {isDone && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />}
               </div>
             </button>
           );
@@ -342,8 +309,6 @@ export const App: React.FC = () => {
             <TopicView
               key={activeTopic.id}
               topic={activeTopic}
-              isCompleted={completedTopics.includes(activeTopic.id)}
-              onToggleComplete={() => toggleComplete(activeTopic.id)}
               starredIds={starredIds}
               onToggleStar={toggleStar}
               yearFilter={yearFilter}

@@ -2,7 +2,6 @@ import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
   BookOpen,
-  CheckCircle2,
   Code2,
   Compass,
   Eye,
@@ -25,8 +24,6 @@ type TabKey = 'learn' | 'exam' | 'codes' | 'predicted';
 
 interface TopicViewProps {
   topic: TopicData;
-  isCompleted: boolean;
-  onToggleComplete: () => void;
   starredIds: string[];
   onToggleStar: (id: string) => void;
   yearFilter: string;
@@ -63,8 +60,6 @@ const DataTable: React.FC<{ table: TableData }> = ({ table }) => (
 
 export const TopicView: React.FC<TopicViewProps> = ({
   topic,
-  isCompleted,
-  onToggleComplete,
   starredIds,
   onToggleStar,
   yearFilter,
@@ -129,19 +124,6 @@ export const TopicView: React.FC<TopicViewProps> = ({
             <h2 className="text-lg sm:text-xl font-bold text-slate-100">{topic.title}</h2>
             <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-300">{topic.overview}</p>
           </div>
-
-          <button
-            type="button"
-            onClick={onToggleComplete}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition cursor-pointer shrink-0 ${
-              isCompleted
-                ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
-                : 'border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700'
-            }`}
-          >
-            <CheckCircle2 className="h-4 w-4" />
-            {isCompleted ? 'Tamamlandı' : 'Tamamlandı İşaretle'}
-          </button>
         </div>
 
         <div className="relative z-10 mt-4 flex flex-wrap gap-2 border-t border-slate-800/80 pt-3">
