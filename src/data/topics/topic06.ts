@@ -954,7 +954,7 @@ Goz 2 -> a: 0   | b: 202  (i^2 mod 10 asla 2 uretmez!)`,
       title: 'Tahmini 1: Double Hashing Yerleştirme (M=11, R=7)',
       difficulty: 'Sınav Klasik',
       questionText:
-        'M = 11, h1(k) = k % 11 ve h2(k) = 7 - (k % 7) ile `22, 33, 44, 11, 55` anahtarlarını yerleştiriniz.',
+        'M = 11, h1(k) = k % 11 ve h2(k) = 7 - (k % 7) ile 22, 33, 44, 11, 55 anahtarlarını yerleştiriniz.',
       solutionSummary:
         '22→[0]. 33: h1=0(dolu), h2=7-(33%7)=2 → [2]. 44: h1=0, h2=7-2=5 → [5]. 11: h1=0, h2=7-4=3 → [3]. 55: h1=0, h2=7-6=1 → [1]. Hiçbir eleman kümelenmeden dağılır!',
     },
@@ -963,9 +963,9 @@ Goz 2 -> a: 0   | b: 202  (i^2 mod 10 asla 2 uretmez!)`,
       title: 'Tahmini 2: Açık Adreslemede Tombstone (Mezar Taşı) Neden Şarttır?',
       difficulty: 'Orta',
       questionText:
-        'Linear Probing ile [3]=13, [4]=23 yerleştirildikten sonra 13 silinip yerine BOS (-1) yazılırsa `ara(23)` ne döndürür?',
+        'Linear Probing ile [3]=13, [4]=23 yerleştirildikten sonra 13 silinip yerine BOS (-1) yazılırsa ara(23) ne döndürür?',
       solutionSummary:
-        '`ara(23)` önce [3] hücresine bakar; BOS (-1) görünce 23’ün tabloda olmadığını sanıp -1 döndürür (yanlış sonuç). Bu yüzden silinen hücreye SILINDI (-2) yazılır.',
+        'ara(23) önce [3] hücresine bakar; BOS (-1) görünce 23’ün tabloda olmadığını sanıp -1 döndürür (yanlış sonuç). Bu yüzden silinen hücreye SILINDI (-2) yazılır.',
     },
     {
       id: 't06-p3',

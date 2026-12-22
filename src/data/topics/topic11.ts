@@ -8,13 +8,13 @@ export const topic11: TopicData = {
   examWeight: 'Çok Yüksek (13 Çıkmış Soru)',
   ready: true,
   overview:
-    'Çizge (Graph) G = (V, E), düğümler (V — Vertices) ve bunları birbirine bağlayan kenarlardan (E — Edges) oluşan en genel doğrusal olmayan veri yapısıdır. Ağaçlar aslında "bağlı ve çevrimsiz" özel birer çizgedir. BMÜ-221 finallerinin en yüksek puanlı konusudur (13 çıkmış soru): Komşuluk Matrisi metotları (`isUndirected`, `tamBagliMi`, `saykenar`, `kmatris`), BFS (Kuyruk), DFS (Yığıt), Minimum Kapsayan Ağaç (Prim & Kruskal) ve Tek Kaynaklı En Kısa Yol (Dijkstra) her dönem mutlaka sorulur.',
+    'Çizge (Graph) G = (V, E), düğümler (V — Vertices) ve bunları birbirine bağlayan kenarlardan (E — Edges) oluşan en genel doğrusal olmayan veri yapısıdır. Ağaçlar aslında "bağlı ve çevrimsiz" özel birer çizgedir. BMÜ-221 finallerinin en yüksek puanlı konusudur (13 çıkmış soru): Komşuluk Matrisi metotları (isUndirected, tamBagliMi, saykenar, kmatris), BFS (Kuyruk), DFS (Yığıt), Minimum Kapsayan Ağaç (Prim & Kruskal) ve Tek Kaynaklı En Kısa Yol (Dijkstra) her dönem mutlaka sorulur.',
   concepts: [
     {
       id: 't11-c1',
       title: '1. Çizge Terminolojisi, Komşuluk Matrisi vs Listesi ve Sınav Matris Metotları',
       summary:
-        'Bir çizgeyi bellekte saklamanın iki temel yolu vardır: Komşuluk Matrisi (`int[V][V]`) ve Komşuluk Listesi (düğüm başına bağlı liste). Yoğun çizgelerde (kenar sayısı V²’ye yakın) matris O(1) kenar sorgusuyla parlar; seyrek çizgelerde (sosyal ağ, yol haritası) komşuluk listesi O(V + E) bellek avantajıyla öne çıkar.',
+        'Bir çizgeyi bellekte saklamanın iki temel yolu vardır: Komşuluk Matrisi (int[V][V]) ve Komşuluk Listesi (düğüm başına bağlı liste). Yoğun çizgelerde (kenar sayısı V²’ye yakın) matris O(1) kenar sorgusuyla parlar; seyrek çizgelerde (sosyal ağ, yol haritası) komşuluk listesi O(V + E) bellek avantajıyla öne çıkar.',
       analogy:
         'Türkiye’nin 81 ili arasındaki uçuş ağını düşünün: İller düğüm (V), uçuş hatları kenar (E), bilet fiyatları veya uçuş süreleri kenar ağırlığıdır (weight). Çift yönlü karayolları yönsüz çizge, tek yönlü şehir içi caddeler yönlü çizge (Directed Graph) oluşturur. 81×81’lik bir Excel tablosu Komşuluk Matrisidir; her ilin yanına yalnızca direkt uçuş olan illeri listelemek ise Komşuluk Listesidir.',
       glossary: [
@@ -27,16 +27,16 @@ export const topic11: TopicData = {
         { term: 'DAG (Directed Acyclic Graph)', def: 'Yönlü ve çevrimsiz çizge. Ders önkoşulları ve görev zamanlaması (Topolojik Sıralama) için kullanılır.' },
       ],
       howItWorks: [
-        'Komşuluk Matrisi (Adjacency Matrix): V×V boyutunda `G[i][j]` matrisi tutulur. Ağırlıksız çizgede kenar varsa 1, yoksa 0; ağırlıklı çizgede kenar varsa ağırlık `w`, yoksa 0 (veya `INF`) yazılır.',
-        'Simetri Kuralı: Çizge yönsüzse matris ana köşegene göre simetriktir (`G[i][j] == G[j][i]`). Bu yüzden yönsüz kenar sayısını bulurken yalnızca üst üçgen (`j = i + 1 .. V - 1`) taranır.',
-        'El Sıkışma Lemması (Handshaking Lemma): Herhangi bir yönsüz çizgede tüm düğümlerin dereceleri toplamı daima kenar sayısının 2 katıdır (`Σ deg(v) = 2·|E|`). Toplam tek sayıysa böyle bir çizge çizilemez!',
-        'Komşuluk Listesi (Adjacency List): V elemanlı bir dizi tutulur; `liste[u]` yalnızca `u` düğümünün komşularını tutan bir bağlı listenin başını (`head`) gösterir. Bellek maliyeti O(V + E)’dir.',
+        'Komşuluk Matrisi (Adjacency Matrix): V×V boyutunda G[i][j] matrisi tutulur. Ağırlıksız çizgede kenar varsa 1, yoksa 0; ağırlıklı çizgede kenar varsa ağırlık w, yoksa 0 (veya INF) yazılır.',
+        'Simetri Kuralı: Çizge yönsüzse matris ana köşegene göre simetriktir (G[i][j] == G[j][i]). Bu yüzden yönsüz kenar sayısını bulurken yalnızca üst üçgen (j = i + 1 .. V - 1) taranır.',
+        'El Sıkışma Lemması (Handshaking Lemma): Herhangi bir yönsüz çizgede tüm düğümlerin dereceleri toplamı daima kenar sayısının 2 katıdır (Σ deg(v) = 2·|E|). Toplam tek sayıysa böyle bir çizge çizilemez!',
+        'Komşuluk Listesi (Adjacency List): V elemanlı bir dizi tutulur; liste[u] yalnızca u düğümünün komşularını tutan bir bağlı listenin başını (head) gösterir. Bellek maliyeti O(V + E)’dir.',
       ],
       keyPoints: [
-        'V düğümlü bağlı yönsüz basit bir çizgede en az `V − 1` kenar (ağaç), en çok `V·(V − 1)/2` kenar (tam bağlı çizge) bulunur.',
-        'Matriste `G[u][v]` kenar sorgusu O(1)’dir; ancak bir düğümün tüm komşularını gezmek O(V), tüm çizgeyi gezmek O(V²) sürer.',
+        'V düğümlü bağlı yönsüz basit bir çizgede en az V − 1 kenar (ağaç), en çok V·(V − 1)/2 kenar (tam bağlı çizge) bulunur.',
+        'Matriste G[u][v] kenar sorgusu O(1)’dir; ancak bir düğümün tüm komşularını gezmek O(V), tüm çizgeyi gezmek O(V²) sürer.',
         'Listede kenar sorgusu O(deg(u)) sürer; ancak tüm çizgeyi gezmek (BFS/DFS) O(V + E) olduğu için büyük seyrek ağlarda çok daha hızlıdır.',
-        'BMÜ-221 Lab 11 ve 2018–2026 finallerinde 4 temel matris metodu doğrudan sorulmuştur: `isUndirected`, `tamBagliMi`, `saykenar` ve `kmatris`.',
+        'BMÜ-221 Lab 11 ve 2018–2026 finallerinde 4 temel matris metodu doğrudan sorulmuştur: isUndirected, tamBagliMi, saykenar ve kmatris.',
       ],
       table: {
         headers: ['Özellik', 'Komşuluk Matrisi (int[V][V])', 'Komşuluk Listesi (Node[V])'],
@@ -52,7 +52,7 @@ export const topic11: TopicData = {
       workedExample: {
         title: 'Kodsuz Çözüm: Derece Dizisinden Komşuluk Matrisi İnşası (2022 Final S4 — kmatris)',
         scenario:
-          '4 düğümlü (0, 1, 2, 3) yönsüz bir çizgenin derece dizisi `derece[] = {2, 2, 1, 1}` olarak veriliyor. Önce geçerliliğini kontrol edip sonra simetrik komşuluk matrisini kuralım.',
+          '4 düğümlü (0, 1, 2, 3) yönsüz bir çizgenin derece dizisi derece[] = {2, 2, 1, 1} olarak veriliyor. Önce geçerliliğini kontrol edip sonra simetrik komşuluk matrisini kuralım.',
         table: {
           headers: ['Adım', 'İşlem / Kontrol', 'Kalan Dereceler', 'Eklenen Simetrik Kenar'],
           rows: [
@@ -195,15 +195,15 @@ public class KomsulukListesiGraf {
       ],
       examFocus: {
         patterns: [
-          'Matris simetri kontrolü (`isUndirected` / `yonsuzmu`) — Lab 11 ve 2026 Final S2b',
-          'Yönsüz kenar sayısı (`saykenar`) — 2023 Final S5a',
-          'Tam bağlı çizge kontrolü (`tamBagliMi`) — 2018 Final S2',
-          'Derece dizisinden komşuluk matrisi kurma (`kmatris`) — 2022 Final S4',
+          'Matris simetri kontrolü (isUndirected / yonsuzmu) — Lab 11 ve 2026 Final S2b',
+          'Yönsüz kenar sayısı (saykenar) — 2023 Final S5a',
+          'Tam bağlı çizge kontrolü (tamBagliMi) — 2018 Final S2',
+          'Derece dizisinden komşuluk matrisi kurma (kmatris) — 2022 Final S4',
         ],
         pitfalls: [
-          'Yönsüz matriste tüm hücreleri sayıp 2’ye bölmemek (her kenar hem `[i][j]` hem `[j][i]`’de bulunur!).',
-          '`tamBagliMi` kontrolünde `i == j` köşegenini atlamamak; kendi kendine döngü (self-loop) yoksa köşegen 0’dır.',
-          'Yönlü çizgede `G[u][v] = 1` yazılınca `G[v][u] = 1` YAZILMAZ; sadece tek yön vardır.',
+          'Yönsüz matriste tüm hücreleri sayıp 2’ye bölmemek (her kenar hem [i][j] hem [j][i]’de bulunur!).',
+          'tamBagliMi kontrolünde i == j köşegenini atlamamak; kendi kendine döngü (self-loop) yoksa köşegen 0’dır.',
+          'Yönlü çizgede G[u][v] = 1 yazılınca G[v][u] = 1 YAZILMAZ; sadece tek yön vardır.',
         ],
       },
     },
@@ -221,21 +221,21 @@ public class KomsulukListesiGraf {
         { term: 'parent[] Dizisi', def: 'Her düğüme hangi düğümden gelindiğini tutar; ağırlıksız en kısa yolun geri izlenmesini sağlar.' },
       ],
       howItWorks: [
-        'Başlangıç düğümü `s` için `visited[s] = true`, `dist[s] = 0` yapılır ve `s` kuyruğa eklenir (`enqueue`).',
-        'Kuyruk boş olmadığı sürece baştaki düğüm `u` çıkarılır (`dequeue`) ve işlenir (yazdırılır).',
-        '`u`’nun henüz ziyaret edilmemiş (`!visited[v]`) tüm komşuları `v` bulunur.',
-        'KRİTİK KURAL: `visited[v] = true` işaretlemesi `v` kuyruktan çıkarken DEĞİL, kuyruğa EKLENİRKEN yapılır! Aksi halde farklı komşular aynı `v`’yi kuyruğa defalarca ekler.',
-        'Her yeni komşu için `dist[v] = dist[u] + 1` ve `parent[v] = u` kaydedilip `v` kuyruğa eklenir.',
+        'Başlangıç düğümü s için visited[s] = true, dist[s] = 0 yapılır ve s kuyruğa eklenir (enqueue).',
+        'Kuyruk boş olmadığı sürece baştaki düğüm u çıkarılır (dequeue) ve işlenir (yazdırılır).',
+        'u’nun henüz ziyaret edilmemiş (!visited[v]) tüm komşuları v bulunur.',
+        'KRİTİK KURAL: visited[v] = true işaretlemesi v kuyruktan çıkarken DEĞİL, kuyruğa EKLENİRKEN yapılır! Aksi halde farklı komşular aynı v’yi kuyruğa defalarca ekler.',
+        'Her yeni komşu için dist[v] = dist[u] + 1 ve parent[v] = u kaydedilip v kuyruğa eklenir.',
       ],
       keyPoints: [
         'BFS ağırlıksız (veya tüm kenarları eşit ağırlıklı) çizgelerde en kısa yolu O(V + E) sürede kesin bulur.',
         'Ağırlıklı çizgelerde (örneğin 1 kenar maliyeti 10, 2 kenar maliyeti 2+2=4 ise) BFS en kısa yolu GARANTİ ETMEZ — orada Dijkstra gerekir.',
-        'Çizge kopuksa (birden fazla bağlı bileşen varsa), tüm düğümleri gezmek için `for (i = 0..V-1)` içinde ziyaret edilmemiş her düğümden BFS başlatılır.',
+        'Çizge kopuksa (birden fazla bağlı bileşen varsa), tüm düğümleri gezmek için for (i = 0..V-1) içinde ziyaret edilmemiş her düğümden BFS başlatılır.',
       ],
       workedExample: {
         title: 'Kodsuz Çözüm: Yönlü Çizgede BFS Kuyruk İzlemesi (2022 Final S1d)',
         scenario:
-          'Yönlü kenarlar: `0→1, 0→2, 1→2, 1→3, 1→4, 2→4, 3→4, 3→5, 4→5`. Başlangıç düğümü `0`’dan küçük numaralı komşu önceliğiyle BFS sırasını ve kuyruk durumunu adım adım çıkaralım.',
+          'Yönlü kenarlar: 0→1, 0→2, 1→2, 1→3, 1→4, 2→4, 3→4, 3→5, 4→5. Başlangıç düğümü 0’dan küçük numaralı komşu önceliğiyle BFS sırasını ve kuyruk durumunu adım adım çıkaralım.',
         table: {
           headers: ['Adım', 'Kuyruktan Çıkan (u)', 'Yeni Eklenen Komşular', 'Kuyruk (front → rear)', 'Ziyaret Sırası'],
           rows: [
@@ -249,7 +249,7 @@ public class KomsulukListesiGraf {
           ],
         },
         conclusion:
-          'BFS ziyaret sırası: `0 → 1 → 2 → 3 → 4 → 5`. En kısa kenar mesafeleri: `dist[0]=0, dist[1]=1, dist[2]=1, dist[3]=2, dist[4]=2, dist[5]=3`.',
+          'BFS ziyaret sırası: 0 → 1 → 2 → 3 → 4 → 5. En kısa kenar mesafeleri: dist[0]=0, dist[1]=1, dist[2]=1, dist[3]=2, dist[4]=2, dist[5]=3.',
       },
       sim: {
         engine: 'graph',
@@ -316,7 +316,7 @@ Mesafe(0 -> 5) = 3`,
           'Lab 11 ödevi: Komşuluk matrisi üzerinde ilkel dizi kuyruğu ile BFS yazma',
         ],
         pitfalls: [
-          'Kuyruğa eklerken değil çıkarırken `visited[v] = true` yapmak → aynı düğüm kuyruğa birden fazla kez girer ve dizi taşabilir.',
+          'Kuyruğa eklerken değil çıkarırken visited[v] = true yapmak → aynı düğüm kuyruğa birden fazla kez girer ve dizi taşabilir.',
           'Komşuları alfabetik veya küçükten büyüğe sırayla kuyruğa eklemeyi unutmak (sınavda standart kabul küçük/alfabetik önceliktir).',
         ],
       },
@@ -330,15 +330,15 @@ Mesafe(0 -> 5) = 3`,
         'Karanlık bir labirentte elinizde bir ip yumağıyla yürüdüğünüzü düşünün: Her kavşakta ilk gördüğünüz koridora sapıp sonuna kadar ilerlersiniz. Duvara çarpınca ipi takip ederek en son kavşağa geri döner ve diğer koridoru denersiniz. Bu "en son girdiğinden ilk çık" davranışı tam olarak Yığıt (LIFO) ve DFS’tir.',
       glossary: [
         { term: 'Geri İzleme (Backtracking)', def: 'Gidilecek ziyaret edilmemiş komşu kalmadığında bir önceki düğüme geri dönme işlemi.' },
-        { term: 'İteratif DFS (Yığıt)', def: 'Kendi `int[] yigit` dizimiz ve `top` indisimizle özyinelemesiz DFS uygulaması (Lab 11 standardı).' },
-        { term: 'Topolojik Sıralama', def: 'Bir DAG’daki her `u → v` yönlü kenarı için `u`’nun `v`’den önce geldiği doğrusal sıralama (örn. ders önkoşulları).' },
-        { term: 'Kahn Algoritması', def: 'Giriş derecesi (`inDegree`) 0 olan düğümleri kuyruğa atarak O(V + E) sürede topolojik sıralama yapar.' },
+        { term: 'İteratif DFS (Yığıt)', def: 'Kendi int[] yigit dizimiz ve top indisimizle özyinelemesiz DFS uygulaması (Lab 11 standardı).' },
+        { term: 'Topolojik Sıralama', def: 'Bir DAG’daki her u → v yönlü kenarı için u’nun v’den önce geldiği doğrusal sıralama (örn. ders önkoşulları).' },
+        { term: 'Kahn Algoritması', def: 'Giriş derecesi (inDegree) 0 olan düğümleri kuyruğa atarak O(V + E) sürede topolojik sıralama yapar.' },
       ],
       howItWorks: [
-        'Özyinelemeli DFS: `visited[u] = true` yap, `u`’yu yazdır, ardından `u`’nun ziyaret edilmemiş her komşusu `v` için `dfsRec(G, v, visited)` çağır.',
-        'Yığıtlı (İteratif) DFS: Başlangıç düğümü yığıta atılır (`push`). Yığıt boşalana kadar tepeden `u` çekilir (`pop`). Ziyaret edilmemişse işaretlenip yazdırılır.',
-        'Küçük Komşu Önceliği Kuralı: Yığıt LIFO olduğu için `u`’nun komşularını BÜYÜKTEN KÜÇÜĞE (`v = n - 1`’den `0`’a) yığıta itersek, tepede en küçük komşu kalır ve özyinelemeli DFS ile birebir aynı sıra elde edilir.',
-        'DAG Topolojik Sıralama (Kahn): Tüm düğümlerin giriş derecesi (`inDegree`) hesaplanır. `inDegree == 0` olanlar kuyruğa atılır; kuyruktan çıkan `u`’nun komşularının `inDegree`’si 1 azaltılır, 0 olanlar kuyruğa girer. Toplam çıkarılan düğüm sayısı `< V` ise çizgede DÖNGÜ vardır!',
+        'Özyinelemeli DFS: visited[u] = true yap, u’yu yazdır, ardından u’nun ziyaret edilmemiş her komşusu v için dfsRec(G, v, visited) çağır.',
+        'Yığıtlı (İteratif) DFS: Başlangıç düğümü yığıta atılır (push). Yığıt boşalana kadar tepeden u çekilir (pop). Ziyaret edilmemişse işaretlenip yazdırılır.',
+        'Küçük Komşu Önceliği Kuralı: Yığıt LIFO olduğu için u’nun komşularını BÜYÜKTEN KÜÇÜĞE (v = n - 1’den 0’a) yığıta itersek, tepede en küçük komşu kalır ve özyinelemeli DFS ile birebir aynı sıra elde edilir.',
+        'DAG Topolojik Sıralama (Kahn): Tüm düğümlerin giriş derecesi (inDegree) hesaplanır. inDegree == 0 olanlar kuyruğa atılır; kuyruktan çıkan u’nun komşularının inDegree’si 1 azaltılır, 0 olanlar kuyruğa girer. Toplam çıkarılan düğüm sayısı < V ise çizgede DÖNGÜ vardır!',
       ],
       keyPoints: [
         'Yönlü çizgede DFS yaparken kenar okunun tersine ASLA gidilmez! (2023 Final S5c tuzağı).',
@@ -358,7 +358,7 @@ Mesafe(0 -> 5) = 3`,
       workedExample: {
         title: 'Kodsuz Çözüm: Yönlü Çizgede C’den Alfabetik DFS (2023 Final S5c)',
         scenario:
-          'Yönlü kenarlar: `B→A,C,E`; `A→E`; `E→F`; `C→F,G`; `D→G,H`; `G→H`. `C` düğümünden başlayarak alfabetik öncelikle DFS sırasını bulalım.',
+          'Yönlü kenarlar: B→A,C,E; A→E; E→F; C→F,G; D→G,H; G→H. C düğümünden başlayarak alfabetik öncelikle DFS sırasını bulalım.',
         table: {
           headers: ['Adım', 'Aktif Düğüm', 'Yönlü Komşuları', 'Seçilen / İşlem', 'Ziyaret Sırası'],
           rows: [
@@ -370,7 +370,7 @@ Mesafe(0 -> 5) = 3`,
           ],
         },
         conclusion:
-          'DFS sırası: `C → F → G → H`. `B → C` kenarı ters yönde olduğu için B’ye (ve dolayısıyla A, D, E’ye) C’den ULAŞILAMAZ.',
+          'DFS sırası: C → F → G → H. B → C kenarı ters yönde olduğu için B’ye (ve dolayısıyla A, D, E’ye) C’den ULAŞILAMAZ.',
       },
       sim: {
         engine: 'graph',
@@ -491,7 +491,7 @@ Mesafe(0 -> 5) = 3`,
         ],
         pitfalls: [
           'Yönlü çizgede ok yönünü unutup ters kenardan geçmek (2023 S5c’de C’den B’ye gitmek!).',
-          'Yığıtlı DFS’de komşuları `0..n-1` sırasıyla iterseniz en BÜYÜK komşu tepede kalır ve ilk çıkar; küçük öncelik için `n-1..0` tersten itilmelidir.',
+          'Yığıtlı DFS’de komşuları 0..n-1 sırasıyla iterseniz en BÜYÜK komşu tepede kalır ve ilk çıkar; küçük öncelik için n-1..0 tersten itilmelidir.',
         ],
       },
     },
@@ -501,7 +501,7 @@ Mesafe(0 -> 5) = 3`,
       summary:
         'Bağlı, yönsüz ve ağırlıklı bir çizgede tüm V düğümü birbirine bağlayan, döngü içermeyen (V − 1 kenarlı) ve kenar ağırlıkları toplamı EN KÜÇÜK olan alt çizgeye Minimum Kapsayan Ağaç (MST) denir. Prim algoritması tek bir başlangıç düğümünden ağacı adım adım büyütür; her adımda ağaçtan dışarı çıkan EN UCUZ TEK KENARI seçer.',
       analogy:
-        '7 mahalleye fiber optik internet çekeceksiniz. İlk santrali `a` mahallesine kurdunuz. Her adımda, henüz interneti olmayan mahallelerden mevcut fiber ağına **en ucuz tek bir kablo** ile bağlanabilecek olanı seçip ağa dahil edersiniz. Tüm mahalleler bağlandığında (6 kablo) toplam kablo maliyeti minimum olur.',
+        '7 mahalleye fiber optik internet çekeceksiniz. İlk santrali a mahallesine kurdunuz. Her adımda, henüz interneti olmayan mahallelerden mevcut fiber ağına en ucuz tek bir kablo ile bağlanabilecek olanı seçip ağa dahil edersiniz. Tüm mahalleler bağlandığında (6 kablo) toplam kablo maliyeti minimum olur.',
       glossary: [
         { term: 'Kapsayan Ağaç (Spanning Tree)', def: 'V düğümün tamamını içeren, bağlı ve döngüsüz (tam V − 1 kenarlı) alt çizge.' },
         { term: 'MST (Minimum Spanning Tree)', def: 'Tüm kapsayan ağaçlar arasında toplam kenar ağırlığı en küçük olan ağaç.' },
@@ -510,21 +510,21 @@ Mesafe(0 -> 5) = 3`,
         { term: 'parent[] Dizisi', def: 'Her düğümün MST’ye hangi düğüm üzerinden bağlandığını (seçilen kenarı) kaydeder.' },
       ],
       howItWorks: [
-        'Başlangıç: Tüm düğümler için `key[i] = INF`, `inMst[i] = false`, `parent[i] = -1` yapılır. Başlangıç düğümü için `key[start] = 0` atanır.',
-        'Açgözlü Seçim: `inMst[i] == false` olan düğümler arasından `key[i]` değeri EN KÜÇÜK olan `u` düğümü seçilir ve `inMst[u] = true` yapılır.',
-        'Komşu Güncelleme: `u`’nun ağaç dışındaki (`!inMst[v]`) her komşusu `v` için `G[u][v] < key[v]` kontrolü yapılır. Sağlanıyorsa `key[v] = G[u][v]` ve `parent[v] = u` güncellenir.',
-        'DİKKAT: Burada Dijkstra’daki gibi `key[u] + G[u][v]` TOPLANMAZ! Sadece tek kenarın ağırlığı `G[u][v]` karşılaştırılır.',
+        'Başlangıç: Tüm düğümler için key[i] = INF, inMst[i] = false, parent[i] = -1 yapılır. Başlangıç düğümü için key[start] = 0 atanır.',
+        'Açgözlü Seçim: inMst[i] == false olan düğümler arasından key[i] değeri EN KÜÇÜK olan u düğümü seçilir ve inMst[u] = true yapılır.',
+        'Komşu Güncelleme: u’nun ağaç dışındaki (!inMst[v]) her komşusu v için G[u][v] < key[v] kontrolü yapılır. Sağlanıyorsa key[v] = G[u][v] ve parent[v] = u güncellenir.',
+        'DİKKAT: Burada Dijkstra’daki gibi key[u] + G[u][v] TOPLANMAZ! Sadece tek kenarın ağırlığı G[u][v] karşılaştırılır.',
         'Bu döngü V kez (V − 1 kenar eklenene kadar) tekrarlanır. Matris üzerinde karmaşıklık O(V²), Min-Heap + Komşuluk Listesi ile O(E log V)’dir.',
       ],
       keyPoints: [
         'Prim hangi düğümden başlarsa başlasın (tüm kenar ağırlıkları farklıysa) aynı MST’yi; eşit ağırlıklar varsa daima aynı MİNİMUM TOPLAM AĞIRLIĞI bulur.',
         'Yoğun çizgelerde (E ≈ V²) matris tabanlı O(V²) Prim, Kruskal’ın O(E log E) sıralamasından daha hızlıdır.',
-        'Lab 11’de doğrudan `primMST` metodu işlenmiştir; 2025 Final S4 ve 2026 Final S4b’de birebir aynı `a..g` çizgesinde sorulmuştur.',
+        'Lab 11’de doğrudan primMST metodu işlenmiştir; 2025 Final S4 ve 2026 Final S4b’de birebir aynı a..g çizgesinde sorulmuştur.',
       ],
       workedExample: {
         title: 'Kodsuz Çözüm: 2025 Final S4 & 2026 Final S4b (a..g Grafında Prim MST)',
         scenario:
-          'Kenarlar: `a-b:4, a-c:7, a-d:3, c-f:2, d-f:6, d-g:4, b-g:2, b-e:6, e-g:7`. Başlangıç düğümü `a` seçilerek Prim MST’yi adım adım kuralım.',
+          'Kenarlar: a-b:4, a-c:7, a-d:3, c-f:2, d-f:6, d-g:4, b-g:2, b-e:6, e-g:7. Başlangıç düğümü a seçilerek Prim MST’yi adım adım kuralım.',
         table: {
           headers: ['Adım', 'Seçilen Düğüm (u)', 'MST’ye Eklenen Kenar', 'Ağırlık', 'Güncellenen key[] Değerleri'],
           rows: [
@@ -538,7 +538,7 @@ Mesafe(0 -> 5) = 3`,
           ],
         },
         conclusion:
-          'Seçilen 6 kenar: `(a-d:3), (a-b:4), (b-g:2), (d-f:6), (f-c:2), (b-e:6)`. Toplam MST Ağırlığı = 3 + 4 + 2 + 6 + 2 + 6 = **23**.',
+          'Seçilen 6 kenar: (a-d:3), (a-b:4), (b-g:2), (d-f:6), (f-c:2), (b-e:6). Toplam MST Ağırlığı = 3 + 4 + 2 + 6 + 2 + 6 = 23.',
       },
       sim: {
         engine: 'graph',
@@ -612,12 +612,12 @@ Mesafe(0 -> 5) = 3`,
 Toplam MST Agirligi: 23`,
       examFocus: {
         patterns: [
-          'Belirli bir başlangıç düğümünden (örn. `a`) Prim MST kenarlarını seçim sırasıyla yazma ve toplam ağırlığı hesaplama (2025 Final S4, 2026 Final S4b, 2018 Büt S1)',
-          'Lab 11: `primMST(int[][] G)` matris kodunu yazma veya izleme',
+          'Belirli bir başlangıç düğümünden (örn. a) Prim MST kenarlarını seçim sırasıyla yazma ve toplam ağırlığı hesaplama (2025 Final S4, 2026 Final S4b, 2018 Büt S1)',
+          'Lab 11: primMST(int[][] G) matris kodunu yazma veya izleme',
         ],
         pitfalls: [
-          '`G[u][v] < key[v]` yerine `key[u] + G[u][v] < key[v]` yazmak — bu Prim değil Dijkstra olur!',
-          'Döngü oluşturacak şekilde `inMst[v] == true` olan bir düğüme kenar eklemek.',
+          'G[u][v] < key[v] yerine key[u] + G[u][v] < key[v] yazmak — bu Prim değil Dijkstra olur!',
+          'Döngü oluşturacak şekilde inMst[v] == true olan bir düğüme kenar eklemek.',
         ],
       },
     },
@@ -630,16 +630,16 @@ Toplam MST Agirligi: 23`,
         'Bölgedeki tüm olası köprü projelerini maliyetine göre ucuzdan pahalıya sıralayıp masaya dizdiniz. En ucuz köprüden başlayarak onay veriyorsunuz. Sıradaki köprünün iki ucundaki köyler başka köprüler üzerinden ZATEN birbirine ulaşabiliyorsa, o köprüyü "gereksiz halka (döngü) oluşturur" diyerek reddedersiniz.',
       glossary: [
         { term: 'Union-Find (DSU)', def: 'Düğümleri ayrık bağlı bileşenler (kümeler) halinde tutan ve iki düğümün aynı kümede olup olmadığını hızla sorgulayan yapı.' },
-        { term: 'findRoot(x)', def: '`x` düğümünün ait olduğu kümenin temsilci kökünü (`parent[r] == r`) bulur.' },
-        { term: 'Path Compression (Yol Sıkıştırma)', def: '`findRoot` sırasında geçilen tüm düğümleri doğrudan köke bağlayarak sonraki aramaları neredeyse O(1) yapar.' },
-        { term: 'unionSets(u, v)', def: 'Farklı kökleri olan iki kümeyi birleştirir (`parent[kokU] = kokV`).' },
+        { term: 'findRoot(x)', def: 'x düğümünün ait olduğu kümenin temsilci kökünü (parent[r] == r) bulur.' },
+        { term: 'Path Compression (Yol Sıkıştırma)', def: 'findRoot sırasında geçilen tüm düğümleri doğrudan köke bağlayarak sonraki aramaları neredeyse O(1) yapar.' },
+        { term: 'unionSets(u, v)', def: 'Farklı kökleri olan iki kümeyi birleştirir (parent[kokU] = kokV).' },
       ],
       howItWorks: [
         '1. Sıralama: Çizgedeki tüm E kenarı ağırlığına göre küçükten büyüğe sıralanır — O(E log E).',
-        '2. Başlatma: Her düğüm başlangıçta tek başına bir kümedir (`parent[i] = i`).',
-        '3. Döngü Kontrolü: Sıradaki en ucuz `(u, v, w)` kenarı alınır. `kokU = findRoot(u)` ve `kokV = findRoot(v)` hesaplanır.',
-        '4. Kabul veya Ret: `kokU != kokV` ise iki uç farklı bileşendedir (döngü YOK) → kenar MST’ye eklenir ve `unionSets(kokU, kokV)` çağrılır. `kokU == kokV` ise kenar döngü oluşturur → REDDEDİLİR.',
-        '5. Bitiş: Toplam `V − 1` kenar seçildiğinde algoritma durur; kalan daha pahalı kenarlara bakmaya gerek yoktur.',
+        '2. Başlatma: Her düğüm başlangıçta tek başına bir kümedir (parent[i] = i).',
+        '3. Döngü Kontrolü: Sıradaki en ucuz (u, v, w) kenarı alınır. kokU = findRoot(u) ve kokV = findRoot(v) hesaplanır.',
+        '4. Kabul veya Ret: kokU != kokV ise iki uç farklı bileşendedir (döngü YOK) → kenar MST’ye eklenir ve unionSets(kokU, kokV) çağrılır. kokU == kokV ise kenar döngü oluşturur → REDDEDİLİR.',
+        '5. Bitiş: Toplam V − 1 kenar seçildiğinde algoritma durur; kalan daha pahalı kenarlara bakmaya gerek yoktur.',
       ],
       keyPoints: [
         'Kruskal’ın toplam karmaşıklığı kenar sıralaması tarafından belirlenir: O(E log E) = O(E log V).',
@@ -659,7 +659,7 @@ Toplam MST Agirligi: 23`,
       workedExample: {
         title: 'Kodsuz Çözüm: 2025/2026 Final a..g Grafında Kruskal + Union-Find İzlemesi',
         scenario:
-          '9 kenarı artan ağırlığa göre sıralayalım: `b-g(2), c-f(2), a-d(3), a-b(4), d-g(4), d-f(6), b-e(6), a-c(7), e-g(7)`. V = 7 olduğu için 6 kenar seçilince duracağız.',
+          '9 kenarı artan ağırlığa göre sıralayalım: b-g(2), c-f(2), a-d(3), a-b(4), d-g(4), d-f(6), b-e(6), a-c(7), e-g(7). V = 7 olduğu için 6 kenar seçilince duracağız.',
         table: {
           headers: ['Sıra', 'Kenar (Ağırlık)', 'findRoot(u) vs findRoot(v)', 'Karar', 'Seçilen Kenar Sayısı'],
           rows: [
@@ -673,7 +673,7 @@ Toplam MST Agirligi: 23`,
           ],
         },
         conclusion:
-          '6 kenar tamamlandığı için `a-c(7)` ve `e-g(7)` incelenmeden durulur. Toplam MST = 2 + 2 + 3 + 4 + 6 + 6 = **23** (Prim ile birebir aynı!).',
+          '6 kenar tamamlandığı için a-c(7) ve e-g(7) incelenmeden durulur. Toplam MST = 2 + 2 + 3 + 4 + 6 + 6 = 23 (Prim ile birebir aynı!).',
       },
       sim: {
         engine: 'graph',
@@ -769,7 +769,7 @@ Toplam MST Agirligi: 23`,
           'Reddedilen döngü kenarlarını gerekçesiyle gösterme',
         ],
         pitfalls: [
-          '2025/2026 Final grafında `d-g:4` kenarını döngü kontrolü yapmadan seçmek!',
+          '2025/2026 Final grafında d-g:4 kenarını döngü kontrolü yapmadan seçmek!',
           'V − 1 kenar sayısını kontrol etmeden 1 fazla veya 1 eksik kenarla bitirmek.',
         ],
       },
@@ -778,24 +778,24 @@ Toplam MST Agirligi: 23`,
       id: 't11-c6',
       title: '6. Dijkstra En Kısa Yol Algoritması ve Prim vs Dijkstra Karşılaştırması',
       summary:
-        'Dijkstra algoritması, negatif ağırlıklı kenar içermeyen (w ≥ 0) yönlü veya yönsüz bir çizgede, tek bir kaynak düğümden (`s`) diğer TÜM düğümlere giden en kısa toplam yolu (Single-Source Shortest Path) bulur. Her adımda kesinleşmemiş düğümlerden başlangıca en yakın olanını seçer ve komşularını gevşetir (relaxation).',
+        'Dijkstra algoritması, negatif ağırlıklı kenar içermeyen (w ≥ 0) yönlü veya yönsüz bir çizgede, tek bir kaynak düğümden (s) diğer TÜM düğümlere giden en kısa toplam yolu (Single-Source Shortest Path) bulur. Her adımda kesinleşmemiş düğümlerden başlangıca en yakın olanını seçer ve komşularını gevşetir (relaxation).',
       analogy:
-        'Navigasyon uygulamasında evinizden (`a`) şehirdeki diğer tüm ilçelere en kısa sürüş süresini hesaplıyorsunuz. Tek bir ara sokağın 2 dakika olması yetmez; önemli olan evinizden o sokağa gelene kadar harcadığınız süreyle birlikte TOPLAM sürenin (`dist[u] + w`) kısalmasıdır.',
+        'Navigasyon uygulamasında evinizden (a) şehirdeki diğer tüm ilçelere en kısa sürüş süresini hesaplıyorsunuz. Tek bir ara sokağın 2 dakika olması yetmez; önemli olan evinizden o sokağa gelene kadar harcadığınız süreyle birlikte TOPLAM sürenin (dist[u] + w) kısalmasıdır.',
       glossary: [
         { term: 'Tek Kaynaklı En Kısa Yol (SSSP)', def: 'Tek bir başlangıç düğümünden çizgedeki diğer tüm düğümlere olan minimum toplam mesafe.' },
-        { term: 'Kenar Gevşetme (Edge Relaxation)', def: '`dist[u] + w(u, v) < dist[v]` ise `dist[v]`’yi daha kısa olan bu yeni değerle güncelleme işlemi.' },
+        { term: 'Kenar Gevşetme (Edge Relaxation)', def: 'dist[u] + w(u, v) < dist[v] ise dist[v]’yi daha kısa olan bu yeni değerle güncelleme işlemi.' },
         { term: 'visited[] (Kesinleşen Küme)', def: 'En kısa mesafesi kesinleşmiş düğümleri tutar; negatif kenar yoksa bir daha küçülmez.' },
-        { term: 'Negatif Ağırlık Tuzağı', def: 'Negatif kenar varsa, `visited[u] = true` yapılan bir düğüme sonradan daha kısa bir yol bulunabileceği için Dijkstra bozulur (Bellman-Ford gerekir).' },
+        { term: 'Negatif Ağırlık Tuzağı', def: 'Negatif kenar varsa, visited[u] = true yapılan bir düğüme sonradan daha kısa bir yol bulunabileceği için Dijkstra bozulur (Bellman-Ford gerekir).' },
       ],
       howItWorks: [
-        'Başlangıç: Tüm düğümler için `dist[i] = INF`, `visited[i] = false`, `prev[i] = -1` yapılır. Kaynak düğüm için `dist[kaynak] = 0` atanır.',
-        'Minimum Seçim: `visited[i] == false` olanlar arasından `dist[i]` değeri EN KÜÇÜK olan `u` düğümü seçilir ve `visited[u] = true` olarak kesinleştirilir.',
-        'Gevşetme (Relaxation): `u`’nun ziyaret edilmemiş her komşusu `v` için `if (dist[u] + G[u][v] < dist[v])` ise `dist[v] = dist[u] + G[u][v]` ve `prev[v] = u` yapılır.',
-        'Yol Geri İzleme: Algoritma bittiğinde herhangi bir hedef düğüm `t`’den `prev[t]` dizisini geriye doğru takip ederek tam rota yazdırılır.',
+        'Başlangıç: Tüm düğümler için dist[i] = INF, visited[i] = false, prev[i] = -1 yapılır. Kaynak düğüm için dist[kaynak] = 0 atanır.',
+        'Minimum Seçim: visited[i] == false olanlar arasından dist[i] değeri EN KÜÇÜK olan u düğümü seçilir ve visited[u] = true olarak kesinleştirilir.',
+        'Gevşetme (Relaxation): u’nun ziyaret edilmemiş her komşusu v için if (dist[u] + G[u][v] < dist[v]) ise dist[v] = dist[u] + G[u][v] ve prev[v] = u yapılır.',
+        'Yol Geri İzleme: Algoritma bittiğinde herhangi bir hedef düğüm t’den prev[t] dizisini geriye doğru takip ederek tam rota yazdırılır.',
         'Karmaşıklık: Komşuluk matrisinde O(V²), Min-Heap (Öncelik Kuyruğu) + Komşuluk Listesinde O((V + E) log V)’dir.',
       ],
       keyPoints: [
-        'Prim MST ile Dijkstra kodu neredeyse ikizdir; TEK satır fark vardır: Prim `G[u][v] < key[v]`, Dijkstra `dist[u] + G[u][v] < dist[v]` kontrol eder!',
+        'Prim MST ile Dijkstra kodu neredeyse ikizdir; TEK satır fark vardır: Prim G[u][v] < key[v], Dijkstra dist[u] + G[u][v] < dist[v] kontrol eder!',
         'Aynı çizgede Prim MST ağacı ile Dijkstra En Kısa Yol ağacı her zaman aynı DEĞİLDİR (aşağıdaki üçgen karşı-örneğe bakın).',
         'Dijkstra negatif ağırlıklı kenarlarda çalışmaz; negatif kenar varsa Bellman-Ford O(V·E) kullanılır.',
       ],
@@ -811,7 +811,7 @@ Toplam MST Agirligi: 23`,
       workedExample: {
         title: 'Kodsuz Çözüm: 2025 Final S4 (a..g) & 2023 Ek S7 (C → E) Dijkstra Tablosu',
         scenario:
-          '2025 Final `a..g` grafında `a` düğümünden tüm düğümlere Dijkstra `dist[]` ve `prev[]` evrimini çıkaralım (kenarlar: `a-b:4, a-c:7, a-d:3, c-f:2, d-f:6, d-g:4, b-g:2, b-e:6, e-g:7`).',
+          '2025 Final a..g grafında a düğümünden tüm düğümlere Dijkstra dist[] ve prev[] evrimini çıkaralım (kenarlar: a-b:4, a-c:7, a-d:3, c-f:2, d-f:6, d-g:4, b-g:2, b-e:6, e-g:7).',
         table: {
           headers: ['Adım', 'Kesinleşen (u)', 'a', 'b', 'c', 'd', 'e', 'f', 'g'],
           rows: [
@@ -826,7 +826,7 @@ Toplam MST Agirligi: 23`,
           ],
         },
         conclusion:
-          '2025 Final `a..g` Dijkstra sonucu: `a=0, d=3, b=4, g=6 (a→b→g), c=7 (a→c), f=9 (a→d→f veya a→c→f), e=10 (a→b→e)`. Not: 2023 Ek S7’de de aynı mantıkla `C→A(1)→B(3)→E(5)` yolu, `C→D(1)→E(8)` yolunu gevşeterek 5 bulunur.',
+          '2025 Final a..g Dijkstra sonucu: a=0, d=3, b=4, g=6 (a→b→g), c=7 (a→c), f=9 (a→d→f veya a→c→f), e=10 (a→b→e). Not: 2023 Ek S7’de de aynı mantıkla C→A(1)→B(3)→E(5) yolu, C→D(1)→E(8) yolunu gevşeterek 5 bulunur.',
       },
       sim: {
         engine: 'graph',
@@ -907,13 +907,13 @@ Hedef 5 | Mesafe = 9 | Yol: 0 -> 3 -> 5
 Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
       examFocus: {
         patterns: [
-          'Kaynak düğümden tüm düğümlere Dijkstra `dist[]` tablosu çıkarma (2025 Final S4, 2023 Ek S7, 2018 Mazeret S1)',
+          'Kaynak düğümden tüm düğümlere Dijkstra dist[] tablosu çıkarma (2025 Final S4, 2023 Ek S7, 2018 Mazeret S1)',
           'Dijkstra vs Prim MST farkını tek satır kod veya karşı-örnekle açıklama',
           'Negatif kenarda Dijkstra’nın neden başarısız olduğunu açıklama',
         ],
         pitfalls: [
-          'Bir düğümü gevşetirken `dist[u]`’yu eklemeyi unutmak (yalnızca kenar ağırlığını yazmak).',
-          'İlk bulunan yolu kesin sanıp sonraki adımlarda daha kısa bir yol geldiğinde (örn. `g: 7(d) → 6(b)`) güncellememek.',
+          'Bir düğümü gevşetirken dist[u]’yu eklemeyi unutmak (yalnızca kenar ağırlığını yazmak).',
+          'İlk bulunan yolu kesin sanıp sonraki adımlarda daha kısa bir yol geldiğinde (örn. g: 7(d) → 6(b)) güncellememek.',
         ],
       },
     },
@@ -950,16 +950,16 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
       questionType: 'Ağaç / Graf Çizimi',
       imageKeys: ['2018_sinavlar/2018_sinavlar_sayfa_1.jpg'],
       questionText:
-        'Verilen 9 düğümlü (`A..I`) yönsüz ağırlıklı grafta `A` verteksi başlangıç alındığında yayılım ağaçlarını çiziniz:\na) Breadth First Search (BFS)\nb) Depth First Search (DFS)\nc) Prim’s Algoritması\nd) Dijkstra Algoritması\n(Kenarlar: `A-B:2, B-C:2, C-E:3, B-E:2, A-E:3, A-D:2, A-H:5, H-D:2, H-G:2, G-D:3, D-F:3, E-I:1`)',
+        'Verilen 9 düğümlü (A..I) yönsüz ağırlıklı grafta A verteksi başlangıç alındığında yayılım ağaçlarını çiziniz:\na) Breadth First Search (BFS)\nb) Depth First Search (DFS)\nc) Prim’s Algoritması\nd) Dijkstra Algoritması\n(Kenarlar: A-B:2, B-C:2, C-E:3, B-E:2, A-E:3, A-D:2, A-H:5, H-D:2, H-G:2, G-D:3, D-F:3, E-I:1)',
       whatIsAsked:
-        'Aynı 9 düğümlü graf üzerinde 4 farklı graf algoritmasının ürettiği ağaçları ve Prim vs Dijkstra farkını (`A-E:3` vs `A-B-E:4`) göstermek.',
+        'Aynı 9 düğümlü graf üzerinde 4 farklı graf algoritmasının ürettiği ağaçları ve Prim vs Dijkstra farkını (A-E:3 vs A-B-E:4) göstermek.',
       strategy:
-        'BFS ve DFS kenar ağırlıklarını görmezden gelir (alfabetik öncelikle çalışır). Prim MST her adımda EN UCUZ TEK KENARI seçer (`V - 1 = 8` kenar), Dijkstra ise `A`’dan KÜMÜLATİF en kısa mesafeyi seçer (`A→E` doğrudan 3, `A→B→E` ise 4’tür!).',
+        'BFS ve DFS kenar ağırlıklarını görmezden gelir (alfabetik öncelikle çalışır). Prim MST her adımda EN UCUZ TEK KENARI seçer (V - 1 = 8 kenar), Dijkstra ise A’dan KÜMÜLATİF en kısa mesafeyi seçer (A→E doğrudan 3, A→B→E ise 4’tür!).',
       steps: [
-        'a) BFS (`A`’dan, alfabetik): `A` → komşular `B, D, E, H` → `B`’den `C`, `D`’den `F, G`, `E`’den `I`. Ziyaret: `A, B, D, E, H, C, F, G, I`.',
-        'b) DFS (`A`’dan, alfabetik): `A → B → C → E → I` (geri dön `A`) → `D → F` → `G → H`. Ziyaret: `A, B, C, E, I, D, F, G, H`.',
-        'c) Prim MST (`A`’dan, 8 kenar): `A-B(2)`, `A-D(2)`, `B-C(2)`, `B-E(2)`, `E-I(1)`, `D-H(2)`, `H-G(2)`, `D-F(3)` → Toplam MST = **16**.',
-        'd) Dijkstra (`A`’dan): `A=0`, `B=2(A)`, `D=2(A)`, `E=3(A)`, `C=4(B)`, `H=4(D)`, `I=4(E)`, `F=5(D)`, `G=5(D)`.',
+        'a) BFS (A’dan, alfabetik): A → komşular B, D, E, H → B’den C, D’den F, G, E’den I. Ziyaret: A, B, D, E, H, C, F, G, I.',
+        'b) DFS (A’dan, alfabetik): A → B → C → E → I (geri dön A) → D → F → G → H. Ziyaret: A, B, C, E, I, D, F, G, H.',
+        'c) Prim MST (A’dan, 8 kenar): A-B(2), A-D(2), B-C(2), B-E(2), E-I(1), D-H(2), H-G(2), D-F(3) → Toplam MST = 16.',
+        'd) Dijkstra (A’dan): A=0, B=2(A), D=2(A), E=3(A), C=4(B), H=4(D), I=4(E), F=5(D), G=5(D).',
       ],
       traceTable: {
         headers: ['Algoritma', 'Seçilen Kenarlar / Ziyaret Sırası', 'Özet Sonuç'],
@@ -970,15 +970,35 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
           ['d) Dijkstra (A)', 'A:0, B:2, D:2, E:3(A), C:4(B), H:4(D), I:4(E), F:5(D), G:5(D)', 'A→E yolu 3 (A→B→E=4’ten kısa!)'],
         ],
       },
-      sim: {
-        engine: 'graph',
-        defaultMode: 'prim',
-        defaultInput: 'exam-2018-but',
-        title: 'Birebir Canlı Simülasyon: 2018 Büt S1 (9 Düğüm A..I — BFS/DFS/Prim/Dijkstra)',
-      },
-      finalResult: 'Prim MST Toplam = **16** (8 kenar). Dijkstra(A): `A:0, B:2, D:2, E:3, C:4, H:4, I:4, F:5, G:5`.',
+      sims: [
+        {
+          engine: 'graph',
+          defaultMode: 'bfs',
+          defaultInput: 'exam-2018-but',
+          title: 'Cevap 1 Simülasyonu — 2018 Büt S1: A’dan BFS',
+        },
+        {
+          engine: 'graph',
+          defaultMode: 'dfs',
+          defaultInput: 'exam-2018-but',
+          title: 'Cevap 2 Simülasyonu — 2018 Büt S1: A’dan DFS',
+        },
+        {
+          engine: 'graph',
+          defaultMode: 'prim',
+          defaultInput: 'exam-2018-but',
+          title: 'Cevap 3 Simülasyonu — 2018 Büt S1: Prim MST',
+        },
+        {
+          engine: 'graph',
+          defaultMode: 'dijkstra',
+          defaultInput: 'exam-2018-but',
+          title: 'Cevap 4 Simülasyonu — 2018 Büt S1: A’dan Dijkstra En Kısa Yollar',
+        },
+      ],
+      finalResult: 'Prim MST Toplam = 16 (8 kenar). Dijkstra(A): A:0, B:2, D:2, E:3, C:4, H:4, I:4, F:5, G:5.',
       pitfall:
-        'Dijkstra’da `E` düğümüne `A → B → E` (2+2=4) yazıp doğrudan kenar `A → E` (3) yolunu gözden kaçırmak!',
+        'Dijkstra’da E düğümüne A → B → E (2+2=4) yazıp doğrudan kenar A → E (3) yolunu gözden kaçırmak!',
     },
     {
       id: 't11-q2',
@@ -991,14 +1011,14 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
       questionText:
         'Kendisine parametre olarak bir Grafı tutan komşuluk matrisi alan ve grafın tam bağlı (complete graph) olup olmadığını bulan bir metot yazınız.',
       whatIsAsked:
-        'Kendi kendine döngü (ana köşegen `i == j`) hariç her `(i, j)` çifti arasında kenar (`G[i][j] != 0`) olup olmadığını O(V²) sürede kontrol etmek.',
+        'Kendi kendine döngü (ana köşegen i == j) hariç her (i, j) çifti arasında kenar (G[i][j] != 0) olup olmadığını O(V²) sürede kontrol etmek.',
       strategy:
-        'Çift `for` döngüsüyle tüm `i, j` çiftlerini gez; `if (i != j && G[i][j] == 0)` yakalandığı anda `return false;` döndür! Köşegen (`i == j`) mutlaka atlanmalıdır.',
+        'Çift for döngüsüyle tüm i, j çiftlerini gez; if (i != j && G[i][j] == 0) yakalandığı anda return false; döndür! Köşegen (i == j) mutlaka atlanmalıdır.',
       steps: [
-        '`int n = G.length;` al.',
-        '`for (int i = 0; i < n; i++)` ve `for (int j = 0; j < n; j++)` ile matrisi tara.',
-        '`if (i != j && G[i][j] == 0)` ise eksik kenar vardır → anında `return false;`.',
-        'Tüm köşegen dışı hücreler sıfırdan farklıysa `return true;`.',
+        'int n = G.length; al.',
+        'for (int i = 0; i < n; i++) ve for (int j = 0; j < n; j++) ile matrisi tara.',
+        'if (i != j && G[i][j] == 0) ise eksik kenar vardır → anında return false;.',
+        'Tüm köşegen dışı hücreler sıfırdan farklıysa return true;.',
       ],
       sim: {
         engine: 'graph',
@@ -1025,7 +1045,7 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
       consoleOutput: `K4 matrisi -> tamBagliMi: true | 1 kenar eksik -> false`,
       finalResult: 'O(V²) zamanda grafın tam bağlı ($K_n$) olup olmadığı belirlenir.',
       pitfall:
-        '`i != j` şartını unutmak! Basit graflarda ana köşegen `G[i][i] == 0` olduğu için `i != j` yazılmazsa metot her zaman `false` döner.',
+        'i != j şartını unutmak! Basit graflarda ana köşegen G[i][i] == 0 olduğu için i != j yazılmazsa metot her zaman false döner.',
     },
     {
       id: 't11-q3',
@@ -1036,16 +1056,16 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
       questionType: 'Ağaç / Graf Çizimi',
       imageKeys: ['2018_sinavlar/2018_sinavlar_sayfa_4.jpg'],
       questionText:
-        'Orijinal şekilde verilen 8 düğümlü (`A..H`) yönsüz grafta (Kenarlar: `A-B, A-C, A-D, A-E, B-C, B-E, C-D, C-E, C-F, C-H, D-F, D-G, F-G, G-H`) `A` düğümünden başlayarak Breadth First Search (BFS) ve Depth First Search (DFS) dolaşımlarını ve yayılım ağaçlarını gösteriniz.',
+        'Orijinal şekilde verilen 8 düğümlü (A..H) yönsüz grafta (Kenarlar: A-B, A-C, A-D, A-E, B-C, B-E, C-D, C-E, C-F, C-H, D-F, D-G, F-G, G-H) A düğümünden başlayarak Breadth First Search (BFS) ve Depth First Search (DFS) dolaşımlarını ve yayılım ağaçlarını gösteriniz.',
       whatIsAsked:
-        '8 düğümlü ağırlıksız yönsüz grafta `A` başlangıç düğümünden alfabetik öncelikle BFS (Kuyruk) ve DFS (Yığıt) ziyaret sıralarını ve 7 kenarlı ağaçlarını çıkarmak.',
+        '8 düğümlü ağırlıksız yönsüz grafta A başlangıç düğümünden alfabetik öncelikle BFS (Kuyruk) ve DFS (Yığıt) ziyaret sıralarını ve 7 kenarlı ağaçlarını çıkarmak.',
       strategy:
-        '`A`’nın doğrudan 4 komşusu vardır: `B, C, D, E`. BFS’de bunların tamamı Seviye 1’de kuyruğa girer; ardından `C`’den `F, H` ve `D`’den `G` keşfedilir. DFS’de ise `A → B → C → D → F → G → H` dibe kadar inip geri dönerek `E`’yi ziyaret eder!',
+        'A’nın doğrudan 4 komşusu vardır: B, C, D, E. BFS’de bunların tamamı Seviye 1’de kuyruğa girer; ardından C’den F, H ve D’den G keşfedilir. DFS’de ise A → B → C → D → F → G → H dibe kadar inip geri dönerek E’yi ziyaret eder!',
       steps: [
-        'BFS (`A`’dan, alfabetik): `A` → `B, C, D, E` kuyruğa girer. `B`’den yeni düğüm yok; `C`’den `F, H` girer; `D`’den `G` girer → Sıra: **`A → B → C → D → E → F → H → G`**.',
-        'BFS Ağacı Kenarları (7 adet): `A-B, A-C, A-D, A-E, C-F, C-H, D-G`.',
-        'DFS (`A`’dan, alfabetik): `A → B → C → D → F → G → H` (H’nin tüm komşuları ziyaretli, geri dön `C`) → `C`’nin kalan komşusu `E` → Sıra: **`A → B → C → D → F → G → H → E`**.',
-        'DFS Ağacı Kenarları (7 adet): `A-B, B-C, C-D, D-F, F-G, G-H, C-E`.',
+        'BFS (A’dan, alfabetik): A → B, C, D, E kuyruğa girer. B’den yeni düğüm yok; C’den F, H girer; D’den G girer → Sıra: A → B → C → D → E → F → H → G.',
+        'BFS Ağacı Kenarları (7 adet): A-B, A-C, A-D, A-E, C-F, C-H, D-G.',
+        'DFS (A’dan, alfabetik): A → B → C → D → F → G → H (H’nin tüm komşuları ziyaretli, geri dön C) → C’nin kalan komşusu E → Sıra: A → B → C → D → F → G → H → E.',
+        'DFS Ağacı Kenarları (7 adet): A-B, B-C, C-D, D-F, F-G, G-H, C-E.',
       ],
       traceTable: {
         headers: ['Algoritma', 'Ziyaret Sırası', 'Yayılım Ağacı Kenarları (7 Kenar)'],
@@ -1054,15 +1074,23 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
           ['DFS (Yığıt)', 'A → B → C → D → F → G → H → E', 'A-B, B-C, C-D, D-F, F-G, G-H, C-E'],
         ],
       },
-      sim: {
-        engine: 'graph',
-        defaultMode: 'bfs',
-        defaultInput: 'exam-2018-final-s3',
-        title: 'Birebir Canlı Simülasyon: 2018 Final S3 (8 Düğüm A..H — BFS & DFS)',
-      },
-      finalResult: 'BFS: **`A, B, C, D, E, F, H, G`**  |  DFS: **`A, B, C, D, F, G, H, E`**.',
+      sims: [
+        {
+          engine: 'graph',
+          defaultMode: 'bfs',
+          defaultInput: 'exam-2018-final-s3',
+          title: 'Cevap 1 Simülasyonu — 2018 Final S3: A’dan BFS',
+        },
+        {
+          engine: 'graph',
+          defaultMode: 'dfs',
+          defaultInput: 'exam-2018-final-s3',
+          title: 'Cevap 2 Simülasyonu — 2018 Final S3: A’dan DFS',
+        },
+      ],
+      finalResult: 'BFS: A, B, C, D, E, F, H, G  |  DFS: A, B, C, D, F, G, H, E.',
       pitfall:
-        'BFS’de `B` kuyruktan çıktığında `C` ve `E` zaten `A` tarafından ziyaret edildiği için tekrar kuyruğa eklenmez!',
+        'BFS’de B kuyruktan çıktığında C ve E zaten A tarafından ziyaret edildiği için tekrar kuyruğa eklenmez!',
     },
     {
       id: 't11-q4',
@@ -1073,18 +1101,18 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
       questionType: 'Ağaç / Graf Çizimi',
       imageKeys: ['2018_sinavlar/2018_sinavlar_sayfa_2.jpg'],
       questionText:
-        'A) (20p) Şekil 1’deki yönsüz ağırlıklı grafta (`A-B:2, A-C:4, A-H:4, B-C:3, B-D:6, B-F:3, B-G:3, C-E:1, D-F:4, D-G:1, D-H:5, E-H:2`) `A` başlangıç alındığında BFS, DFS, Prim ve Dijkstra yayılım ağaçlarını çiziniz.\nB) (15p) Şekil 2’deki yönlü grafta (`A→B, A→E, B→C, E→B, E→D, E→H, D→C, D→G, C→G, C→F, G→H`) `A` başlangıç alındığında BFS ve DFS yayılım ağaçlarını çiziniz.',
+        'A) (20p) Şekil 1’deki yönsüz ağırlıklı grafta (A-B:2, A-C:4, A-H:4, B-C:3, B-D:6, B-F:3, B-G:3, C-E:1, D-F:4, D-G:1, D-H:5, E-H:2) A başlangıç alındığında BFS, DFS, Prim ve Dijkstra yayılım ağaçlarını çiziniz.\nB) (15p) Şekil 2’deki yönlü grafta (A→B, A→E, B→C, E→B, E→D, E→H, D→C, D→G, C→G, C→F, G→H) A başlangıç alındığında BFS ve DFS yayılım ağaçlarını çiziniz.',
       whatIsAsked:
         'Orijinal fotoğraftaki iki ayrı 8 düğümlü graf üzerinde tüm istenen yayılım ağaçlarını (Şekil 1’de Prim MST = 15 & Dijkstra; Şekil 2’de yönlü BFS & DFS) eksiksiz çıkarmak.',
       strategy:
-        'Şekil 1’de `H-E(2)` çapraz kenarını kaçırma! Şekil 2’de ise yönlü oklar (`E→B`, `D→C`, `C→G`, `G→H`) yalnızca ok yönünde izlenir. Üstteki simülatörde "Sınav Grafı Seçici" menüsünden hem Şekil 1 hem Şekil 2’yi birebir çalıştırabilirsin!',
+        'Şekil 1’de H-E(2) çapraz kenarını kaçırma! Şekil 2’de ise yönlü oklar (E→B, D→C, C→G, G→H) yalnızca ok yönünde izlenir. Üstteki simülatörde "Sınav Grafı Seçici" menüsünden hem Şekil 1 hem Şekil 2’yi birebir çalıştırabilirsin!',
       steps: [
-        'Şekil 1 BFS (`A`): `A` → `B, C, H` → `B`’den `D, F, G`, `C`’den `E` → Sıra: `A, B, C, H, D, F, G, E`.',
-        'Şekil 1 DFS (`A`): `A → B → C → E → H → D → F` (geri `D`) → `G` → Sıra: `A, B, C, E, H, D, F, G`.',
-        'Şekil 1 Prim MST (`A`, 7 kenar): `A-B(2), B-C(3), C-E(1), E-H(2), B-F(3), B-G(3), G-D(1)` → **Toplam MST = 15**.',
-        'Şekil 1 Dijkstra (`A`): `A=0, B=2(A), C=4(A), H=4(A), E=5(C), F=5(B), G=5(B), D=6(G)`.',
-        'Şekil 2 Yönlü BFS (`A`): `A → B, E → C, D, H → F, G` → Sıra: **`A, B, E, C, D, H, F, G`**.',
-        'Şekil 2 Yönlü DFS (`A`): `A → B → C → F` (geri `C`) → `G → H` (geri `A`) → `E → D` → Sıra: **`A, B, C, F, G, H, E, D`**.',
+        'Şekil 1 BFS (A): A → B, C, H → B’den D, F, G, C’den E → Sıra: A, B, C, H, D, F, G, E.',
+        'Şekil 1 DFS (A): A → B → C → E → H → D → F (geri D) → G → Sıra: A, B, C, E, H, D, F, G.',
+        'Şekil 1 Prim MST (A, 7 kenar): A-B(2), B-C(3), C-E(1), E-H(2), B-F(3), B-G(3), G-D(1) → Toplam MST = 15.',
+        'Şekil 1 Dijkstra (A): A=0, B=2(A), C=4(A), H=4(A), E=5(C), F=5(B), G=5(B), D=6(G).',
+        'Şekil 2 Yönlü BFS (A): A → B, E → C, D, H → F, G → Sıra: A, B, E, C, D, H, F, G.',
+        'Şekil 2 Yönlü DFS (A): A → B → C → F (geri C) → G → H (geri A) → E → D → Sıra: A, B, C, F, G, H, E, D.',
       ],
       traceTable: {
         headers: ['Şekil & Algoritma', 'Seçilen Kenarlar / Ziyaret Sırası', 'Sonuç'],
@@ -1096,15 +1124,35 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
           ['Şekil 2 — Yönlü DFS (A)', 'A→B, B→C, C→F, C→G, G→H, A→E, E→D', 'A, B, C, F, G, H, E, D'],
         ],
       },
-      sim: {
-        engine: 'graph',
-        defaultMode: 'prim',
-        defaultInput: 'exam-2018-maz-1',
-        title: 'Birebir Canlı Simülasyon: 2018 Mazeret Şekil 1 (Menüden "Şekil 2 Yönlü" Seçilebilir!)',
-      },
-      finalResult: 'Şekil 1 Prim MST = **15**, Dijkstra `D = 6`. Şekil 2 Yönlü BFS: `A,B,E,C,D,H,F,G` | DFS: `A,B,C,F,G,H,E,D`.',
+      sims: [
+        {
+          engine: 'graph',
+          defaultMode: 'prim',
+          defaultInput: 'exam-2018-maz-1',
+          title: 'Şekil 1 (Yönsüz) Simülasyonu — Prim MST',
+        },
+        {
+          engine: 'graph',
+          defaultMode: 'dijkstra',
+          defaultInput: 'exam-2018-maz-1',
+          title: 'Şekil 1 (Yönsüz) Simülasyonu — A’dan Dijkstra En Kısa Yollar',
+        },
+        {
+          engine: 'graph',
+          defaultMode: 'bfs',
+          defaultInput: 'exam-2018-maz-2',
+          title: 'Şekil 2 (Yönlü) Simülasyonu — A’dan BFS',
+        },
+        {
+          engine: 'graph',
+          defaultMode: 'dfs',
+          defaultInput: 'exam-2018-maz-2',
+          title: 'Şekil 2 (Yönlü) Simülasyonu — A’dan DFS',
+        },
+      ],
+      finalResult: 'Şekil 1 Prim MST = 15, Dijkstra D = 6. Şekil 2 Yönlü BFS: A,B,E,C,D,H,F,G | DFS: A,B,C,F,G,H,E,D.',
       pitfall:
-        'Şekil 1’de `D`’ye doğrudan `A→B→D (8)` veya `A→H→D (9)` gitmek yerine `A→B→G→D (2+3+1 = 6)` yolunu görmemek!',
+        'Şekil 1’de D’ye doğrudan A→B→D (8) veya A→H→D (9) gitmek yerine A→B→G→D (2+3+1 = 6) yolunu görmemek!',
     },
     {
       id: 't11-q5',
@@ -1115,14 +1163,14 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
       questionType: 'Çıktı / İzleme',
       imageKeys: ['2022_final/2022_final_sayfa_3.jpg'],
       questionText:
-        'Orijinal şekilde verilen 6 düğümlü (`0..5`) yönlü grafta (`0→1, 0→2, 2→1, 1→3, 1→4, 2→4, 3→4, 3→5, 4→5`) `"0"` nolu düğümden başlanarak DFS ve BFS esnasında yığıt/kuyruğa eklenen (`E`) ve çıkarılan (`C`) elemanların sırasını veriniz (küçük nolu düğüm önceliklidir).',
+        'Orijinal şekilde verilen 6 düğümlü (0..5) yönlü grafta (0→1, 0→2, 2→1, 1→3, 1→4, 2→4, 3→4, 3→5, 4→5) "0" nolu düğümden başlanarak DFS ve BFS esnasında yığıt/kuyruğa eklenen (E) ve çıkarılan (C) elemanların sırasını veriniz (küçük nolu düğüm önceliklidir).',
       whatIsAsked:
-        'Orijinal fotoğraftaki `2 → 1` ok yönüne (yukarı yönlü!) dikkat ederek resmi cevap anahtarındaki E/C (Ekleme/Çıkarma) sırasını çıkarmak.',
+        'Orijinal fotoğraftaki 2 → 1 ok yönüne (yukarı yönlü!) dikkat ederek resmi cevap anahtarındaki E/C (Ekleme/Çıkarma) sırasını çıkarmak.',
       strategy:
-        'KRİTİK DETAY: 1 ile 2 arasındaki ok `1 → 2` DEĞİL, **`2 → 1`** yönündedir! Bu yüzden DFS’de `0 → 1`’e gidince `1`’den `2`’ye GEÇİLEMEZ; `1 → 3 → 4 → 5` dibe kadar inip `0`’a geri döndükten sonra `2` ziyaret edilir!',
+        'KRİTİK DETAY: 1 ile 2 arasındaki ok 1 → 2 DEĞİL, 2 → 1 yönündedir! Bu yüzden DFS’de 0 → 1’e gidince 1’den 2’ye GEÇİLEMEZ; 1 → 3 → 4 → 5 dibe kadar inip 0’a geri döndükten sonra 2 ziyaret edilir!',
       steps: [
-        'DFS (Özyineleme / Yığıt giriş `E`, çıkış `C`): `0E → 1E → 3E → 4E → 5E` (5’in çıkışı yok: `5C`, 4 bitti: `4C`, 3 bitti: `3C`, 1 bitti: `1C`) → `0`’ın diğer komşusu `2E → 2C` (1 ve 4 ziyaretli!) → `0C`.',
-        'BFS (Kuyruk giriş `E`, çıkış `C`): `0E` → `0` komşuları `1E, 2E` (`0C`) → `1` komşuları `3E, 4E` (`1C`) → `2` yeni komşu yok (`2C`) → `3` komşusu `5E` (`3C`) → `4C` → `5C`.',
+        'DFS (Özyineleme / Yığıt giriş E, çıkış C): 0E → 1E → 3E → 4E → 5E (5’in çıkışı yok: 5C, 4 bitti: 4C, 3 bitti: 3C, 1 bitti: 1C) → 0’ın diğer komşusu 2E → 2C (1 ve 4 ziyaretli!) → 0C.',
+        'BFS (Kuyruk giriş E, çıkış C): 0E → 0 komşuları 1E, 2E (0C) → 1 komşuları 3E, 4E (1C) → 2 yeni komşu yok (2C) → 3 komşusu 5E (3C) → 4C → 5C.',
       ],
       traceTable: {
         headers: ['Algoritma', 'Resmi Sınav E / C Sırası', 'Ziyaret Sırası'],
@@ -1131,15 +1179,23 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
           ['BFS (0’dan)', '0E, 1E, 2E, 0C, 3E, 4E, 1C, 2C, 5E, 3C, 4C, 5C', '0 → 1 → 2 → 3 → 4 → 5'],
         ],
       },
-      sim: {
-        engine: 'graph',
-        defaultMode: 'dfs',
-        defaultInput: 'exam-2022-s1d',
-        title: 'Birebir Canlı Simülasyon: 2022 Final S1d (Doğru `2→1` Oklu Yönlü Graf)',
-      },
-      finalResult: 'DFS: **`0 → 1 → 3 → 4 → 5 → 2`** (`0E,1E,3E,4E,5E,5C,4C,3C,1C,2E,2C,0C`)  |  BFS: **`0 → 1 → 2 → 3 → 4 → 5`**.',
+      sims: [
+        {
+          engine: 'graph',
+          defaultMode: 'dfs',
+          defaultInput: 'exam-2022-s1d',
+          title: 'Cevap 1 Simülasyonu — 2022 Final S1d: 0’dan DFS (Yönlü Graf, 2→1)',
+        },
+        {
+          engine: 'graph',
+          defaultMode: 'bfs',
+          defaultInput: 'exam-2022-s1d',
+          title: 'Cevap 2 Simülasyonu — 2022 Final S1d: 0’dan BFS (Yönlü Graf, 2→1)',
+        },
+      ],
+      finalResult: 'DFS: 0 → 1 → 3 → 4 → 5 → 2 (0E,1E,3E,4E,5E,5C,4C,3C,1C,2E,2C,0C)  |  BFS: 0 → 1 → 2 → 3 → 4 → 5.',
       pitfall:
-        '`2 → 1` okunu ters okuyup `1 → 2` sanmak! Orijinal sınav kağıdında ok 2’den 1’e yukarı bakar.',
+        '2 → 1 okunu ters okuyup 1 → 2 sanmak! Orijinal sınav kağıdında ok 2’den 1’e yukarı bakar.',
     },
     {
       id: 't11-q6',
@@ -1150,20 +1206,20 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
       questionType: 'Kod Yazma',
       imageKeys: ['2022_final/2022_final_sayfa_1.jpg', '2022_final/2022_final_sayfa_2.jpg'],
       questionText:
-        'Yönsüz ve ağırlıksız bir grafı oluşturmak için sadece her düğümün derecesini tutan `int[] derece` dizisi bulunmaktadır. Bu diziyi kullanarak grafı temsil eden komşuluk matrisini oluşturan `int[][] kmatris(int[] derece)` metodunu yazınız. Örn: `derece[] = {2, 2, 1, 1}`.',
+        'Yönsüz ve ağırlıksız bir grafı oluşturmak için sadece her düğümün derecesini tutan int[] derece dizisi bulunmaktadır. Bu diziyi kullanarak grafı temsil eden komşuluk matrisini oluşturan int[][] kmatris(int[] derece) metodunu yazınız. Örn: derece[] = {2, 2, 1, 1}.',
       whatIsAsked:
-        'Her düğümün kalan derecesini takip ederek simetrik (`matris[i][j] = matris[j][i] = 1`) ve kendi kendine döngüsüz (`i != j`) komşuluk matrisini oluşturmak.',
+        'Her düğümün kalan derecesini takip ederek simetrik (matris[i][j] = matris[j][i] = 1) ve kendi kendine döngüsüz (i != j) komşuluk matrisini oluşturmak.',
       strategy:
-        'Orijinal diziyi bozmamak için `kalan[]` kopyası al. Her `i` için `j = i + 1 .. n - 1` tararken `kalan[i] > 0 && kalan[j] > 0 && matris[i][j] == 0` ise iki düğümü simetrik bağlayıp ikisinin de `kalan` derecesini 1 azalt!',
+        'Orijinal diziyi bozmamak için kalan[] kopyası al. Her i için j = i + 1 .. n - 1 tararken kalan[i] > 0 && kalan[j] > 0 && matris[i][j] == 0 ise iki düğümü simetrik bağlayıp ikisinin de kalan derecesini 1 azalt!',
       steps: [
-        '`int[][] matris = new int[n][n];` ve `kalan[]` kopyasını oluştur.',
-        'Her `(i, j)` (`j > i`) çiftinde ikisinin de kalan derecesi `> 0` ise `matris[i][j] = 1; matris[j][i] = 1;` yaz ve `kalan[i]--, kalan[j]--` azalt.',
+        'int[][] matris = new int[n][n]; ve kalan[] kopyasını oluştur.',
+        'Her (i, j) (j > i) çiftinde ikisinin de kalan derecesi > 0 ise matris[i][j] = 1; matris[j][i] = 1; yaz ve kalan[i]--, kalan[j]-- azalt.',
       ],
       sim: {
         engine: 'graph',
         defaultMode: 'bfs',
         defaultInput: 'exam-2022-s4',
-        title: 'Görsel + Simetrik Matris: `derece[] = {2, 2, 1, 1}` Grafı (2 — 0 — 1 — 3)',
+        title: 'Görsel + Simetrik Matris: derece[] = {2, 2, 1, 1} Grafı (2 — 0 — 1 — 3)',
       },
       codeKey: 't11-exam-q6-kmatris',
       codeTitle: 'KMatrisUret2022.java — Derece Dizisinden Simetrik Komşuluk Matrisi',
@@ -1191,9 +1247,9 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
     }
 }`,
       consoleOutput: `derece={2,2,1,1} -> Kenarlar: (0-1), (0-2), (1-3) -> Simetrik 4x4 matris`,
-      finalResult: '`derece[] = {2, 2, 1, 1}` için `(0-1), (0-2), (1-3)` kenarlı simetrik 4×4 matris üretilir.',
+      finalResult: 'derece[] = {2, 2, 1, 1} için (0-1), (0-2), (1-3) kenarlı simetrik 4×4 matris üretilir.',
       pitfall:
-        'Sadece `matris[i][j] = 1;` yazıp `matris[j][i] = 1;` simetriğini unutmak veya `kalan[j]`’yi azaltmamak!',
+        'Sadece matris[i][j] = 1; yazıp matris[j][i] = 1; simetriğini unutmak veya kalan[j]’yi azaltmamak!',
     },
     {
       id: 't11-q7',
@@ -1204,14 +1260,14 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
       questionType: 'Ağaç / Graf Çizimi',
       imageKeys: ['2022_final/2022_final_sayfa_2.jpg'],
       questionText:
-        'a) (5p) 12 düğümlü (`0..11`) yönlü ağırlıklı graf (`0→4:1, 0→5:5, 1→4:1, 2→1:8, 3→2:1, 4→8:3, 9→4:5, 8→9:7, 9→5:2, 5→2:1, 5→6:5, 9→10:2, 10→6:5, 10→11:5, 11→6:4, 11→7:1, 6→3:14, 6→7:10, 7→3:1`) için `0`’dan Dijkstra en kısa yol ağacını ve toplam yol ağırlığını bulunuz.\nb) (5p) 12 düğümlü (`0..11`) yönsüz ağırlıklı graf (`0-4:1, 0-5:5, 1-4:3, 1-2:8, 2-3:6, 2-5:3, 3-6:4, 3-7:1, 4-8:3, 4-9:3, 5-6:6, 5-9:7, 6-7:3, 6-10:4, 6-11:4, 7-11:2, 8-9:4, 9-10:2, 10-11:5`) için MST ve toplam ağırlığını bulunuz.',
+        'a) (5p) 12 düğümlü (0..11) yönlü ağırlıklı graf (0→4:1, 0→5:5, 1→4:1, 2→1:8, 3→2:1, 4→8:3, 9→4:5, 8→9:7, 9→5:2, 5→2:1, 5→6:5, 9→10:2, 10→6:5, 10→11:5, 11→6:4, 11→7:1, 6→3:14, 6→7:10, 7→3:1) için 0’dan Dijkstra en kısa yol ağacını ve toplam yol ağırlığını bulunuz.\nb) (5p) 12 düğümlü (0..11) yönsüz ağırlıklı graf (0-4:1, 0-5:5, 1-4:3, 1-2:8, 2-3:6, 2-5:3, 3-6:4, 3-7:1, 4-8:3, 4-9:3, 5-6:6, 5-9:7, 6-7:3, 6-10:4, 6-11:4, 7-11:2, 8-9:4, 9-10:2, 10-11:5) için MST ve toplam ağırlığını bulunuz.',
       whatIsAsked:
-        'Orijinal 12 düğümlü 3×4 ızgara graflarında a) `0`’dan yönlü Dijkstra en kısa yol ağacını, b) 11 kenarlı yönsüz MST’yi kesin ağırlıklarıyla bulmak.',
+        'Orijinal 12 düğümlü 3×4 ızgara graflarında a) 0’dan yönlü Dijkstra en kısa yol ağacını, b) 11 kenarlı yönsüz MST’yi kesin ağırlıklarıyla bulmak.',
       strategy:
-        'a şıkkında `11→7(1)→3(1)` zinciri, `6→7(10)` ve `6→3(14)` pahalı kenarlarını gevşetir (`7=19 < 20` ve `3=20 < 24`)! b şıkkında ağırlığı 1, 2, 3 olan 9 kenarı hemen seç, sonra `6-10(4)` ve `0-5(5)` ile 11 kenarı tamamla!',
+        'a şıkkında 11→7(1)→3(1) zinciri, 6→7(10) ve 6→3(14) pahalı kenarlarını gevşetir (7=19 < 20 ve 3=20 < 24)! b şıkkında ağırlığı 1, 2, 3 olan 9 kenarı hemen seç, sonra 6-10(4) ve 0-5(5) ile 11 kenarı tamamla!',
       steps: [
-        'a) Dijkstra (`0`’dan): `0=0, 4=1(0), 8=4(4), 5=5(0), 2=6(5), 6=10(5), 9=11(8), 10=13(9), 1=14(2), 11=18(10), 7=19(11), 3=20(7)`. Seçilen 11 ağaç kenarı toplamı = `1+5+3+1+5+7+2+8+5+1+1` = **39**.',
-        'b) Kruskal/Prim MST (11 kenar): `0-4(1), 3-7(1), 9-10(2), 7-11(2), 1-4(3), 4-8(3), 4-9(3), 2-5(3), 6-7(3), 6-10(4), 0-5(5)` → **Toplam MST = 30**.',
+        'a) Dijkstra (0’dan): 0=0, 4=1(0), 8=4(4), 5=5(0), 2=6(5), 6=10(5), 9=11(8), 10=13(9), 1=14(2), 11=18(10), 7=19(11), 3=20(7). Seçilen 11 ağaç kenarı toplamı = 1+5+3+1+5+7+2+8+5+1+1 = 39.',
+        'b) Kruskal/Prim MST (11 kenar): 0-4(1), 3-7(1), 9-10(2), 7-11(2), 1-4(3), 4-8(3), 4-9(3), 2-5(3), 6-7(3), 6-10(4), 0-5(5) → Toplam MST = 30.',
       ],
       traceTable: {
         headers: ['Soru Şıkkı', 'Seçilen 11 Kenar', 'Toplam Ağaç Ağırlığı'],
@@ -1220,15 +1276,23 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
           ['b) Yönsüz MST', '0-4(1), 3-7(1), 9-10(2), 7-11(2), 1-4(3), 4-8(3), 4-9(3), 2-5(3), 6-7(3), 6-10(4), 0-5(5)', 'MST = 30'],
         ],
       },
-      sim: {
-        engine: 'graph',
-        defaultMode: 'dijkstra',
-        defaultInput: 'exam-2022-s5a',
-        title: 'Birebir Canlı Simülasyon: 2022 Final S5a (Menüden "S5b Yönsüz MST" Seçilebilir!)',
-      },
-      finalResult: 'a) Dijkstra En Kısa Yol Ağacı Toplamı = **39** (`dist[3]=20`).  |  b) MST Toplam Ağırlığı = **30** (11 kenar).',
+      sims: [
+        {
+          engine: 'graph',
+          defaultMode: 'dijkstra',
+          defaultInput: 'exam-2022-s5a',
+          title: 'a) Şıkkı Simülasyonu — 2022 Final S5a: Yönlü Dijkstra (0 → 11 = 39)',
+        },
+        {
+          engine: 'graph',
+          defaultMode: 'prim',
+          defaultInput: 'exam-2022-s5b',
+          title: 'b) Şıkkı Simülasyonu — 2022 Final S5b: Yönsüz Prim MST (Toplam = 30)',
+        },
+      ],
+      finalResult: 'a) Dijkstra En Kısa Yol Ağacı Toplamı = 39 (dist[3]=20).  |  b) MST Toplam Ağırlığı = 30 (11 kenar).',
       pitfall:
-        'a şıkkında `6 → 7 (10)` ile `dist[7] = 20` bulup durmak; oysa `10 → 11 (5) → 7 (1)` yolu `dist[7] = 19` ve devamında `7 → 3 (1)` ile `dist[3] = 20` yapar!',
+        'a şıkkında 6 → 7 (10) ile dist[7] = 20 bulup durmak; oysa 10 → 11 (5) → 7 (1) yolu dist[7] = 19 ve devamında 7 → 3 (1) ile dist[3] = 20 yapar!',
     },
     {
       id: 't11-q8',
@@ -1239,18 +1303,18 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
       questionType: 'Ağaç / Graf Çizimi',
       imageKeys: ['2023_final/2023_final_sayfa_3.jpg'],
       questionText:
-        '9 düğümlü (`A..I`) ağırlıklı yönsüz graf için a) Kruskal algoritmasına göre, b) Prim algoritmasına göre Minimum Spanning Tree oluşturunuz.\n(Kenarlar: `F-A:1, I-H:2, E-C:3, I-G:4, F-I:5, F-G:6, G-H:7, H-C:8, H-E:9, A-C:10, E-B:11, G-E:12, B-C:13, A-B:14, F-D:15, G-D:16, D-E:17, D-A:18, D-B:19`)',
+        '9 düğümlü (A..I) ağırlıklı yönsüz graf için a) Kruskal algoritmasına göre, b) Prim algoritmasına göre Minimum Spanning Tree oluşturunuz.\n(Kenarlar: F-A:1, I-H:2, E-C:3, I-G:4, F-I:5, F-G:6, G-H:7, H-C:8, H-E:9, A-C:10, E-B:11, G-E:12, B-C:13, A-B:14, F-D:15, G-D:16, D-E:17, D-A:18, D-B:19)',
       whatIsAsked:
-        'Ağırlıkları 1’den 19’a kadar tümü farklı olan 19 kenardan döngüsüz `V - 1 = 8` kenarı seçerek tekil MST’yi ve toplam ağırlığını bulmak.',
+        'Ağırlıkları 1’den 19’a kadar tümü farklı olan 19 kenardan döngüsüz V - 1 = 8 kenarı seçerek tekil MST’yi ve toplam ağırlığını bulmak.',
       strategy:
-        'Tüm kenar ağırlıkları birbirinden farklı olduğu için MST TEKİLDİR (hem Kruskal hem Prim birebir aynı 8 kenarı verir!). Kruskal’da `1`’den `19`’a kadar ilerle, döngü yapanları ele, 8. kenarda (`F-D:15`) DUR!',
+        'Tüm kenar ağırlıkları birbirinden farklı olduğu için MST TEKİLDİR (hem Kruskal hem Prim birebir aynı 8 kenarı verir!). Kruskal’da 1’den 19’a kadar ilerle, döngü yapanları ele, 8. kenarda (F-D:15) DUR!',
       steps: [
-        '1–5. Kenarlar: `F-A(1)`, `I-H(2)`, `E-C(3)`, `I-G(4)`, `F-I(5)` → 5 kenar kabul (küme1: `{A,F,I,H,G}`, küme2: `{C,E}`).',
-        '6–7. Kenarlar RED: `F-G(6)` döngü (`F-I-G`), `G-H(7)` döngü (`G-I-H`) → İKİSİ DE RED!',
-        '8. Kenar KABUL: `H-C(8)` iki büyük kümeyi birleştirir → 6. kenar (`{A,F,I,H,G,C,E}`).',
-        '9–10. Kenarlar RED: `H-E(9)` ve `A-C(10)` aynı küme içinde → RED!',
-        '11. Kenar KABUL: `E-B(11)` → `B` bağlandı (7. kenar). `12, 13, 14` hepsi RED!',
-        '15. Kenar KABUL: `F-D(15)` → `D` bağlandı (**8. kenar — BİTTİ!**). Toplam = `1+2+3+4+5+8+11+15 = 49`.',
+        '1–5. Kenarlar: F-A(1), I-H(2), E-C(3), I-G(4), F-I(5) → 5 kenar kabul (küme1: {A,F,I,H,G}, küme2: {C,E}).',
+        '6–7. Kenarlar RED: F-G(6) döngü (F-I-G), G-H(7) döngü (G-I-H) → İKİSİ DE RED!',
+        '8. Kenar KABUL: H-C(8) iki büyük kümeyi birleştirir → 6. kenar ({A,F,I,H,G,C,E}).',
+        '9–10. Kenarlar RED: H-E(9) ve A-C(10) aynı küme içinde → RED!',
+        '11. Kenar KABUL: E-B(11) → B bağlandı (7. kenar). 12, 13, 14 hepsi RED!',
+        '15. Kenar KABUL: F-D(15) → D bağlandı (8. kenar — BİTTİ!). Toplam = 1+2+3+4+5+8+11+15 = 49.',
       ],
       traceTable: {
         headers: ['Kenar (Ağırlık)', 'Kruskal Kararı', 'Seçilen Kenar Sayısı'],
@@ -1264,16 +1328,24 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
           ['F-D(15)', 'KABUL (+15) → BİTTİ!', '8 / 8 (Toplam = 49)'],
         ],
       },
-      sim: {
-        engine: 'graph',
-        defaultMode: 'kruskal',
-        defaultInput: 'exam-2023-s2',
-        title: 'Birebir Canlı Simülasyon: 2023 Final S2 (9 Düğüm 19 Kenar — Kruskal & Prim MST = 49)',
-      },
+      sims: [
+        {
+          engine: 'graph',
+          defaultMode: 'kruskal',
+          defaultInput: 'exam-2023-s2',
+          title: 'Cevap 1 Simülasyonu — 2023 Final S2: Kruskal MST (Toplam = 49)',
+        },
+        {
+          engine: 'graph',
+          defaultMode: 'prim',
+          defaultInput: 'exam-2023-s2',
+          title: 'Cevap 2 Simülasyonu — 2023 Final S2: Prim MST (Toplam = 49)',
+        },
+      ],
       finalResult:
-        'MST Kenarları (8 adet): `F-A(1), I-H(2), E-C(3), I-G(4), F-I(5), H-C(8), E-B(11), F-D(15)` → **Toplam Ağırlık = 49**.',
+        'MST Kenarları (8 adet): F-A(1), I-H(2), E-C(3), I-G(4), F-I(5), H-C(8), E-B(11), F-D(15) → Toplam Ağırlık = 49.',
       pitfall:
-        '`F-G(6)` veya `G-H(7)` kenarlarını döngü kontrolü yapmadan seçmek (`I-G`, `I-H`, `F-I` onları zaten bağlamıştı!).',
+        'F-G(6) veya G-H(7) kenarlarını döngü kontrolü yapmadan seçmek (I-G, I-H, F-I onları zaten bağlamıştı!).',
     },
     {
       id: 't11-q9',
@@ -1284,15 +1356,15 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
       questionType: 'Kod Yazma & İzleme',
       imageKeys: ['2023_final/2023_final_sayfa_1.jpg'],
       questionText:
-        'a) (10p) Yönsüz bir graf `boolean[][] kmatris` ile tutulmaktadır. Graftaki kenar sayısını döndüren `public int saykenar()` metodunu tamamlayınız.\nb) (5p) Verilen yönlü graf (`B→A, B→C, A→E, B→E, E→F, C→F, C→G, D→G, D→H, G→H`) için komşuluk listesi gösterimini veriniz.\nc) (5p) Bu yönlü grafta `C` düğümünden başlanırsa DFS ziyaret sırasını veriniz (alfabetik öncelikli).',
+        'a) (10p) Yönsüz bir graf boolean[][] kmatris ile tutulmaktadır. Graftaki kenar sayısını döndüren public int saykenar() metodunu tamamlayınız.\nb) (5p) Verilen yönlü graf (B→A, B→C, A→E, B→E, E→F, C→F, C→G, D→G, D→H, G→H) için komşuluk listesi gösterimini veriniz.\nc) (5p) Bu yönlü grafta C düğümünden başlanırsa DFS ziyaret sırasını veriniz (alfabetik öncelikli).',
       whatIsAsked:
-        'a) Üst üçgeni (`j = i + 1..n-1`) sayarak her yönsüz kenarı tam 1 kez saymak; b) 8 düğümün (A..H) çıkış komşularını listelemek; c) Yönlü okları izleyerek `C`’den DFS çıkarmak.',
+        'a) Üst üçgeni (j = i + 1..n-1) sayarak her yönsüz kenarı tam 1 kez saymak; b) 8 düğümün (A..H) çıkış komşularını listelemek; c) Yönlü okları izleyerek C’den DFS çıkarmak.',
       strategy:
-        'a) Yönsüz matris simetrik olduğundan ya sadece üst üçgeni (`j = i + 1`) say, ya da tüm `true`’ları sayıp 2’ye böl! c) `C`’den sadece `F` ve `G`’ye ok çıkar; `B → C` oku ters yönde olduğu için `B`’ye ASLA gidilemez!',
+        'a) Yönsüz matris simetrik olduğundan ya sadece üst üçgeni (j = i + 1) say, ya da tüm true’ları sayıp 2’ye böl! c) C’den sadece F ve G’ye ok çıkar; B → C oku ters yönde olduğu için B’ye ASLA gidilemez!',
       steps: [
-        'a) `saykenar()`: `i = 0..n-1`, `j = i + 1..n-1` için `if (kmatris[i][j]) sayac++;`.',
-        'b) Komşuluk Listesi: `A: [E]`, `B: [A, C, E]`, `C: [F, G]`, `D: [G, H]`, `E: [F]`, `F: []`, `G: [H]`, `H: []`.',
-        'c) `C`’den alfabetik DFS: `C` → ilk komşu `F` (çıkışı yok, geri dön `C`) → diğer komşu `G` → `H` (bitti!). Sonuç: **`C → F → G → H`**.',
+        'a) saykenar(): i = 0..n-1, j = i + 1..n-1 için if (kmatris[i][j]) sayac++;.',
+        'b) Komşuluk Listesi: A: [E], B: [A, C, E], C: [F, G], D: [G, H], E: [F], F: [], G: [H], H: [].',
+        'c) C’den alfabetik DFS: C → ilk komşu F (çıkışı yok, geri dön C) → diğer komşu G → H (bitti!). Sonuç: C → F → G → H.',
       ],
       traceTable: {
         headers: ['Düğüm', 'Yönlü Komşuluk Listesi (b şıkkı)'],
@@ -1337,9 +1409,9 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
     }
 }`,
       consoleOutput: `a) saykenar() = 5 | c) C'den DFS: C -> F -> G -> H`,
-      finalResult: 'a) Üst üçgen sayımı O(V²).  |  c) C’den DFS: **`C → F → G → H`** (A, B, D, E’ye yönlü yol yok!).',
+      finalResult: 'a) Üst üçgen sayımı O(V²).  |  c) C’den DFS: C → F → G → H (A, B, D, E’ye yönlü yol yok!).',
       pitfall:
-        'a) Tüm matrisi sayıp 2’ye bölmemek (2 kat fazla sonuç çıkar). c) Yönlü kenarı görmezden gelip `C`’den `B`’ye geri gitmek!',
+        'a) Tüm matrisi sayıp 2’ye bölmemek (2 kat fazla sonuç çıkar). c) Yönlü kenarı görmezden gelip C’den B’ye geri gitmek!',
     },
     {
       id: 't11-q10',
@@ -1350,19 +1422,19 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
       questionType: 'Ağaç / Graf Çizimi',
       imageKeys: ['2023_final/2023_final_sayfa_2.jpg'],
       questionText:
-        'Verilen 6 düğümlü (`A, B, C, D, E, F`) ağırlıklı çizgede (`A-B:2, A-C:1, C-D:1, C-F:2, B-F:5, D-F:5, B-E:2, D-E:7`) `C` düğümünden `E` düğümüne gitmek için en kısa yol algoritmasını (Dijkstra) adımlarıyla veriniz.',
+        'Verilen 6 düğümlü (A, B, C, D, E, F) ağırlıklı çizgede (A-B:2, A-C:1, C-D:1, C-F:2, B-F:5, D-F:5, B-E:2, D-E:7) C düğümünden E düğümüne gitmek için en kısa yol algoritmasını (Dijkstra) adımlarıyla veriniz.',
       whatIsAsked:
-        '`C` kaynaklı Dijkstra `dist[]` ve `prev[]` tablosunu doldurup `E`’ye giden en kısa rotanın `C → D → E (8)` değil `C → A → B → E (5)` olduğunu göstermek.',
+        'C kaynaklı Dijkstra dist[] ve prev[] tablosunu doldurup E’ye giden en kısa rotanın C → D → E (8) değil C → A → B → E (5) olduğunu göstermek.',
       strategy:
-        '`dist[C] = 0` başlat. İlk adımda `A=1, D=1, F=2` olur. `A` seçilince `B = 1 + 2 = 3`, `D` seçilince `E = 1 + 7 = 8` (geçici!), `B` seçilince `E = 3 + 2 = 5 < 8` GEVŞER!',
+        'dist[C] = 0 başlat. İlk adımda A=1, D=1, F=2 olur. A seçilince B = 1 + 2 = 3, D seçilince E = 1 + 7 = 8 (geçici!), B seçilince E = 3 + 2 = 5 < 8 GEVŞER!',
       steps: [
-        'Başlangıç: `C=0`, diğerleri `∞`.',
-        '1) `C(0)` kesinleşir → `A=1(C), D=1(C), F=2(C)`.',
-        '2) `A(1)` kesinleşir → `B = 1 + 2 = 3(A)`.',
-        '3) `D(1)` kesinleşir → `E = 1 + 7 = 8(D)` (`F`: `1+5=6 > 2`, değişmez).',
-        '4) `F(2)` kesinleşir → gevşeme yok (`B: 2+5=7 > 3`).',
-        '5) `B(3)` kesinleşir → `E = 3 + 2 = 5(B) < 8` GEVŞEDİ!',
-        '6) `E(5)` kesinleşir → Rota: **`C → A → B → E` (Mesafe = 5)**.',
+        'Başlangıç: C=0, diğerleri ∞.',
+        '1) C(0) kesinleşir → A=1(C), D=1(C), F=2(C).',
+        '2) A(1) kesinleşir → B = 1 + 2 = 3(A).',
+        '3) D(1) kesinleşir → E = 1 + 7 = 8(D) (F: 1+5=6 > 2, değişmez).',
+        '4) F(2) kesinleşir → gevşeme yok (B: 2+5=7 > 3).',
+        '5) B(3) kesinleşir → E = 3 + 2 = 5(B) < 8 GEVŞEDİ!',
+        '6) E(5) kesinleşir → Rota: C → A → B → E (Mesafe = 5).',
       ],
       traceTable: {
         headers: ['Kesinleşen (u)', 'C', 'A', 'D', 'F', 'B', 'E'],
@@ -1381,9 +1453,9 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
         defaultInput: 'exam-2023-ek-s7',
         title: 'Birebir Canlı Simülasyon: 2023 Ek S7 (C’den E’ye Dijkstra = 5)',
       },
-      finalResult: 'En kısa yol: **`C → A → B → E`**, Toplam Mesafe = `1 + 2 + 2` = **5**.',
+      finalResult: 'En kısa yol: C → A → B → E, Toplam Mesafe = 1 + 2 + 2 = 5.',
       pitfall:
-        '`D` kesinleştiğinde bulunan `E = 8` değerini nihai sanıp `B` üzerinden `5`’e gevşetmeyi unutmak!',
+        'D kesinleştiğinde bulunan E = 8 değerini nihai sanıp B üzerinden 5’e gevşetmeyi unutmak!',
     },
     {
       id: 't11-q11',
@@ -1394,15 +1466,15 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
       questionType: 'Ağaç / Graf Çizimi',
       imageKeys: ['2025_final/2025_final_sayfa_4.jpg', '2025_final/2025_final_sayfa_2.jpg'],
       questionText:
-        '7 düğümlü (`a..g`) yönsüz ağırlıklı grafa göre (`a-b:4, a-c:7, a-d:3, c-f:2, d-f:6, d-g:4, b-g:2, b-e:6, e-g:7`):\na) Minimum kapsama ağacını Prim ve Kruskal’a göre adım adım elde ediniz.\nb) `"a"` düğümünden diğer bütün düğümlere olan en kısa mesafeyi Dijkstra algoritmasına göre elde ediniz.',
+        '7 düğümlü (a..g) yönsüz ağırlıklı grafa göre (a-b:4, a-c:7, a-d:3, c-f:2, d-f:6, d-g:4, b-g:2, b-e:6, e-g:7):\na) Minimum kapsama ağacını Prim ve Kruskal’a göre adım adım elde ediniz.\nb) "a" düğümünden diğer bütün düğümlere olan en kısa mesafeyi Dijkstra algoritmasına göre elde ediniz.',
       whatIsAsked:
-        'V = 7 düğüm için `V - 1 = 6` kenarlı MST (Toplam = 23) ve `a` kaynaklı tüm 7 düğüme Dijkstra en kısa mesafe tablosunu çıkarmak.',
+        'V = 7 düğüm için V - 1 = 6 kenarlı MST (Toplam = 23) ve a kaynaklı tüm 7 düğüme Dijkstra en kısa mesafe tablosunu çıkarmak.',
       strategy:
-        'Kruskal’da `d-g(4)` döngü (`d-a-b-g-d`) oluşturduğu için REDDEDİLİR! Dijkstra’da ise `g` önce `d` üzerinden `3+4=7` bulunur, sonra `b` üzerinden `4+2=6`’ya gevşer!',
+        'Kruskal’da d-g(4) döngü (d-a-b-g-d) oluşturduğu için REDDEDİLİR! Dijkstra’da ise g önce d üzerinden 3+4=7 bulunur, sonra b üzerinden 4+2=6’ya gevşer!',
       steps: [
-        'a) Kruskal (Artan): `(b-g:2)`, `(c-f:2)`, `(a-d:3)`, `(a-b:4)`, `[d-g:4 DÖNGÜ→RED]`, `(d-f:6)`, `(b-e:6)` → 6 kenar, Toplam = **23**.',
-        'a) Prim (`a`’dan): `(a-d:3)` → `(a-b:4)` → `(b-g:2)` → `(d-f:6)` → `(c-f:2)` → `(b-e:6)` → Toplam = **23**.',
-        'b) Dijkstra (`a`’dan): `a=0`, `d=3(a)`, `b=4(a)`, `g=6(b)` (`7→6` gevşedi), `c=7(a)`, `f=9(d veya c)`, `e=10(b)`.',
+        'a) Kruskal (Artan): (b-g:2), (c-f:2), (a-d:3), (a-b:4), [d-g:4 DÖNGÜ→RED], (d-f:6), (b-e:6) → 6 kenar, Toplam = 23.',
+        'a) Prim (a’dan): (a-d:3) → (a-b:4) → (b-g:2) → (d-f:6) → (c-f:2) → (b-e:6) → Toplam = 23.',
+        'b) Dijkstra (a’dan): a=0, d=3(a), b=4(a), g=6(b) (7→6 gevşedi), c=7(a), f=9(d veya c), e=10(b).',
       ],
       traceTable: {
         headers: ['Algoritma', 'Seçilen Kenarlar / Mesafeler', 'Sonuç'],
@@ -1412,15 +1484,29 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
           ['Dijkstra (a)', 'a:0, d:3, b:4, g:6(a→b→g), c:7, f:9(a→d→f), e:10(a→b→e)', 'Tüm 7 düğüm kesinleşti'],
         ],
       },
-      sim: {
-        engine: 'graph',
-        defaultMode: 'dijkstra',
-        defaultInput: 'exam-2025',
-        title: 'Birebir Canlı Simülasyon: 2025 Final S4 (a..g — Dijkstra / Prim / Kruskal)',
-      },
-      finalResult: 'MST = **23** (`a-d, a-b, b-g, d-f, c-f, b-e`). Dijkstra(a): `a=0, d=3, b=4, g=6, c=7, f=9, e=10`.',
+      sims: [
+        {
+          engine: 'graph',
+          defaultMode: 'prim',
+          defaultInput: 'exam-2025',
+          title: 'Cevap 1 Simülasyonu — 2025 Final S4: Prim MST (Toplam = 23)',
+        },
+        {
+          engine: 'graph',
+          defaultMode: 'kruskal',
+          defaultInput: 'exam-2025',
+          title: 'Cevap 2 Simülasyonu — 2025 Final S4: Kruskal MST (Toplam = 23)',
+        },
+        {
+          engine: 'graph',
+          defaultMode: 'dijkstra',
+          defaultInput: 'exam-2025',
+          title: 'Cevap 3 Simülasyonu — 2025 Final S4: a’dan Dijkstra En Kısa Yollar',
+        },
+      ],
+      finalResult: 'MST = 23 (a-d, a-b, b-g, d-f, c-f, b-e). Dijkstra(a): a=0, d=3, b=4, g=6, c=7, f=9, e=10.',
       pitfall:
-        'Kruskal’da `d-g:4` kenarını seçmek (döngü yapar!) veya Dijkstra’da `g`’yi `d` üzerinden `7` bırakıp `b` üzerinden `6`’ya gevşetmemek!',
+        'Kruskal’da d-g:4 kenarını seçmek (döngü yapar!) veya Dijkstra’da g’yi d üzerinden 7 bırakıp b üzerinden 6’ya gevşetmemek!',
     },
     {
       id: 't11-q12',
@@ -1431,16 +1517,16 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
       questionType: 'Kod Yazma',
       imageKeys: ['2026_final/2026_final_sayfa_1.jpg'],
       questionText:
-        'Komşuluk matrisi ile temsil edilen bir ağırlıksız çizgenin (grafın) yönsüz olup olmadığını kontrol eden `boolean isUndirected(int[][] G)` metodunu yazınız.',
+        'Komşuluk matrisi ile temsil edilen bir ağırlıksız çizgenin (grafın) yönsüz olup olmadığını kontrol eden boolean isUndirected(int[][] G) metodunu yazınız.',
       whatIsAsked:
-        'Yönsüz çizge matrisi ana köşegene göre simetriktir (`G[i][j] == G[j][i]`). Sadece üst üçgeni (`j = i + 1 .. n - 1`) karşılaştırıp tek bir asimetri yakalayınca `false` döndürmek.',
+        'Yönsüz çizge matrisi ana köşegene göre simetriktir (G[i][j] == G[j][i]). Sadece üst üçgeni (j = i + 1 .. n - 1) karşılaştırıp tek bir asimetri yakalayınca false döndürmek.',
       strategy:
-        'Lab 11’deki `yonsuzmu()` metodunun birebir aynısıdır! `for (i = 0..n-1)` ve `for (j = i + 1..n-1)` ile `if (G[i][j] != G[j][i]) return false;`, döngü bitince `return true;`.',
+        'Lab 11’deki yonsuzmu() metodunun birebir aynısıdır! for (i = 0..n-1) ve for (j = i + 1..n-1) ile if (G[i][j] != G[j][i]) return false;, döngü bitince return true;.',
       steps: [
-        '`int n = G.length;` al.',
-        'Üst üçgendeki her `(i, j)` çifti (`j > i`) için `G[i][j]` ile `G[j][i]`’yi karşılaştır.',
-        'Farklıysa graf yönlüdür → anında `return false;`.',
-        'Tüm çiftler eşitse simetriktir → `return true;`.',
+        'int n = G.length; al.',
+        'Üst üçgendeki her (i, j) çifti (j > i) için G[i][j] ile G[j][i]’yi karşılaştır.',
+        'Farklıysa graf yönlüdür → anında return false;.',
+        'Tüm çiftler eşitse simetriktir → return true;.',
       ],
       sim: {
         engine: 'graph',
@@ -1467,7 +1553,7 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
       consoleOutput: `Simetrik matris -> isUndirected: true | Tek yonlu kenar varsa -> false`,
       finalResult: 'O(V²) zamanda, O(1) ek bellekle çizgenin yönsüz olup olmadığı doğrulanır.',
       pitfall:
-        'İlk eşit çiftte `return true;` yazmak! `return true;` yalnızca TÜM çiftler kontrol edildikten sonra döngünün dışında olmalıdır.',
+        'İlk eşit çiftte return true; yazmak! return true; yalnızca TÜM çiftler kontrol edildikten sonra döngünün dışında olmalıdır.',
     },
     {
       id: 't11-q13',
@@ -1478,24 +1564,32 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
       questionType: 'Ağaç / Graf Çizimi',
       imageKeys: ['2026_final/2026_final_sayfa_1.jpg'],
       questionText:
-        'Aşağıdaki grafa göre Minimum kapsama ağacını Prim ve Kruskal’a göre elde edip adım adım gösteriniz (`a-b:4, a-c:7, a-d:3, c-f:2, d-f:6, d-g:4, b-g:2, b-e:6, e-g:7`).',
+        'Aşağıdaki grafa göre Minimum kapsama ağacını Prim ve Kruskal’a göre elde edip adım adım gösteriniz (a-b:4, a-c:7, a-d:3, c-f:2, d-f:6, d-g:4, b-g:2, b-e:6, e-g:7).',
       whatIsAsked:
-        '2025 Final S4 ile birebir aynı olan 7 düğümlü `a..g` grafında hem Prim hem Kruskal ile 6 kenarlı MST’yi (Toplam = 23) adım adım göstermek.',
+        '2025 Final S4 ile birebir aynı olan 7 düğümlü a..g grafında hem Prim hem Kruskal ile 6 kenarlı MST’yi (Toplam = 23) adım adım göstermek.',
       strategy:
-        'Kruskal’da 9 kenarı sırala: `b-g(2), c-f(2), a-d(3), a-b(4), d-g(4), d-f(6), b-e(6), a-c(7), e-g(7)`. 5. sıradaki `d-g(4)` döngü yapar → RED! 6 kenar dolunca `a-c(7)` ve `e-g(7)` incelenmeden bitir.',
+        'Kruskal’da 9 kenarı sırala: b-g(2), c-f(2), a-d(3), a-b(4), d-g(4), d-f(6), b-e(6), a-c(7), e-g(7). 5. sıradaki d-g(4) döngü yapar → RED! 6 kenar dolunca a-c(7) ve e-g(7) incelenmeden bitir.',
       steps: [
-        'Kruskal: `(b-g:2)` [1/6] → `(c-f:2)` [2/6] → `(a-d:3)` [3/6] → `(a-b:4)` [4/6] → `d-g(4)` RED (döngü!) → `(d-f:6)` [5/6] → `(b-e:6)` [6/6 — BİTTİ!].',
-        'Prim (`a`’dan): `a-d(3)` → `a-b(4)` → `b-g(2)` → `d-f(6)` → `f-c(2)` → `b-e(6)` → Toplam = **23**.',
+        'Kruskal: (b-g:2) [1/6] → (c-f:2) [2/6] → (a-d:3) [3/6] → (a-b:4) [4/6] → d-g(4) RED (döngü!) → (d-f:6) [5/6] → (b-e:6) [6/6 — BİTTİ!].',
+        'Prim (a’dan): a-d(3) → a-b(4) → b-g(2) → d-f(6) → f-c(2) → b-e(6) → Toplam = 23.',
       ],
-      sim: {
-        engine: 'graph',
-        defaultMode: 'kruskal',
-        defaultInput: 'exam-2025',
-        title: 'Birebir Canlı Simülasyon: 2026 Final S4b (a..g — Kruskal & Prim MST = 23)',
-      },
-      finalResult: '6 kenar: `(a-d:3), (a-b:4), (b-g:2), (d-f:6), (c-f:2), (b-e:6)` → **Toplam MST Ağırlığı = 23**.',
+      sims: [
+        {
+          engine: 'graph',
+          defaultMode: 'prim',
+          defaultInput: 'exam-2025',
+          title: 'Cevap 1 Simülasyonu — 2026 Final S4b: Prim MST (Toplam = 23)',
+        },
+        {
+          engine: 'graph',
+          defaultMode: 'kruskal',
+          defaultInput: 'exam-2025',
+          title: 'Cevap 2 Simülasyonu — 2026 Final S4b: Kruskal MST (Toplam = 23)',
+        },
+      ],
+      finalResult: '6 kenar: (a-d:3), (a-b:4), (b-g:2), (d-f:6), (c-f:2), (b-e:6) → Toplam MST Ağırlığı = 23.',
       pitfall:
-        '`d-g:4` kenarını reddetmeyi unutup 7 kenarlı döngülü bir alt graf çizmek!',
+        'd-g:4 kenarını reddetmeyi unutup 7 kenarlı döngülü bir alt graf çizmek!',
     },
   ],
   predictedQuestions: [
@@ -1504,7 +1598,7 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
       title: 'Tahmini 1: Dijkstra Neden Negatif Ağırlıklı Kenarlarda Hatalı Çalışabilir?',
       difficulty: 'Sınav Klasik',
       questionText: 'Dijkstra algoritmasının negatif ağırlıklı kenarlarda neden doğru sonucu garanti edemediğini açıklayınız ve küçük bir karşı-örnek veriniz.',
-      solutionSummary: 'Dijkstra `visited[u] = true` yaptığı düğümün mesafesinin bir daha küçülmeyeceğini varsayar. Örnek: A→B(2), A→C(5), C→B(-10). Dijkstra önce B’yi 2 ile kesinleştirir; sonra C(5) üzerinden B’ye 5-10=-5 ile ulaşılsa da B zaten `visited` olduğu için güncellenmez!',
+      solutionSummary: 'Dijkstra visited[u] = true yaptığı düğümün mesafesinin bir daha küçülmeyeceğini varsayar. Örnek: A→B(2), A→C(5), C→B(-10). Dijkstra önce B’yi 2 ile kesinleştirir; sonra C(5) üzerinden B’ye 5-10=-5 ile ulaşılsa da B zaten visited olduğu için güncellenmez!',
     },
     {
       id: 't11-p2',
@@ -1518,14 +1612,14 @@ Hedef 6 | Mesafe = 6 | Yol: 0 -> 1 -> 6`,
       title: 'Tahmini 3: DAG Üzerinde Topolojik Sıralama (Kahn Algoritması) ve Döngü Tespiti',
       difficulty: 'Orta',
       questionText: 'Yönlü çevrimsiz grafta (DAG) topolojik sıralama kuyrukla nasıl yapılır? Çizgede döngü olduğu nasıl anlaşılır?',
-      solutionSummary: 'Giriş derecesi (`inDegree`) 0 olan düğümler kuyruğa atılır; çekilen düğümün komşularının `inDegree` değeri 1 azaltılır, 0 olanlar kuyruğa eklenir. Kuyruk boşaldığında çıkarılan toplam düğüm sayısı `< V` ise çizgede döngü vardır.',
+      solutionSummary: 'Giriş derecesi (inDegree) 0 olan düğümler kuyruğa atılır; çekilen düğümün komşularının inDegree değeri 1 azaltılır, 0 olanlar kuyruğa eklenir. Kuyruk boşaldığında çıkarılan toplam düğüm sayısı < V ise çizgede döngü vardır.',
     },
     {
       id: 't11-p4',
       title: 'Tahmini 4: V Düğümlü Bağlı Grafta Minimum ve Maksimum Kenar Sayısı',
       difficulty: 'Orta',
       questionText: 'V düğümlü basit yönsüz bağlı bir grafta en az ve en çok kaç kenar olabilir? Dereceler toplamı neye eşittir?',
-      solutionSummary: 'En az `V - 1` (ağaç), en çok `V * (V - 1) / 2` (tam bağlı graf). Tüm düğümlerin dereceleri toplamı daima `2 * |E|` (çift sayı) olur.',
+      solutionSummary: 'En az V - 1 (ağaç), en çok V * (V - 1) / 2 (tam bağlı graf). Tüm düğümlerin dereceleri toplamı daima 2 * |E| (çift sayı) olur.',
     },
   ],
 };

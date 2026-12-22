@@ -81,7 +81,7 @@ En kucuk eleman: 7`,
         ],
         pitfalls: [
           'Hash tablosunun en kötü durumuna ortalama karmaşıklık olan O(1) yazmak! Tüm anahtarlar çakışırsa O(n) olur.',
-          'Sıralı dizide minimum bulmayı O(log n) sanmak; dizi zaten sıralı olduğu için minimum daima `dizi[0]` yani O(1)’dir.',
+          'Sıralı dizide minimum bulmayı O(log n) sanmak; dizi zaten sıralı olduğu için minimum daima dizi[0] yani O(1)’dir.',
         ],
       },
     },
@@ -110,11 +110,11 @@ En kucuk eleman: 7`,
       ],
       howItWorks: [
         'Her basit atama, aritmetik işlem ve karşılaştırma 1 birim zaman O(1) kabul edilir.',
-        'Bir `for (i = 0; i < n; i++)` başlığı: başlangıç (1) + koşul kontrolü (n + 1) + artış (n) = `2n + 2` maliyet üretir; gövdesi ise `n` kez çalışır.',
+        'Bir for (i = 0; i < n; i++) başlığı: başlangıç (1) + koşul kontrolü (n + 1) + artış (n) = 2n + 2 maliyet üretir; gövdesi ise n kez çalışır.',
         'Ardışık (peş peşe) blokların karmaşıklıkları TOPLANIR ve yalnızca en baskın (en hızlı büyüyen) terim bırakılır: O(n²) + O(n) = O(n²).',
         'İç içe (nested) döngülerin karmaşıklıkları ÇARPILIR: dış döngü O(n) × iç döngü O(log n) = O(n log n).',
-        'Sayaç her adımda çarpılarak büyüyorsa (`i *= 2`) veya bölünerek küçülüyorsa (`n /= 2`), `2^k = n ⇒ k = log₂(n)` olduğundan döngü O(log n) kez çalışır.',
-        'Sabit eşikli dallanmalarda (`if (n < 1000)`): n → ∞ sınırında bu koşul DAİMA yanlış olur; analizde sadece `else` kolu dikkate alınır!',
+        'Sayaç her adımda çarpılarak büyüyorsa (i *= 2) veya bölünerek küçülüyorsa (n /= 2), 2^k = n ⇒ k = log₂(n) olduğundan döngü O(log n) kez çalışır.',
+        'Sabit eşikli dallanmalarda (if (n < 1000)): n → ∞ sınırında bu koşul DAİMA yanlış olur; analizde sadece else kolu dikkate alınır!',
       ],
       table: {
         headers: ['Notasyon', 'Adı', 'n = 10', 'n = 1.000', 'Tipik Kod Kalıbı'],
@@ -132,7 +132,7 @@ En kucuk eleman: 7`,
       workedExample: {
         title: 'Lab 1 — Birim Zaman × Frekans = Maliyet Tablosu (calc fonksiyonu)',
         scenario:
-          'İçinde önce tek bir `for (i = 0; i < n; i++)` döngüsü, ardından iç içe iki `for (i = 0..n) for (j = 0..n)` döngüsü bulunan `calc(int n)` metodunun tam maliyet hesabını çıkaralım:',
+          'İçinde önce tek bir for (i = 0; i < n; i++) döngüsü, ardından iç içe iki for (i = 0..n) for (j = 0..n) döngüsü bulunan calc(int n) metodunun tam maliyet hesabını çıkaralım:',
         table: {
           headers: ['Kod Satırı / Blok', 'Birim Zaman', 'Frekans', 'Toplam Maliyet'],
           rows: [
@@ -209,14 +209,14 @@ n=10 icin ucgenDongu: 45
 n=2000 icin esikTuzagi: 2000`,
       examFocus: {
         patterns: [
-          'Dış döngü `i *= 2` ve iç döngü `j < n*n/3`: O(log n) × O(n²) = O(n² log n) (2021/2025 Vize S1).',
-          'Birbirini çağıran fonksiyonlar (`func3` içinde `L` kez `func1(L)` çağırmak): `L × O(L²) = O(L³)` (2024 Vize S6).',
+          'Dış döngü i *= 2 ve iç döngü j < n*n/3: O(log n) × O(n²) = O(n² log n) (2021/2025 Vize S1).',
+          'Birbirini çağıran fonksiyonlar (func3 içinde L kez func1(L) çağırmak): L × O(L²) = O(L³) (2024 Vize S6).',
           'Karmaşıklık sınıflarını en hızlıdan en yavaşa sıralama: O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(n!).',
         ],
         pitfalls: [
-          '`if (n < 1000)` sabit eşiğini O(n²) saymak! Sabit bir sayıya bağlı `if`, n → ∞ iken çalışmaz.',
-          '`if (x < y)` (dış parametre) ile `if (n < 1000)` (boyut eşiği) farkını karıştırmak! `x < y` en kötü durumda doğru seçilebilir, ama `n < 1000` n büyüyünce asla doğru olamaz.',
-          '`i += 2` artışını logaritmik sanmak! `n / 2` adım yine doğrusaldır: O(n). Logaritmik olması için çarpma/bölme (`i *= 2`, `i /= 2`) gerekir.',
+          'if (n < 1000) sabit eşiğini O(n²) saymak! Sabit bir sayıya bağlı if, n → ∞ iken çalışmaz.',
+          'if (x < y) (dış parametre) ile if (n < 1000) (boyut eşiği) farkını karıştırmak! x < y en kötü durumda doğru seçilebilir, ama n < 1000 n büyüyünce asla doğru olamaz.',
+          'i += 2 artışını logaritmik sanmak! n / 2 adım yine doğrusaldır: O(n). Logaritmik olması için çarpma/bölme (i *= 2, i /= 2) gerekir.',
         ],
       },
     },
@@ -224,17 +224,17 @@ n=2000 icin esikTuzagi: 2000`,
       id: 't01-c3',
       title: '3. Dizilerin Bellek Modeli, Araya Ekleme ve Aradan Silme (Kaydırma)',
       summary:
-        'Dizi (Array), aynı veri tipindeki elemanların RAM’de art arda (bitişik) bellek hücrelerinde tutulduğu sabit boyutlu doğrusal veri yapısıdır. Bitişik yerleşim sayesinde herhangi bir `dizi[i]` elemanının bellek adresi tek bir çarpma ve toplama işlemiyle `BaşlangıçAdresi + i × ElemanBoyutu` formülüyle O(1) zamanda hesaplanır. Ancak bu bitişik yapı, araya ekleme ve aradan silme sırasında elemanların kaydırılmasını zorunlu kılar.',
+        'Dizi (Array), aynı veri tipindeki elemanların RAM’de art arda (bitişik) bellek hücrelerinde tutulduğu sabit boyutlu doğrusal veri yapısıdır. Bitişik yerleşim sayesinde herhangi bir dizi[i] elemanının bellek adresi tek bir çarpma ve toplama işlemiyle BaşlangıçAdresi + i × ElemanBoyutu formülüyle O(1) zamanda hesaplanır. Ancak bu bitişik yapı, araya ekleme ve aradan silme sırasında elemanların kaydırılmasını zorunlu kılar.',
       analogy:
         'Diziyi numaralı bir sinema koltuk sırası gibi düşünün:\n• "5 numaralı koltukta kim oturuyor?" sorusu anında cevaplanır → O(1).\n• Ancak 2 numaralı koltuğa yeni biri oturmak isterse, 2’den sondakine kadar herkesin bir koltuk sağa kayması gerekir → En kötü durum (0. indise ekleme) O(n)!',
       howItWorks: [
-        'Araya Ekleme (indis k): Elemanların üzerine yazılmaması için döngü mutlaka SONDAN BAŞA (`for (int i = es - 1; i >= k; i--)`) kurulur ve `dizi[i + 1] = dizi[i]` ile sağa kaydırılır.',
-        'Açılan `dizi[k]` boşluğuna yeni değer yazılır ve aktif eleman sayısı (`es`) 1 artırılır.',
-        'Aradan Silme (indis k): Döngü SOLDAN SAĞA (`for (int i = k; i < es - 1; i++)`) kurulur ve `dizi[i] = dizi[i + 1]` ile elemanlar sola çekilir; ardından `es` 1 azaltılır.',
+        'Araya Ekleme (indis k): Elemanların üzerine yazılmaması için döngü mutlaka SONDAN BAŞA (for (int i = es - 1; i >= k; i--)) kurulur ve dizi[i + 1] = dizi[i] ile sağa kaydırılır.',
+        'Açılan dizi[k] boşluğuna yeni değer yazılır ve aktif eleman sayısı (es) 1 artırılır.',
+        'Aradan Silme (indis k): Döngü SOLDAN SAĞA (for (int i = k; i < es - 1; i++)) kurulur ve dizi[i] = dizi[i + 1] ile elemanlar sola çekilir; ardından es 1 azaltılır.',
       ],
       workedExample: {
         title: '5 Kapasiteli Dizide 1. İndise 15 Ekleme (es = 4)',
-        scenario: 'Başlangıç dizisi: `[10, 20, 30, 40, —]` (es = 4). İndis 1 konumuna `15` ekleniyor:',
+        scenario: 'Başlangıç dizisi: [10, 20, 30, 40, —] (es = 4). İndis 1 konumuna 15 ekleniyor:',
         table: {
           headers: ['Adım', 'İşlem', 'Dizi Durumu'],
           rows: [
@@ -245,13 +245,22 @@ n=2000 icin esikTuzagi: 2000`,
           ],
         },
         conclusion:
-          '3 adet kaydırma yapıldı. Eğer 0. indise eklenseydi tüm `n` eleman kayacağı için en kötü durum maliyeti O(n) olurdu.',
+          '3 adet kaydırma yapıldı. Eğer 0. indise eklenseydi tüm n eleman kayacağı için en kötü durum maliyeti O(n) olurdu.',
       },
-      sim: {
-        engine: 'array-search',
-        defaultMode: 'insert',
-        defaultInput: '10, 20, 30, 40',
-      },
+      sims: [
+        {
+          engine: 'array-search',
+          defaultMode: 'insert',
+          defaultInput: '10, 20, 30, 40',
+          title: 'Canlı Simülasyon 1 — Dizide Araya Ekleme (Sağa Kaydırma, O(n))',
+        },
+        {
+          engine: 'array-search',
+          defaultMode: 'delete',
+          defaultInput: '10, 20, 30, 40',
+          title: 'Canlı Simülasyon 2 — Dizide Aradan Silme (Sola Kaydırma, O(n))',
+        },
+      ],
       codeKey: 't01-dizi-ekle-sil',
       codeTitle: 'DiziIslemleri.java — Araya Ekleme, Aradan Silme ve Sıralı Ekleme',
       code: `public class DiziIslemleri {
@@ -327,10 +336,10 @@ n=2000 icin esikTuzagi: 2000`,
       examFocus: {
         patterns: [
           'Sıralı dizide araya ekleme veya silmenin neden O(n) olduğunu kaydırma sayısıyla açıklamak.',
-          'Dizi dolu (`es == dizi.length`) ve geçersiz indis (`indis < 0 || indis > es`) sınır kontrollerini eksiksiz yazmak.',
+          'Dizi dolu (es == dizi.length) ve geçersiz indis (indis < 0 || indis > es) sınır kontrollerini eksiksiz yazmak.',
         ],
         pitfalls: [
-          'Araya eklemede döngüyü soldan sağa (`i = indis; i < es; i++`) yazmak! Bu hata tüm sağ elemanların `dizi[indis]` değeriyle ezilmesine yol açar.',
+          'Araya eklemede döngüyü soldan sağa (i = indis; i < es; i++) yazmak! Bu hata tüm sağ elemanların dizi[indis] değeriyle ezilmesine yol açar.',
         ],
       },
     },
@@ -344,7 +353,7 @@ n=2000 icin esikTuzagi: 2000`,
       glossary: [
         {
           term: 'Döngü Değişmezi (Loop Invariant — Princeton algs4)',
-          def: 'Aranan anahtar dizide mevcutsa her iterasyonun başında mutlaka `dizi[low .. high]` alt aralığındadır. `low > high` olduğunda aralık boşalır ve elemanın dizide olmadığı kesinleşir.',
+          def: 'Aranan anahtar dizide mevcutsa her iterasyonun başında mutlaka dizi[low .. high] alt aralığındadır. low > high olduğunda aralık boşalır ve elemanın dizide olmadığı kesinleşir.',
         },
         {
           term: 'Rekürans Bağıntısı (OpenDSA)',
@@ -352,19 +361,19 @@ n=2000 icin esikTuzagi: 2000`,
         },
         {
           term: 'Taşma Korumalı Orta İndis',
-          def: '`(low + high) / 2` çok büyük dizilerde `int` taşması (overflow) yapabilir; profesyonel standart `low + (high - low) / 2` yazmaktır.',
+          def: '(low + high) / 2 çok büyük dizilerde int taşması (overflow) yapabilir; profesyonel standart low + (high - low) / 2 yazmaktır.',
         },
       ],
       howItWorks: [
-        'Başlangıç: `low = 0`, `high = dizi.length - 1` atanır.',
-        'Döngü koşulu `while (low <= high)` (eşitlik dahil! Tek eleman kaldığında da kontrol edilmelidir).',
-        'Orta indis hesaplanır: `mid = low + (high - low) / 2`.',
-        'Eğer `dizi[mid] == aranan` ise `mid` döndürülür. Eğer `dizi[mid] < aranan` ise sol yarı elenir (`low = mid + 1`). Eğer `dizi[mid] > aranan` ise sağ yarı elenir (`high = mid - 1`).',
-        'Döngü `low > high` ile biterse eleman dizide yoktur ve `-1` döndürülür.',
+        'Başlangıç: low = 0, high = dizi.length - 1 atanır.',
+        'Döngü koşulu while (low <= high) (eşitlik dahil! Tek eleman kaldığında da kontrol edilmelidir).',
+        'Orta indis hesaplanır: mid = low + (high - low) / 2.',
+        'Eğer dizi[mid] == aranan ise mid döndürülür. Eğer dizi[mid] < aranan ise sol yarı elenir (low = mid + 1). Eğer dizi[mid] > aranan ise sağ yarı elenir (high = mid - 1).',
+        'Döngü low > high ile biterse eleman dizide yoktur ve -1 döndürülür.',
       ],
       workedExample: {
         title: 'Ders Slaytı Örneği: [5, 8, 12, 15, 17, 23, 25, 27] Dizisinde 25 Araması',
-        scenario: '8 elemanlı sıralı dizide `aranan = 25` değerini Binary Search ile adım adım izleyelim:',
+        scenario: '8 elemanlı sıralı dizide aranan = 25 değerini Binary Search ile adım adım izleyelim:',
         table: {
           headers: ['Adım', 'low', 'high', 'mid', 'dizi[mid]', 'Karşılaştırma & Karar'],
           rows: [
@@ -472,13 +481,13 @@ Olmayan (20): indis -1`,
       ],
       examFocus: {
         patterns: [
-          'Verilen sıralı dizide Binary Search’ün her adımındaki `low, mid, high` değerlerini tablo olarak izlemek.',
+          'Verilen sıralı dizide Binary Search’ün her adımındaki low, mid, high değerlerini tablo olarak izlemek.',
           'İteratif (O(1) bellek) vs Özyinelemeli (O(log n) yığıt belleği) Binary Search farkını açıklamak.',
         ],
         pitfalls: [
           'Sırasız diziye Binary Search uygulamak! Dizi sıralı değilse sonuç tamamen yanlıştır.',
-          '`while (low < high)` yazıp tek elemanlı alt aralığı (`low == high`) kontrol etmeden döngüden çıkmak.',
-          '`low = mid` veya `high = mid` yazmak! `mid + 1` / `mid - 1` kullanılmazsa iki eleman kaldığında sonsuz döngü oluşur.',
+          'while (low < high) yazıp tek elemanlı alt aralığı (low == high) kontrol etmeden döngüden çıkmak.',
+          'low = mid veya high = mid yazmak! mid + 1 / mid - 1 kullanılmazsa iki eleman kaldığında sonsuz döngü oluşur.',
         ],
       },
     },
@@ -514,12 +523,12 @@ Olmayan (20): indis -1`,
       whatIsAsked:
         '4 ayrı kod parçasının n → ∞ asimptotik sınırındaki en kötü durum (Worst-Case) Big-O zaman karmaşıklığını bulmak.',
       strategy:
-        'Önce iç içe döngülerde dış ve iç tur sayılarını çarp, sabit katsayıları (1/2, 1/3) at. `if (n < 1000)` gibi SABİT eşiklerde ise Big-O tanımı gereği `n → ∞` (yani `n >= 1000`) durumuna bak!',
+        'Önce iç içe döngülerde dış ve iç tur sayılarını çarp, sabit katsayıları (1/2, 1/3) at. if (n < 1000) gibi SABİT eşiklerde ise Big-O tanımı gereği n → ∞ (yani n >= 1000) durumuna bak!',
       steps: [
-        'Madde (1): Dış döngü 2’şer arttığı için `n/2` tur döner. İç döngü her dış turda `n²/3` tur döner. Toplam işlem: `(n/2) · (n²/3) = n³/6` → sabit `1/6` atılır → O(n³).',
-        'Madde (2): Dış döngü `i = 1, 2, 4, 8, ..., 2^k < n` şeklinde 2 kat büyüdüğünden `log₂(n)` tur döner. İç döngü her turda `n²/3` kez çalışır. Çarpım: `(n²/3) · log₂(n)` → O(n² log n).',
-        'Madde (3): `n < 1000` iken iç döngü çalışsa da Big-O `n → ∞` içindir (`n₀ = 1000` sonrası). `n ≥ 1000` için daima `else` kolu (`O(1)`) çalışır. Toplam: `n · O(1)` → O(n).',
-        'Madde (4): Büyük `n` değerlerinde (`n ≥ 1000`) `foo(n/2)` çağrılır; `n` 1000’in altına inene kadar `log₂(n/1000)` çağrı yapılır. 1000’in altında `foo(n - 2)` en fazla `500` (sabit `O(1)`) çağrı ekler. Toplam: `O(log n) + O(1)` → O(log n).',
+        'Madde (1): Dış döngü 2’şer arttığı için n/2 tur döner. İç döngü her dış turda n²/3 tur döner. Toplam işlem: (n/2) · (n²/3) = n³/6 → sabit 1/6 atılır → O(n³).',
+        'Madde (2): Dış döngü i = 1, 2, 4, 8, ..., 2^k < n şeklinde 2 kat büyüdüğünden log₂(n) tur döner. İç döngü her turda n²/3 kez çalışır. Çarpım: (n²/3) · log₂(n) → O(n² log n).',
+        'Madde (3): n < 1000 iken iç döngü çalışsa da Big-O n → ∞ içindir (n₀ = 1000 sonrası). n ≥ 1000 için daima else kolu (O(1)) çalışır. Toplam: n · O(1) → O(n).',
+        'Madde (4): Büyük n değerlerinde (n ≥ 1000) foo(n/2) çağrılır; n 1000’in altına inene kadar log₂(n/1000) çağrı yapılır. 1000’in altında foo(n - 2) en fazla 500 (sabit O(1)) çağrı ekler. Toplam: O(log n) + O(1) → O(log n).',
       ],
       traceTable: {
         headers: ['Madde', 'Dış / Rekürans Davranışı', 'İç Maliyet', 'Frekans Formülü', 'Big-O Sonuç'],
@@ -584,7 +593,7 @@ Olmayan (20): indis -1`,
       consoleOutput: `n = 2000 -> madde3 adim = 2000 (dogrusal!), madde4 cagri = 497 (log n + sabit)`,
       finalResult: '(1) O(n³)   |   (2) O(n² log n)   |   (3) O(n)   |   (4) O(log n)',
       pitfall:
-        '(3) ve (4) maddelerinde `if (n < 1000)` kolunu n büyüdüğünde de çalışıyormuş gibi düşünüp O(n²) veya O(n) yazmak! Sabit eşik n → ∞ için asimptotik maliyeti değiştirmez.',
+        '(3) ve (4) maddelerinde if (n < 1000) kolunu n büyüdüğünde de çalışıyormuş gibi düşünüp O(n²) veya O(n) yazmak! Sabit eşik n → ∞ için asimptotik maliyeti değiştirmez.',
     },
     {
       id: 't01-q2',
@@ -597,13 +606,13 @@ Olmayan (20): indis -1`,
       questionText:
         'Aşağıdaki program parçalarının n’e bağlı en kötü çalışma zamanlarını veriniz:\n1) silly(n, x, y):\n   for (i = 0; i < n; i++) {\n       if (x < y) for (j = 0; j < n * n; j++) println(...);\n       else println(...);\n   }\n2) toplam = 0; for (i = 1; i < N; i *= 2) toplam++;\n3) for (i = 0; i < n; i++) { j = 0; while (j < n) { println(...); j++; } }',
       whatIsAsked:
-        'Parametreye bağlı dallanma (`x < y`), geometrik artan döngü (`i *= 2`) ve sıfırlanan iç `while` döngüsünün en kötü durum karmaşıklıklarını bulmak.',
+        'Parametreye bağlı dallanma (x < y), geometrik artan döngü (i *= 2) ve sıfırlanan iç while döngüsünün en kötü durum karmaşıklıklarını bulmak.',
       strategy:
-        '`if (x < y)` koşulu `n`’ye bağlı sabit bir eşik DEĞİLDİR; dış girdi (`x, y`) her `n` için `x < y` gelecek şekilde seçilebilir. Bu yüzden en kötü durumda pahalı kol seçilir!',
+        'if (x < y) koşulu n’ye bağlı sabit bir eşik DEĞİLDİR; dış girdi (x, y) her n için x < y gelecek şekilde seçilebilir. Bu yüzden en kötü durumda pahalı kol seçilir!',
       steps: [
-        'Madde (1): En kötü durumda `x < y` doğrudur. Dış `for` döngüsü `n` kez, iç `for` döngüsü her seferinde `n²` kez çalışır. Toplam: `n · n²` = O(n³).',
-        'Madde (2): `i` değerleri `1, 2, 4, 8, ..., 2^k` şeklinde ilerler. `2^k < N` olduğundan `k = ⌈log₂(N)⌉` tur döner → O(log N).',
-        'Madde (3): Dış `for` her turda `j = 0` sıfırlaması yaptığı için iç `while` döngüsü her dış turda tam `n` kez çalışır. Toplam: `n · n` = O(n²).',
+        'Madde (1): En kötü durumda x < y doğrudur. Dış for döngüsü n kez, iç for döngüsü her seferinde n² kez çalışır. Toplam: n · n² = O(n³).',
+        'Madde (2): i değerleri 1, 2, 4, 8, ..., 2^k şeklinde ilerler. 2^k < N olduğundan k = ⌈log₂(N)⌉ tur döner → O(log N).',
+        'Madde (3): Dış for her turda j = 0 sıfırlaması yaptığı için iç while döngüsü her dış turda tam n kez çalışır. Toplam: n · n = O(n²).',
       ],
       traceTable: {
         headers: ['Madde', 'Dış Tur', 'İç Tur', 'En Kötü Durum Sebebi', 'Big-O'],
@@ -662,7 +671,7 @@ Olmayan (20): indis -1`,
       consoleOutput: `silly(10, 1, 5) = 1000 (n^3) | logaritmikDongu(1024) = 10 | icIceWhile(10) = 100`,
       finalResult: '1) O(n³)   |   2) O(log N)   |   3) O(n²)',
       pitfall:
-        '2025 Vize S1’deki `if (n < 1000)` ile buradaki `if (x < y)` koşulunu karıştırmak! `n < 1000` büyüyen `n` için devre dışı kalır ama `x < y` her `n` için geçerli olabilir.',
+        '2025 Vize S1’deki if (n < 1000) ile buradaki if (x < y) koşulunu karıştırmak! n < 1000 büyüyen n için devre dışı kalır ama x < y her n için geçerli olabilir.',
     },
     {
       id: 't01-q3',
@@ -679,9 +688,9 @@ Olmayan (20): indis -1`,
       strategy:
         'Her hücrede "başıma gelebilecek EN KÖTÜ senaryo ne?" diye sor: Sıralı dizide en başa ekleme/silme tüm elemanları kaydırır; AVL daima dengelidir; Hash’te tüm anahtarlar aynı göze çakışabilir!',
       steps: [
-        'Sıralı Dizi: Ekleme ve Silmede yer açmak/boşluk kapatmak için tüm elemanlar kaydırılabilir → O(n). Minimum eleman daima `dizi[0]` konumundadır → O(1).',
-        'AVL Ağacı: Denge faktörü `{-1, 0, +1}` korunduğundan yükseklik daima `h = O(log n)`’dir. Ekleme, Silme ve en sola inerek Minimum Bulma hepsi O(log n).',
-        'Hash Tablosu: En kötü durumda tüm `n` eleman aynı hash indeksine çakışır (tek uzun zincir veya tam tarama) → Ekleme O(n), Silme O(n). Hash sıralı bir yapı olmadığından Minimum Bulma için tüm tablo/elemanlar gezilir → O(n) (veya boş gözlerle birlikte O(n + M)).',
+        'Sıralı Dizi: Ekleme ve Silmede yer açmak/boşluk kapatmak için tüm elemanlar kaydırılabilir → O(n). Minimum eleman daima dizi[0] konumundadır → O(1).',
+        'AVL Ağacı: Denge faktörü {-1, 0, +1} korunduğundan yükseklik daima h = O(log n)’dir. Ekleme, Silme ve en sola inerek Minimum Bulma hepsi O(log n).',
+        'Hash Tablosu: En kötü durumda tüm n eleman aynı hash indeksine çakışır (tek uzun zincir veya tam tarama) → Ekleme O(n), Silme O(n). Hash sıralı bir yapı olmadığından Minimum Bulma için tüm tablo/elemanlar gezilir → O(n) (veya boş gözlerle birlikte O(n + M)).',
       ],
       traceTable: {
         headers: ['Veri Yapısı', 'Ekleme (Worst)', 'Silme (Worst)', 'Minimum Bulma (Worst)'],
@@ -713,21 +722,21 @@ Olmayan (20): indis -1`,
       questionText:
         'O(1), O(n log n), O(n), O(n²), O(log n), O(n!) karmaşıklıklarını en hızlıdan en yavaşa (küçükten büyüğe) doğru sıralayınız.',
       whatIsAsked:
-        'Temel büyüme sınıflarını `n → ∞` için işlem sayısı en az olandan en çok olana doğru sıralamak.',
+        'Temel büyüme sınıflarını n → ∞ için işlem sayısı en az olandan en çok olana doğru sıralamak.',
       strategy:
-        'Tereddüt edersen `n = 16` gibi somut bir sayı koyup yaklaşık değerleri kıyasla: `1 < 4 < 16 < 64 < 256 < 20.9 trilyon`!',
+        'Tereddüt edersen n = 16 gibi somut bir sayı koyup yaklaşık değerleri kıyasla: 1 < 4 < 16 < 64 < 256 < 20.9 trilyon!',
       steps: [
-        'Sabit zaman `O(1)` girdi boyutundan bağımsız olduğu için en hızlıdır.',
-        'Logaritmik `O(log n)` her katlanmada sadece 1 artar (n=16 için 4).',
-        'Doğrusal `O(n)` girdiyle birebir artar (n=16 için 16).',
-        'Lineer-logaritmik `O(n log n)` verimli sıralama sınırıdır (n=16 için 64).',
-        'Karesel `O(n²)` iç içe iki döngüdür (n=16 için 256).',
-        'Faktöriyel `O(n!)` tüm permütasyonları tarar ve en yavaştır (n=16 için ~2.09 × 10¹³).',
+        'Sabit zaman O(1) girdi boyutundan bağımsız olduğu için en hızlıdır.',
+        'Logaritmik O(log n) her katlanmada sadece 1 artar (n=16 için 4).',
+        'Doğrusal O(n) girdiyle birebir artar (n=16 için 16).',
+        'Lineer-logaritmik O(n log n) verimli sıralama sınırıdır (n=16 için 64).',
+        'Karesel O(n²) iç içe iki döngüdür (n=16 için 256).',
+        'Faktöriyel O(n!) tüm permütasyonları tarar ve en yavaştır (n=16 için ~2.09 × 10¹³).',
       ],
       traceTable: {
         headers: ['Sıra', 'Karmaşıklık', 'n = 16 İçin Yaklaşık İşlem', 'Tipik Örnek'],
         rows: [
-          ['1 (En Hızlı)', 'O(1)', '1', 'Dizi indeks erişimi `arr[i]`'],
+          ['1 (En Hızlı)', 'O(1)', '1', 'Dizi indeks erişimi arr[i]'],
           ['2', 'O(log n)', '4', 'Binary Search'],
           ['3', 'O(n)', '16', 'Doğrusal arama, dizi tarama'],
           ['4', 'O(n log n)', '64', 'Merge Sort, Heap Sort'],
@@ -737,7 +746,7 @@ Olmayan (20): indis -1`,
       },
       finalResult: 'O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(n!)',
       pitfall:
-        'Sorudaki "en hızlıdan en yavaşa" ifadesini ters okuyup büyükten küçüğe sıralamak! En hızlı = en az işlem = en küçük büyüme hızı (`O(1)`).',
+        'Sorudaki "en hızlıdan en yavaşa" ifadesini ters okuyup büyükten küçüğe sıralamak! En hızlı = en az işlem = en küçük büyüme hızı (O(1)).',
     },
     {
       id: 't01-q5',
@@ -752,18 +761,18 @@ Olmayan (20): indis -1`,
       whatIsAsked:
         'Alt fonksiyonların karmaşıklığını tek tek çıkarıp, onları döngü içinde çağıran üst fonksiyonlarda çarpma ve en kötü durum kuralını uygulamak.',
       strategy:
-        'İçeriden dışarıya (bottom-up) çöz: Önce `func1` ve `func2`’yi bul, sonra `func3` ve `func4`’teki döngü sayısı `L` ile çarp!',
+        'İçeriden dışarıya (bottom-up) çöz: Önce func1 ve func2’yi bul, sonra func3 ve func4’teki döngü sayısı L ile çarp!',
       steps: [
-        '`func1(N)`: `i` değişkeni `0`’dan `N*N`’e kadar 1’er artıyor. Gövde `O(1)` olduğundan toplam `N²` adım → O(N²).',
-        '`func2(M)`: `i` değişkeni `1`’den `M`’ye kadar 1’er artıyor. Her adımda `Math.log(i)` sabit zamanlı (`O(1)`) bir matematik işlemidir. Toplam `M · O(1)` → O(M).',
-        '`func3(L)`: `L` kez dönen döngüde her turda `func1(L)` (`O(L²)`) ve `func2(L)` (`O(L)`) art arda çağrılır. Bir turun maliyeti `O(L² + L) = O(L²)`. `L` tur toplamı: `L · O(L²)` → O(L³).',
-        '`func4(L)`: `L` tek iken maliyet `L · O(L²) = O(L³)`, `L` çift iken maliyet `L · O(L) = O(L²)`. Big-O en kötü durumu (üst sınırı) istediğinden `max(O(L³), O(L²))` = O(L³).',
+        'func1(N): i değişkeni 0’dan N*N’e kadar 1’er artıyor. Gövde O(1) olduğundan toplam N² adım → O(N²).',
+        'func2(M): i değişkeni 1’den M’ye kadar 1’er artıyor. Her adımda Math.log(i) sabit zamanlı (O(1)) bir matematik işlemidir. Toplam M · O(1) → O(M).',
+        'func3(L): L kez dönen döngüde her turda func1(L) (O(L²)) ve func2(L) (O(L)) art arda çağrılır. Bir turun maliyeti O(L² + L) = O(L²). L tur toplamı: L · O(L²) → O(L³).',
+        'func4(L): L tek iken maliyet L · O(L²) = O(L³), L çift iken maliyet L · O(L) = O(L²). Big-O en kötü durumu (üst sınırı) istediğinden max(O(L³), O(L²)) = O(L³).',
       ],
       traceTable: {
         headers: ['Fonksiyon', 'Döngü / Yapı', 'Adım Başı Maliyet', 'Toplam Hesap', 'Big-O'],
         rows: [
           ['func1(N)', 'i = 0 .. N² - 1', 'O(1)', 'N² · 1', 'O(N²)'],
-          ['func2(M)', 'i = 1 .. M', 'O(1) (`log(i)` sabit)', 'M · 1', 'O(M)'],
+          ['func2(M)', 'i = 1 .. M', 'O(1) (log(i) sabit)', 'M · 1', 'O(M)'],
           ['func3(L)', 'L tur', 'O(L²) + O(L) = O(L²)', 'L · L²', 'O(L³)'],
           ['func4(L)', 'L tek → L tur func1(L)', 'En kötü: O(L²)', 'L · L²', 'O(L³)'],
         ],
@@ -813,7 +822,7 @@ Olmayan (20): indis -1`,
       consoleOutput: `func1(10) = 100 adim | func3(10) = 10 * (100 + 10) = 1100 temel adim`,
       finalResult: 'func1: O(N²),  func2: O(M),  func3: O(L³),  func4 (En kötü): O(L³)',
       pitfall:
-        'func2 içindeki `log(i)` ifadesini görünce döngünün logaritmik büyüdüğünü sanıp O(M log M) yazmak! `log(i)` sadece gövdede çağrılan O(1) aritmetik işlemdir.',
+        'func2 içindeki log(i) ifadesini görünce döngünün logaritmik büyüdüğünü sanıp O(M log M) yazmak! log(i) sadece gövdede çağrılan O(1) aritmetik işlemdir.',
     },
   ],
   predictedQuestions: [
@@ -821,7 +830,7 @@ Olmayan (20): indis -1`,
       id: 't01-p1',
       title: 'Tahmini 1: Üçgen İç İçe Döngü (j = i..n)',
       difficulty: 'Sınav Klasik',
-      questionText: '`for (int i = 0; i < n; i++) for (int j = i; j < n; j++) x++;` kodunun tam adım sayısı ve Big-O değeri nedir?',
+      questionText: 'for (int i = 0; i < n; i++) for (int j = i; j < n; j++) x++; kodunun tam adım sayısı ve Big-O değeri nedir?',
       solutionSummary: 'Toplam adım n + (n-1) + ... + 1 = n(n+1)/2 olur. Sabitler atıldığında O(n²).',
     },
     {
@@ -835,14 +844,14 @@ Olmayan (20): indis -1`,
       id: 't01-p3',
       title: 'Tahmini 3: Sıralı Dizide İlk Tekrarı Bulan Binary Search',
       difficulty: 'Zor',
-      questionText: 'Tekrarlı eleman içeren sıralı dizide aranan `x` değerinin EN SOLDAKİ (ilk) indisini O(log n) zamanda bulan metodu yazınız.',
-      solutionSummary: '`dizi[mid] == x` bulunduğunda hemen return etmek yerine `sonuc = mid; high = mid - 1;` yaparak sol yarıda aramaya devam edilir.',
+      questionText: 'Tekrarlı eleman içeren sıralı dizide aranan x değerinin EN SOLDAKİ (ilk) indisini O(log n) zamanda bulan metodu yazınız.',
+      solutionSummary: 'dizi[mid] == x bulunduğunda hemen return etmek yerine sonuc = mid; high = mid - 1; yaparak sol yarıda aramaya devam edilir.',
     },
     {
       id: 't01-p4',
       title: 'Tahmini 4: Kök(n) Döngüsü (i * i <= n)',
       difficulty: 'Orta',
-      questionText: '`for (int i = 1; i * i <= n; i++) toplam += i;` döngüsünün karmaşıklığı nedir?',
+      questionText: 'for (int i = 1; i * i <= n; i++) toplam += i; döngüsünün karmaşıklığı nedir?',
       solutionSummary: 'i en fazla √n değerine kadar artar, dolayısıyla çalışma zamanı O(√n) olur.',
     },
   ],

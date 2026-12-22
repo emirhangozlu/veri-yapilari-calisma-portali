@@ -14,25 +14,25 @@ export const topic02: TopicData = {
       id: 't02-c1',
       title: '1. Bağlı Liste Neden Var? Düğüm Yapısı, Bellek Modeli ve Dizi Karşılaştırması',
       summary:
-        'Diziler bellekte ardışık (bitişik) bir blok kaplar; boyutları baştan sabitlenir ve araya eleman eklerken sağdaki tüm elemanları kaydırmak gerekir (O(n)). Tek yönlü bağlı listede (Singly Linked List / SLList) ise her eleman belleğin herhangi bir boş yerinde ayrı bir düğüm (Node) olarak oluşturulur ve bir sonraki düğüme `ileri` (next) referansı ile bağlanır. Son düğümün `ileri` referansı `null` değerini taşır.',
+        'Diziler bellekte ardışık (bitişik) bir blok kaplar; boyutları baştan sabitlenir ve araya eleman eklerken sağdaki tüm elemanları kaydırmak gerekir (O(n)). Tek yönlü bağlı listede (Singly Linked List / SLList) ise her eleman belleğin herhangi bir boş yerinde ayrı bir düğüm (Node) olarak oluşturulur ve bir sonraki düğüme ileri (next) referansı ile bağlanır. Son düğümün ileri referansı null değerini taşır.',
       analogy:
-        'Tek yönlü bağlı listeyi bir hazine avı zinciri gibi düşünün:\n• Elinizde yalnızca 1. zarfın adresi (`head` / `bas`) vardır.\n• Her zarfın içinde iki şey bulunur: o durağın verisi (`icerik`) ve bir sonraki zarfın saklı olduğu yerin adresi (`ileri`).\n• 5. zarfa doğrudan ışınlanamazsınız — 1 → 2 → 3 → 4 → 5 sırasıyla gitmeniz gerekir (O(n)).\n• Ancak 2. ile 3. zarf arasına yeni bir zarf koymak için diğer zarfları yerinden oynatmanıza gerek yoktur; sadece 2. zarfın içindeki adresi yeni zarfa çevirmeniz yeterlidir (O(1))!',
+        'Tek yönlü bağlı listeyi bir hazine avı zinciri gibi düşünün:\n• Elinizde yalnızca 1. zarfın adresi (head / bas) vardır.\n• Her zarfın içinde iki şey bulunur: o durağın verisi (icerik) ve bir sonraki zarfın saklı olduğu yerin adresi (ileri).\n• 5. zarfa doğrudan ışınlanamazsınız — 1 → 2 → 3 → 4 → 5 sırasıyla gitmeniz gerekir (O(n)).\n• Ancak 2. ile 3. zarf arasına yeni bir zarf koymak için diğer zarfları yerinden oynatmanıza gerek yoktur; sadece 2. zarfın içindeki adresi yeni zarfa çevirmeniz yeterlidir (O(1))!',
       glossary: [
         {
           term: 'Düğüm (Node / Eleman)',
-          def: 'Veri alanı (`icerik` / `veri`) ve bir sonraki düğümün adresini tutan bağlantı alanından (`ileri` / `next`) oluşan yapı nesnesidir.',
+          def: 'Veri alanı (icerik / veri) ve bir sonraki düğümün adresini tutan bağlantı alanından (ileri / next) oluşan yapı nesnesidir.',
         },
         {
           term: 'head (bas) ve tail (son)',
-          def: '`bas` listenin ilk düğümünü, `son` ise son düğümünü gösterir. `son` referansı tutulursa sona ekleme O(n) yerine O(1) olur (Open Data Structures SLList).',
+          def: 'bas listenin ilk düğümünü, son ise son düğümünü gösterir. son referansı tutulursa sona ekleme O(n) yerine O(1) olur (Open Data Structures SLList).',
         },
         {
           term: 'Bellek Ek Yükü (Pointer Overhead — OpenDSA)',
-          def: 'Bağlı listede her düğüm veri yanında ekstra bir `ileri` referansı saklar. Dizi tamamen doluyken daha az yer kaplar; ancak dizi büyük ölçüde boşsa kullanılmayan kapasite israfı oluşturur.',
+          def: 'Bağlı listede her düğüm veri yanında ekstra bir ileri referansı saklar. Dizi tamamen doluyken daha az yer kaplar; ancak dizi büyük ölçüde boşsa kullanılmayan kapasite israfı oluşturur.',
         },
         {
           term: 'İşaretçi Takibi (Pointer Chasing)',
-          def: 'Bellekte dağınık duran düğümlere `temp = temp.ileri` ile adım adım ulaşma sürecidir; rastgele erişim (`liste[i]`) yoktur.',
+          def: 'Bellekte dağınık duran düğümlere temp = temp.ileri ile adım adım ulaşma sürecidir; rastgele erişim (liste[i]) yoktur.',
         },
       ],
       table: {
@@ -41,7 +41,7 @@ export const topic02: TopicData = {
           ['Bellek Yerleşimi', 'Bitişik (Contiguous)', 'Dağınık (Dinamik)', 'Dağınık (Dinamik)'],
           ['i. Elemana Erişim', 'O(1) (Doğrudan)', 'O(n) (Baştan yürür)', 'O(n) (Baştan yürür)'],
           ['Başa Ekleme', 'O(n) (Sağa kaydır)', 'O(1)', 'O(1)'],
-          ['Sona Ekleme', 'O(1) (Yer varsa)', 'O(n) (Sona yürü)', 'O(1) (`son.ileri = yeni`)'],
+          ['Sona Ekleme', 'O(1) (Yer varsa)', 'O(n) (Sona yürü)', 'O(1) (son.ileri = yeni)'],
           ['Baştan Silme', 'O(n) (Sola kaydır)', 'O(1)', 'O(1)'],
           ['Sondan Silme', 'O(1)', 'O(n)', 'O(n) (Önceki düğüm aranır!)'],
           ['Arama / Değere Göre Silme', 'O(n) (Sırasız)', 'O(n)', 'O(n)'],
@@ -153,12 +153,12 @@ export const topic02: TopicData = {
 20 -> 30 -> null`,
       examFocus: {
         patterns: [
-          'Neden `tail` (son) işaretçisi varken bile tek yönlü listede sondan silme O(n) sürer? (Çünkü `tail` düğümünden bir önceki düğüme geri dönen bağ yoktur; baştan yürümek zorunludur.)',
-          'Boş liste (`bas == null`) ve tek elemanlı liste (`bas == son`) sınır durumlarını her metotta ayrı kontrol etmek.',
+          'Neden tail (son) işaretçisi varken bile tek yönlü listede sondan silme O(n) sürer? (Çünkü tail düğümünden bir önceki düğüme geri dönen bağ yoktur; baştan yürümek zorunludur.)',
+          'Boş liste (bas == null) ve tek elemanlı liste (bas == son) sınır durumlarını her metotta ayrı kontrol etmek.',
         ],
         pitfalls: [
-          'Tek elemanlı listede `bastanSil()` yaptıktan sonra `if (bas == null) son = null;` yazmamak! Unutulursa `son` silinmiş eski düğümü göstermeye devam eder (dangling reference).',
-          'Başa eklerken önce `bas = yeni;` sonra `yeni.ileri = bas;` yazmak! Kendi kendini gösteren sonsuz döngü oluşturur ve eski listenin tamamını kaybeder.',
+          'Tek elemanlı listede bastanSil() yaptıktan sonra if (bas == null) son = null; yazmamak! Unutulursa son silinmiş eski düğümü göstermeye devam eder (dangling reference).',
+          'Başa eklerken önce bas = yeni; sonra yeni.ileri = bas; yazmak! Kendi kendini gösteren sonsuz döngü oluşturur ve eski listenin tamamını kaybeder.',
         ],
       },
     },
@@ -166,15 +166,15 @@ export const topic02: TopicData = {
       id: 't02-c2',
       title: '2. Sıralı Ekleme, Değere Göre Silme ve Tüm Eşleşenleri Temizleme',
       summary:
-        'Sınavlarda en çok hata yapılan alan, listenin ortasından ekleme/silme yaparken bir önceki düğümü (`prev`) doğru takip etmektir. Tek yönlü listede geri gidemeyeceğimiz için silinecek veya önüne ekleme yapılacak düğümden BİR ÖNCEKİ düğümde durmamız gerekir.',
+        'Sınavlarda en çok hata yapılan alan, listenin ortasından ekleme/silme yaparken bir önceki düğümü (prev) doğru takip etmektir. Tek yönlü listede geri gidemeyeceğimiz için silinecek veya önüne ekleme yapılacak düğümden BİR ÖNCEKİ düğümde durmamız gerekir.',
       howItWorks: [
-        'Sıralı Ekleme: Liste boşsa veya yeni değer `bas.icerik` değerinden küçük/eşitse doğrudan başa eklenir. Aksi halde `curr.ileri != null && curr.ileri.icerik < veri` iken ilerlenir ve `yeni.ileri = curr.ileri; curr.ileri = yeni;` yapılır.',
-        'İlk Eşleşeni Silme: Önce `bas` kontrol edilir; değilse `prev.ileri != null && prev.ileri.icerik != veri` ile önceki düğüm bulunur ve `prev.ileri = prev.ileri.ileri` ile düğüm atlatılır.',
-        'TÜM Eşleşenleri Silme (2024 Vize S1 & 2026 Final S2a): Önce baştaki tüm eşleşenler `while (bas != null && bas.icerik == veri)` ile temizlenir. Ardından iç döngüde silme yapıldığında `curr` İLERLETİLMEZ; ancak silme yapılmadığında `curr = curr.ileri` yapılır!',
+        'Sıralı Ekleme: Liste boşsa veya yeni değer bas.icerik değerinden küçük/eşitse doğrudan başa eklenir. Aksi halde curr.ileri != null && curr.ileri.icerik < veri iken ilerlenir ve yeni.ileri = curr.ileri; curr.ileri = yeni; yapılır.',
+        'İlk Eşleşeni Silme: Önce bas kontrol edilir; değilse prev.ileri != null && prev.ileri.icerik != veri ile önceki düğüm bulunur ve prev.ileri = prev.ileri.ileri ile düğüm atlatılır.',
+        'TÜM Eşleşenleri Silme (2024 Vize S1 & 2026 Final S2a): Önce baştaki tüm eşleşenler while (bas != null && bas.icerik == veri) ile temizlenir. Ardından iç döngüde silme yapıldığında curr İLERLETİLMEZ; ancak silme yapılmadığında curr = curr.ileri yapılır!',
       ],
       workedExample: {
         title: 'Ardışık Değer İçeren [9 → 1 → 9 → 9 → 4] Listesinden Tüm 9’ları Silme',
-        scenario: 'Silme sonrasında `curr` işaretçisinin neden ilerletilmemesi gerektiğini adım adım görelim:',
+        scenario: 'Silme sonrasında curr işaretçisinin neden ilerletilmemesi gerektiğini adım adım görelim:',
         table: {
           headers: ['Adım', 'Durum', 'İşlem', 'Liste'],
           rows: [
@@ -185,7 +185,7 @@ export const topic02: TopicData = {
           ],
         },
         conclusion:
-          '2. adımda `curr` ilerletilseydi 3. adımdaki ikinci `9` atlanıp listede kalırdı. `if (sil) ... else curr = curr.ileri;` deseni sınavlarda tam puan garantiler.',
+          '2. adımda curr ilerletilseydi 3. adımdaki ikinci 9 atlanıp listede kalırdı. if (sil) ... else curr = curr.ileri; deseni sınavlarda tam puan garantiler.',
       },
       sim: {
         engine: 'linked-list',
@@ -312,13 +312,13 @@ export const topic02: TopicData = {
       ],
       examFocus: {
         patterns: [
-          '2024 Vize (2) S1: Verilen değere eşit TÜM düğümleri silme (`tumunuSil`).',
-          '2022 Final S2: İki sıralı bağlı listeyi sıralı birleştirme (`birlestir`).',
-          '2023 Vize (A) S4 & 2025 Final S5a: `siraliMi(Node bas)` ve negatif sayılar içeren `double` listede maksimum bulma.',
+          '2024 Vize (2) S1: Verilen değere eşit TÜM düğümleri silme (tumunuSil).',
+          '2022 Final S2: İki sıralı bağlı listeyi sıralı birleştirme (birlestir).',
+          '2023 Vize (A) S4 & 2025 Final S5a: siraliMi(Node bas) ve negatif sayılar içeren double listede maksimum bulma.',
         ],
         pitfalls: [
-          '2025 Final S5a Tuzağı: `double max = Double.MIN_VALUE;` yazmak! Java’da `Double.MIN_VALUE` en küçük POZİTİF sayıdır (`4.9e-324`). Tüm değerler negatifse sonuç yanlış çıkar; daima `double max = bas.deger;` kullanın.',
-          '`while (curr != null)` içinde `curr.ileri.veri` erişimi yapıp son düğümde `NullPointerException` almak (`while (curr.ileri != null)` kullanılmalı).',
+          '2025 Final S5a Tuzağı: double max = Double.MIN_VALUE; yazmak! Java’da Double.MIN_VALUE en küçük POZİTİF sayıdır (4.9e-324). Tüm değerler negatifse sonuç yanlış çıkar; daima double max = bas.deger; kullanın.',
+          'while (curr != null) içinde curr.ileri.veri erişimi yapıp son düğümde NullPointerException almak (while (curr.ileri != null) kullanılmalı).',
         ],
       },
     },
@@ -326,17 +326,17 @@ export const topic02: TopicData = {
       id: 't02-c3',
       title: '3. İşaretçi Ustalığı: 3 İşaretçili Ters Çevirme, Uç Taşıma ve Floyd Tekniği',
       summary:
-        'Bağlı liste mülakatlarında ve sınavlarında en seçici sorular ek bellek (O(1) space) ve tek geçiş (O(n) time) isteyen işaretçi manipülasyonlarıdır: listeyi yerinde ters çevirme, maksimum elemanı sona taşıma, son elemanı başa alma (`move_to_front`) ve Floyd Tavşan–Kaplumbağa (yavaş/hızlı işaretçi) ile ortadaki elemanı veya döngüyü bulma.',
+        'Bağlı liste mülakatlarında ve sınavlarında en seçici sorular ek bellek (O(1) space) ve tek geçiş (O(n) time) isteyen işaretçi manipülasyonlarıdır: listeyi yerinde ters çevirme, maksimum elemanı sona taşıma, son elemanı başa alma (move_to_front) ve Floyd Tavşan–Kaplumbağa (yavaş/hızlı işaretçi) ile ortadaki elemanı veya döngüyü bulma.',
       analogy:
-        'Tek yönlü bağlı listeyi ters çevirmeyi, birbirine kancalı bir treni ters yöne bağlamak gibi düşünün:\n• Bir vagonun (`curr`) kancasını arkasındaki vagondan koparıp önündeki vagona (`prev`) takmadan ÖNCE, arkasındaki vagonun yerini (`next = curr.ileri`) mutlaka not etmelisiniz — aksi halde trenin geri kalanı raydan çıkıp kaybolur!',
+        'Tek yönlü bağlı listeyi ters çevirmeyi, birbirine kancalı bir treni ters yöne bağlamak gibi düşünün:\n• Bir vagonun (curr) kancasını arkasındaki vagondan koparıp önündeki vagona (prev) takmadan ÖNCE, arkasındaki vagonun yerini (next = curr.ileri) mutlaka not etmelisiniz — aksi halde trenin geri kalanı raydan çıkıp kaybolur!',
       howItWorks: [
-        'Yerinde Ters Çevirme: `prev = null`, `curr = bas`. Her adımda 4 satır: (1) `next = curr.ileri` (sakla), (2) `curr.ileri = prev` (oku çevir), (3) `prev = curr` (ilerle), (4) `curr = next` (ilerle). Döngü bitince yeni baş `prev` olur.',
-        'Floyd Tavşan–Kaplumbağa (Orta Eleman): `yavas = bas`, `hizli = bas`. `while (hizli != null && hizli.ileri != null)` boyunca `yavas` 1 adım, `hizli` 2 adım gider. `hizli` sona ulaştığında `yavas` tam ortadadır!',
-        'Düğüm Taşıma (`listeSonuMax` / `move_to_front`): Taşınacak düğüm eski yerinden koparılır, yeni hedefine bağlanır ve YENİ SON DÜĞÜMÜN `ileri` alanı mutlaka `null` yapılır.',
+        'Yerinde Ters Çevirme: prev = null, curr = bas. Her adımda 4 satır: (1) next = curr.ileri (sakla), (2) curr.ileri = prev (oku çevir), (3) prev = curr (ilerle), (4) curr = next (ilerle). Döngü bitince yeni baş prev olur.',
+        'Floyd Tavşan–Kaplumbağa (Orta Eleman): yavas = bas, hizli = bas. while (hizli != null && hizli.ileri != null) boyunca yavas 1 adım, hizli 2 adım gider. hizli sona ulaştığında yavas tam ortadadır!',
+        'Düğüm Taşıma (listeSonuMax / move_to_front): Taşınacak düğüm eski yerinden koparılır, yeni hedefine bağlanır ve YENİ SON DÜĞÜMÜN ileri alanı mutlaka null yapılır.',
       ],
       workedExample: {
         title: '[10 → 20 → 30 → 40] Listesinin 3 İşaretçi ile Ters Çevrilmesi',
-        scenario: 'Her iterasyon sonunda `prev`, `curr`, `next` ve terslenen okları izleyelim:',
+        scenario: 'Her iterasyon sonunda prev, curr, next ve terslenen okları izleyelim:',
         table: {
           headers: ['Tur', 'prev', 'curr', 'next = curr.ileri', 'Yeni Bağlantı'],
           rows: [
@@ -405,12 +405,12 @@ export const topic02: TopicData = {
       consoleOutput: `10 -> 20 -> 30 -> 40  ==>  Ters: 40 -> 30 -> 20 -> 10 | Orta: 30`,
       examFocus: {
         patterns: [
-          '2021 & 2025 Vize S4: `listeSonuMax(BListe L)` — en büyük düğümü veri kopyalamadan referansla sona taşıma.',
-          '2023 Final S1-i: `move_to_front(Node head)` — son düğümü başa taşıyan 3 kritik satır (`p.ileri = null; q.ileri = head; head = q;`).',
+          '2021 & 2025 Vize S4: listeSonuMax(BListe L) — en büyük düğümü veri kopyalamadan referansla sona taşıma.',
+          '2023 Final S1-i: move_to_front(Node head) — son düğümü başa taşıyan 3 kritik satır (p.ileri = null; q.ileri = head; head = q;).',
         ],
         pitfalls: [
-          'Taşınan düğümü sona bağladıktan sonra `maxNode.ileri = null;` yazmayı unutmak — liste kendi üstüne kıvrılıp sonsuz döngüye (cycle) girer!',
-          'En büyük düğüm zaten başta (`maxPrev == null`) veya zaten sondaysa (`maxNode == son`) bu iki özel durumu kontrol etmemek.',
+          'Taşınan düğümü sona bağladıktan sonra maxNode.ileri = null; yazmayı unutmak — liste kendi üstüne kıvrılıp sonsuz döngüye (cycle) girer!',
+          'En büyük düğüm zaten başta (maxPrev == null) veya zaten sondaysa (maxNode == son) bu iki özel durumu kontrol etmemek.',
         ],
       },
     },
@@ -418,9 +418,9 @@ export const topic02: TopicData = {
       id: 't02-c4',
       title: '4. Çok Alanlı Düğüm Modellemesi: Polinomlar ve Seyrek Matrisler',
       summary:
-        'Bağlı liste düğümleri yalnızca tek bir `int` tutmak zorunda değildir. Birden fazla alan taşıyan düğümler sayesinde, dizilerde devasa bellek israfına yol açan Polinomlar ve Seyrek Matrisler (Sparse Matrices) son derece verimli biçimde modellenir.',
+        'Bağlı liste düğümleri yalnızca tek bir int tutmak zorunda değildir. Birden fazla alan taşıyan düğümler sayesinde, dizilerde devasa bellek israfına yol açan Polinomlar ve Seyrek Matrisler (Sparse Matrices) son derece verimli biçimde modellenir.',
       analogy:
-        'P(x) = 7x⁵⁰⁰ + 3x² + 9 polinomunu bir dizide tutmak isterseniz 501 elemanlı bir dizi ayırmanız gerekir ve bunların 498 tanesi sıfırdır (%99.4 israf!). Bağlı listede ise her terim `(katsayi, derece)` düğümü olur ve yalnızca 3 düğümle tüm polinom saklanır.',
+        'P(x) = 7x⁵⁰⁰ + 3x² + 9 polinomunu bir dizide tutmak isterseniz 501 elemanlı bir dizi ayırmanız gerekir ve bunların 498 tanesi sıfırdır (%99.4 israf!). Bağlı listede ise her terim (katsayi, derece) düğümü olur ve yalnızca 3 düğümle tüm polinom saklanır.',
       workedExample: {
         title: 'Polinom Listesine (3x² + 5) Üzerine 4x³ ve 2x² Ekleme',
         scenario: 'Dereceye göre büyükten küçüğe sıralı ekleme kuralını izleyelim:',
@@ -519,12 +519,12 @@ export const topic02: TopicData = {
       consoleOutput: `Sifir sutunlar: 0 2 4 `,
       examFocus: {
         patterns: [
-          '2018 Bütünleme S3 (25p): Polinom düğümü, dereceye göre sıralı ekleme ve `P(x)` hesaplama.',
-          '2024 Vize (2) S7 (20p): Seyrek matris düğümü, `addElement` ve sıfır sütunları ilkel diziyle bulma.',
+          '2018 Bütünleme S3 (25p): Polinom düğümü, dereceye göre sıralı ekleme ve P(x) hesaplama.',
+          '2024 Vize (2) S7 (20p): Seyrek matris düğümü, addElement ve sıfır sütunları ilkel diziyle bulma.',
           '2024 Vize (1) S5 (15p): Öğrenci notlarını sınıf ortalamasına göre ALT ve UST listelerine ayırma.',
         ],
         pitfalls: [
-          'Seyrek matriste sıfır sütunları bulurken `ArrayList` kullanmak (yasaktır!) — yukarıdaki gibi önce sayıp tam boyutta ilkel `int[]` oluşturun.',
+          'Seyrek matriste sıfır sütunları bulurken ArrayList kullanmak (yasaktır!) — yukarıdaki gibi önce sayıp tam boyutta ilkel int[] oluşturun.',
         ],
       },
     },
@@ -558,14 +558,14 @@ export const topic02: TopicData = {
       questionText:
         'Bağlı liste ile tek parametreli bir polinom (örneğin P(x) = x³ + 3x² + 5x + 10) tutulacaktır. Her düğüm terimin katsayısını ve derecesini tutar.\na) (5p) Bağlı liste ve düğüm yapısını tanımlayınız.\nb) (10p) Dereceye göre büyükten küçüğe sıralı ekleme yapan (aynı derece gelirse katsayıları toplayan) metodu yazınız.\nc) (10p) x değerini ve listeyi alıp polinomun sayısal sonucunu hesaplayan metodu yazınız.',
       whatIsAsked:
-        'Çok alanlı `Terim(katsayi, derece, ileri)` düğümü tanımlamak, dereceye göre azalan sıralı ekleme (aynı derecede katsayı toplama) ve `Math.pow(x, derece)` ile polinom değerlendirmesi yazmak.',
+        'Çok alanlı Terim(katsayi, derece, ileri) düğümü tanımlamak, dereceye göre azalan sıralı ekleme (aynı derecede katsayı toplama) ve Math.pow(x, derece) ile polinom değerlendirmesi yazmak.',
       strategy:
-        'Eklemede 3 durumu ayır: (1) Liste boşsa veya yeni derece `bas.derece`’den büyükse başa ekle; (2) `curr.derece > derece` boyunca ilerle; (3) `curr.derece == derece` ise yeni düğüm açma, sadece `curr.katsayi` üzerine ekle!',
+        'Eklemede 3 durumu ayır: (1) Liste boşsa veya yeni derece bas.derece’den büyükse başa ekle; (2) curr.derece > derece boyunca ilerle; (3) curr.derece == derece ise yeni düğüm açma, sadece curr.katsayi üzerine ekle!',
       steps: [
-        'a) `Terim` sınıfında `int katsayi`, `int derece` ve `Terim ileri` alanları tanımlanır.',
-        'b) `siraliEkle(katsayi, derece)`: `katsayi == 0` ise etkisiz terim olduğundan eklenmez. `bas == null || derece > bas.derece` ise yeni terim başa konur.',
-        'c) Aksi halde `prev` ve `curr` ile `curr != null && curr.derece > derece` koşuluyla doğru konum bulunur. Derece eşitse `curr.katsayi += katsayi` yapılır; eşit değilse `prev` ile `curr` arasına bağlanır.',
-        'd) `hesapla(double x)`: Liste başından sona gezilerek `toplam += temp.katsayi * Math.pow(x, temp.derece)` biriktirilir.',
+        'a) Terim sınıfında int katsayi, int derece ve Terim ileri alanları tanımlanır.',
+        'b) siraliEkle(katsayi, derece): katsayi == 0 ise etkisiz terim olduğundan eklenmez. bas == null || derece > bas.derece ise yeni terim başa konur.',
+        'c) Aksi halde prev ve curr ile curr != null && curr.derece > derece koşuluyla doğru konum bulunur. Derece eşitse curr.katsayi += katsayi yapılır; eşit değilse prev ile curr arasına bağlanır.',
+        'd) hesapla(double x): Liste başından sona gezilerek toplam += temp.katsayi * Math.pow(x, temp.derece) biriktirilir.',
       ],
       traceTable: {
         headers: ['Eklenen Terim', 'Kural / Karşılaştırma', 'Güncel Polinom Listesi'],
@@ -631,7 +631,7 @@ export const topic02: TopicData = {
       consoleOutput: `P(2) = 1*8 + 3*4 + 5*2 + 10 = 40.0`,
       finalResult: 'Sıralı ekleme O(n), P(x) hesaplama O(n) zamanda çalışır.',
       pitfall:
-        'Aynı dereceli terim geldiğinde yeni bir düğüm oluşturup iki ayrı `x²` düğümü bırakmak! Katsayılar aynı düğümde toplanmalıdır.',
+        'Aynı dereceli terim geldiğinde yeni bir düğüm oluşturup iki ayrı x² düğümü bırakmak! Katsayılar aynı düğümde toplanmalıdır.',
     },
     {
       id: 't02-q2',
@@ -642,17 +642,17 @@ export const topic02: TopicData = {
       questionType: 'Kod Yazma',
       imageKeys: ['2025_vize/2025_vize_sayfa_2.jpg', '2021_vize/2021_vize_sayfa_2.jpg'],
       questionText:
-        'Tam sayıları tutan bir bağlı listede en büyük elemanı bulup listenin en sonuna taşıyan `void listeSonuMax(BListe L)` metodunu yazınız.\nÖrnek: 1 → 5 → 6 → 2 → 4  ⇒  1 → 5 → 2 → 4 → 6. (Elemanlar pozitif ve birbirinden farklıdır.)',
+        'Tam sayıları tutan bir bağlı listede en büyük elemanı bulup listenin en sonuna taşıyan void listeSonuMax(BListe L) metodunu yazınız.\nÖrnek: 1 → 5 → 6 → 2 → 4  ⇒  1 → 5 → 2 → 4 → 6. (Elemanlar pozitif ve birbirinden farklıdır.)',
       whatIsAsked:
-        'Maksimum değerli düğümü (`maxNode`) ve bir önceki düğümünü (`maxPrev`) tek geçişte bulup eski yerinden sökmek ve listenin sonuna eklemek.',
+        'Maksimum değerli düğümü (maxNode) ve bir önceki düğümünü (maxPrev) tek geçişte bulup eski yerinden sökmek ve listenin sonuna eklemek.',
       strategy:
-        'Tek yönlü listede bir düğümü sökmek için bir önceki düğüme (`maxPrev`) ihtiyacın vardır. Döngü bitince `prev` zaten son düğümdür; ikinci bir döngüye gerek kalmaz!',
+        'Tek yönlü listede bir düğümü sökmek için bir önceki düğüme (maxPrev) ihtiyacın vardır. Döngü bitince prev zaten son düğümdür; ikinci bir döngüye gerek kalmaz!',
       steps: [
-        'Liste boş veya tek elemanlıysa (`L.bas == null || L.bas.ileri == null`) doğrudan çık.',
-        '`maxNode = L.bas`, `maxPrev = null`, `prev = L.bas`, `curr = L.bas.ileri` ile tek geçişe başla.',
-        '`curr.icerik > maxNode.icerik` oldukça `maxNode = curr` ve `maxPrev = prev` güncelle.',
-        'Döngü bittiğinde `prev` son düğümü gösterir. Eğer `maxNode == prev` ise maksimum zaten sondadır → çık.',
-        'Aksi halde `maxNode`’u sök (`maxPrev == null` ise `L.bas = maxNode.ileri`, değilse `maxPrev.ileri = maxNode.ileri`) ve sona bağla (`prev.ileri = maxNode; maxNode.ileri = null; L.son = maxNode;`).',
+        'Liste boş veya tek elemanlıysa (L.bas == null || L.bas.ileri == null) doğrudan çık.',
+        'maxNode = L.bas, maxPrev = null, prev = L.bas, curr = L.bas.ileri ile tek geçişe başla.',
+        'curr.icerik > maxNode.icerik oldukça maxNode = curr ve maxPrev = prev güncelle.',
+        'Döngü bittiğinde prev son düğümü gösterir. Eğer maxNode == prev ise maksimum zaten sondadır → çık.',
+        'Aksi halde maxNode’u sök (maxPrev == null ise L.bas = maxNode.ileri, değilse maxPrev.ileri = maxNode.ileri) ve sona bağla (prev.ileri = maxNode; maxNode.ileri = null; L.son = maxNode;).',
       ],
       traceTable: {
         headers: ['Adım', 'prev', 'curr', 'maxNode', 'maxPrev'],
@@ -711,7 +711,7 @@ export const topic02: TopicData = {
       consoleOutput: `Once: 1 -> 5 -> 6 -> 2 -> 4 | Sonra: 1 -> 5 -> 2 -> 4 -> 6`,
       finalResult: 'Tek geçişte O(n) zaman, O(1) ek bellek ile en büyük düğüm sona taşınır.',
       pitfall:
-        '`maxNode.ileri = null;` satırını unutmak! Unutulursa `6 → 2 → 4 → 6` şeklinde sonsuz döngü (cycle) oluşur.',
+        'maxNode.ileri = null; satırını unutmak! Unutulursa 6 → 2 → 4 → 6 şeklinde sonsuz döngü (cycle) oluşur.',
     },
     {
       id: 't02-q3',
@@ -722,15 +722,15 @@ export const topic02: TopicData = {
       questionType: 'Kod Yazma',
       imageKeys: ['2022_final/2022_final_sayfa_3.jpg', '2022_final/2022_final_sayfa_1.jpg'],
       questionText:
-        'İki sıralı bağlı listeyi sıralı biçimde birleştirip döndüren `public Liste birlestir(Liste L1, Liste L2)` metodunu yazınız.\nÖrnek: L1: 1 → 3 → 4 → 6 ve L2: 0 → 2 → 5 → 7  ⇒  Sonuç: 0 → 1 → 2 → 3 → 4 → 5 → 6 → 7.',
+        'İki sıralı bağlı listeyi sıralı biçimde birleştirip döndüren public Liste birlestir(Liste L1, Liste L2) metodunu yazınız.\nÖrnek: L1: 1 → 3 → 4 → 6 ve L2: 0 → 2 → 5 → 7  ⇒  Sonuç: 0 → 1 → 2 → 3 → 4 → 5 → 6 → 7.',
       whatIsAsked:
         'Merge Sort’un birleştirme (merge) mantığıyla iki sıralı bağlı listeyi tek geçişte O(n + m) sürede yeni bir sıralı listede toplamak.',
       strategy:
-        'İki işaretçi (`p1 = L1.bas`, `p2 = L2.bas`) kullan; her adımda küçük olanı sonuç listesinin sonuna ekle ve o işaretçiyi ilerlet. Biri bitince diğerinde kalanların tamamını ekle.',
+        'İki işaretçi (p1 = L1.bas, p2 = L2.bas) kullan; her adımda küçük olanı sonuç listesinin sonuna ekle ve o işaretçiyi ilerlet. Biri bitince diğerinde kalanların tamamını ekle.',
       steps: [
-        'Boş bir `sonuc` listesi oluştur, `p1 = L1.bas` ve `p2 = L2.bas` ata.',
-        '`while (p1 != null && p2 != null)`: `p1.icerik <= p2.icerik` ise `sonuc.sonaEkle(p1.icerik); p1 = p1.ileri;`, değilse `sonuc.sonaEkle(p2.icerik); p2 = p2.ileri;`.',
-        'İlk döngü bitince `p1` veya `p2`’den biri hâlâ dolu olabilir; iki ayrı `while` ile kalan elemanları `sonuc`’a ekle.',
+        'Boş bir sonuc listesi oluştur, p1 = L1.bas ve p2 = L2.bas ata.',
+        'while (p1 != null && p2 != null): p1.icerik <= p2.icerik ise sonuc.sonaEkle(p1.icerik); p1 = p1.ileri;, değilse sonuc.sonaEkle(p2.icerik); p2 = p2.ileri;.',
+        'İlk döngü bitince p1 veya p2’den biri hâlâ dolu olabilir; iki ayrı while ile kalan elemanları sonuc’a ekle.',
       ],
       traceTable: {
         headers: ['Adım', 'p1 (L1)', 'p2 (L2)', 'Seçilen', 'Sonuç Listesi'],
@@ -773,7 +773,7 @@ export const topic02: TopicData = {
       consoleOutput: `Sonuc: 0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7`,
       finalResult: 'O(n + m) zamanda iki sıralı liste tek geçişte birleştirilir.',
       pitfall:
-        'İlk `while (p1 != null && p2 != null)` bittikten sonra uzun olan listede kalan elemanları eklemeyi unutmak!',
+        'İlk while (p1 != null && p2 != null) bittikten sonra uzun olan listede kalan elemanları eklemeyi unutmak!',
     },
     {
       id: 't02-q4',
@@ -786,14 +786,14 @@ export const topic02: TopicData = {
       questionText:
         '1 ile 100 arasından rastgele üretilen 20 adet benzersiz sayıyı bir bağlı listeye ekleyen; üretilen sayı listede zaten varsa eklemeyip yeni sayı ürettiren Java programını yazınız.',
       whatIsAsked:
-        '`java.util.Random` veya `Math.random()` ile 1..100 arası sayı üretmek, bağlı listede arama (`varMi`) yapıp yalnızca listede yoksa eklemek ve tam 20 benzersiz elemana ulaşana kadar devam etmek.',
+        'java.util.Random veya Math.random() ile 1..100 arası sayı üretmek, bağlı listede arama (varMi) yapıp yalnızca listede yoksa eklemek ve tam 20 benzersiz elemana ulaşana kadar devam etmek.',
       strategy:
-        '`for (int i = 0; i < 20; i++)` yerine `while (eklenen < 20)` kullan! Çünkü çakışma olduğunda sayaç artmamalı; ayrıca `Math.random()` kullanırsan `java.util.*` importuna bile gerek kalmaz.',
+        'for (int i = 0; i < 20; i++) yerine while (eklenen < 20) kullan! Çünkü çakışma olduğunda sayaç artmamalı; ayrıca Math.random() kullanırsan java.util.* importuna bile gerek kalmaz.',
       steps: [
-        '`varMi(Eleman bas, int aranan)` yardımcı metodunu yaz: listede dolaşıp eşit değer bulursa `true`, yoksa `false` döndürsün.',
-        '`int eklenen = 0;` başlat ve `while (eklenen < 20)` döngüsünü aç.',
-        'Her turda `int sayi = 1 + (int) (Math.random() * 100);` üret (1 dahil, 100 dahil).',
-        '`if (!varMi(liste.bas, sayi))` ise sayıyı listeye ekle ve `eklenen = eklenen + 1` yap; zaten varsa hiçbir şey yapma (döngü yeni sayı üretecek).',
+        'varMi(Eleman bas, int aranan) yardımcı metodunu yaz: listede dolaşıp eşit değer bulursa true, yoksa false döndürsün.',
+        'int eklenen = 0; başlat ve while (eklenen < 20) döngüsünü aç.',
+        'Her turda int sayi = 1 + (int) (Math.random() * 100); üret (1 dahil, 100 dahil).',
+        'if (!varMi(liste.bas, sayi)) ise sayıyı listeye ekle ve eklenen = eklenen + 1 yap; zaten varsa hiçbir şey yapma (döngü yeni sayı üretecek).',
       ],
       codeKey: 't02-exam-q4-benzersiz20',
       codeTitle: 'Benzersiz20Sayi2022.java — Math.random() ile Tekrarsız Bağlı Liste',
@@ -839,9 +839,9 @@ export const topic02: TopicData = {
     }
 }`,
       consoleOutput: `20 adet benzersiz sayi (1..100) listeye eklendi.`,
-      finalResult: '`while (eklenen < 20)` + `varMi()` kontrolü ile tam 20 benzersiz düğüm garantilenir.',
+      finalResult: 'while (eklenen < 20) + varMi() kontrolü ile tam 20 benzersiz düğüm garantilenir.',
       pitfall:
-        '`for (i = 0; i < 20; i++)` yazıp sayı zaten varsa `continue` demek — bu durumda 20 yerine daha az eleman (ör. 17 eleman) eklenir!',
+        'for (i = 0; i < 20; i++) yazıp sayı zaten varsa continue demek — bu durumda 20 yerine daha az eleman (ör. 17 eleman) eklenir!',
     },
     {
       id: 't02-q5',
@@ -852,16 +852,16 @@ export const topic02: TopicData = {
       questionType: 'Kod Yazma',
       imageKeys: ['2023_vize/2023_vize_sayfa_2.jpg'],
       questionText:
-        '`class Node { int icerik; Node ileri; }` düğüm yapısıyla verilen tek yönlü bağlı listenin küçükten büyüğe (artan) sıralı olup olmadığını kontrol eden `static boolean siraliMi(Node bas)` metodunu yazınız.',
+        'class Node { int icerik; Node ileri; } düğüm yapısıyla verilen tek yönlü bağlı listenin küçükten büyüğe (artan) sıralı olup olmadığını kontrol eden static boolean siraliMi(Node bas) metodunu yazınız.',
       whatIsAsked:
-        'Ardışık her düğüm çifti için `curr.icerik <= curr.ileri.icerik` şartının sağlanıp sağlanmadığını O(n) sürede kontrol etmek.',
+        'Ardışık her düğüm çifti için curr.icerik <= curr.ileri.icerik şartının sağlanıp sağlanmadığını O(n) sürede kontrol etmek.',
       strategy:
-        'Döngü koşulu `while (curr.ileri != null)` olmalı! Çünkü içeride `curr.ileri.icerik` okunuyor; `curr != null` yazarsan son düğümde `NullPointerException` alırsın.',
+        'Döngü koşulu while (curr.ileri != null) olmalı! Çünkü içeride curr.ileri.icerik okunuyor; curr != null yazarsan son düğümde NullPointerException alırsın.',
       steps: [
-        'Taban durum: Boş (`bas == null`) veya tek elemanlı (`bas.ileri == null`) liste varsayılan olarak sıralıdır → `return true`.',
-        '`Node curr = bas;` ile başla ve `while (curr.ileri != null)` boyunca ilerle.',
-        'Herhangi bir adımda `curr.icerik > curr.ileri.icerik` yakalanırsa düzen bozulmuştur → anında `return false`.',
-        'Döngü sonuna kadar hiç bozulma olmadıysa `return true`.',
+        'Taban durum: Boş (bas == null) veya tek elemanlı (bas.ileri == null) liste varsayılan olarak sıralıdır → return true.',
+        'Node curr = bas; ile başla ve while (curr.ileri != null) boyunca ilerle.',
+        'Herhangi bir adımda curr.icerik > curr.ileri.icerik yakalanırsa düzen bozulmuştur → anında return false.',
+        'Döngü sonuna kadar hiç bozulma olmadıysa return true.',
       ],
       codeKey: 't02-exam-q5-sirali-mi',
       codeTitle: 'siraliMi2023.java — Ardışık Çift Karşılaştırması O(n)',
@@ -883,7 +883,7 @@ export const topic02: TopicData = {
       consoleOutput: `[2 -> 5 -> 5 -> 9]: true | [2 -> 8 -> 4 -> 9]: false`,
       finalResult: 'Tek geçişte O(n) zaman, O(1) bellek ile artan sıralılık kontrol edilir.',
       pitfall:
-        '`while (curr != null)` yazıp içeride `curr.ileri.icerik` erişmek (son düğümde NullPointerException!). Ayrıca `>=` yerine `>` kullanılmalı çünkü eşit ardışık elemanlar (5 → 5) sıralılığı bozmaz.',
+        'while (curr != null) yazıp içeride curr.ileri.icerik erişmek (son düğümde NullPointerException!). Ayrıca >= yerine > kullanılmalı çünkü eşit ardışık elemanlar (5 → 5) sıralılığı bozmaz.',
     },
     {
       id: 't02-q6',
@@ -894,16 +894,16 @@ export const topic02: TopicData = {
       questionType: 'Kod Tamamlama',
       imageKeys: ['2023_final/2023_final_sayfa_3.jpg'],
       questionText:
-        '`Node move_to_front(Node head)` metodunda listenin en sonundaki düğüm (`q`) sökülüp listenin en başına taşınarak yeni baş döndürülmektedir. `while (q.ileri != null)` döngüsü sonrasındaki boşluğa gelecek 3 satırı yazınız.',
+        'Node move_to_front(Node head) metodunda listenin en sonundaki düğüm (q) sökülüp listenin en başına taşınarak yeni baş döndürülmektedir. while (q.ileri != null) döngüsü sonrasındaki boşluğa gelecek 3 satırı yazınız.',
       whatIsAsked:
-        'Döngü bittiğinde `q` son düğüm, `p` sondan bir önceki düğümdür. Bağı koparmadan ve döngü oluşturmadan `q`’yu yeni `head` yapan 3 işaretçi satırını doğru sırayla yazmak.',
+        'Döngü bittiğinde q son düğüm, p sondan bir önceki düğümdür. Bağı koparmadan ve döngü oluşturmadan q’yu yeni head yapan 3 işaretçi satırını doğru sırayla yazmak.',
       strategy:
-        'Üç işlem: (1) Sondan bir öncekini yeni son yap (`p.ileri = null`), (2) Eski sonu eski başa bağla (`q.ileri = head`), (3) `head`’i `q`’ya çek (`head = q`).',
+        'Üç işlem: (1) Sondan bir öncekini yeni son yap (p.ileri = null), (2) Eski sonu eski başa bağla (q.ileri = head), (3) head’i q’ya çek (head = q).',
       steps: [
-        'Döngü bittiğinde örneğin `10 → 20 → 30 → 40` listesinde `p = 30`, `q = 40`, `head = 10` konumundadır.',
-        'Satır 1: `p.ileri = null;` → 30 artık son düğümdür (dairesel döngü önlenir).',
-        'Satır 2: `q.ileri = head;` → 40’ın ilerisi 10’u gösterir (`40 → 10 → 20 → 30`).',
-        'Satır 3: `head = q;` → Yeni baş 40 olur ve `return head;` ile döndürülür.',
+        'Döngü bittiğinde örneğin 10 → 20 → 30 → 40 listesinde p = 30, q = 40, head = 10 konumundadır.',
+        'Satır 1: p.ileri = null; → 30 artık son düğümdür (dairesel döngü önlenir).',
+        'Satır 2: q.ileri = head; → 40’ın ilerisi 10’u gösterir (40 → 10 → 20 → 30).',
+        'Satır 3: head = q; → Yeni baş 40 olur ve return head; ile döndürülür.',
       ],
       sim: {
         engine: 'linked-list',
@@ -933,9 +933,9 @@ export const topic02: TopicData = {
     return head;
 }`,
       consoleOutput: `Once: 10 -> 20 -> 30 -> 40 | Sonra: 40 -> 10 -> 20 -> 30`,
-      finalResult: 'Boşluğa gelecek 3 satır: `p.ileri = null; q.ileri = head; head = q;`',
+      finalResult: 'Boşluğa gelecek 3 satır: p.ileri = null; q.ileri = head; head = q;',
       pitfall:
-        '`head = q;` satırını `q.ileri = head;` satırından ÖNCE yazmak! O zaman `q.ileri = q` olur ve listenin geri kalanı kaybolur.',
+        'head = q; satırını q.ileri = head; satırından ÖNCE yazmak! O zaman q.ileri = q olur ve listenin geri kalanı kaybolur.',
     },
     {
       id: 't02-q7',
@@ -946,16 +946,16 @@ export const topic02: TopicData = {
       questionType: 'Kod Yazma',
       imageKeys: ['2024_vize/2024_vize_sayfa_4.jpg', '2024_vize/2024_vize_sayfa_1.jpg'],
       questionText:
-        '`public static BagliListe concatenate(BagliListe list1, BagliListe list2)` metodunu iki bağlı listeyi uç uca birleştirecek şekilde sıfırdan yazınız.',
+        'public static BagliListe concatenate(BagliListe list1, BagliListe list2) metodunu iki bağlı listeyi uç uca birleştirecek şekilde sıfırdan yazınız.',
       whatIsAsked:
-        '`list1`’in son düğümünü `list2`’nin baş düğümüne bağlamak; `list1` veya `list2` boş (null) olduğunda hata vermeden doğru listeyi döndürmek.',
+        'list1’in son düğümünü list2’nin baş düğümüne bağlamak; list1 veya list2 boş (null) olduğunda hata vermeden doğru listeyi döndürmek.',
       strategy:
-        'Önce sınır durumlarını (`list1` boşsa `list2` dön, `list2` boşsa `list1` dön) ele al. Eğer `son` (tail) işaretçisi varsa O(1), yoksa `while (temp.ileri != null)` ile O(n) sürede sona gidip bağla.',
+        'Önce sınır durumlarını (list1 boşsa list2 dön, list2 boşsa list1 dön) ele al. Eğer son (tail) işaretçisi varsa O(1), yoksa while (temp.ileri != null) ile O(n) sürede sona gidip bağla.',
       steps: [
-        'Eğer `list1 == null || list1.bas == null` ise `return list2;`.',
-        'Eğer `list2 == null || list2.bas == null` ise `return list1;`.',
-        '`son` işaretçisi tutuluyorsa `list1.son.ileri = list2.bas; list1.son = list2.son;` (O(1)).',
-        'Sadece `bas` tutuluyorsa `temp = list1.bas` ile son düğüme gidip `temp.ileri = list2.bas;` yap (O(n)).',
+        'Eğer list1 == null || list1.bas == null ise return list2;.',
+        'Eğer list2 == null || list2.bas == null ise return list1;.',
+        'son işaretçisi tutuluyorsa list1.son.ileri = list2.bas; list1.son = list2.son; (O(1)).',
+        'Sadece bas tutuluyorsa temp = list1.bas ile son düğüme gidip temp.ileri = list2.bas; yap (O(n)).',
       ],
       codeKey: 't02-exam-q7-concatenate',
       codeTitle: 'concatenate2024.java — Sınır Durum Korumalı Uç Uca Birleştirme',
@@ -978,9 +978,9 @@ export const topic02: TopicData = {
     return list1;
 }`,
       consoleOutput: `L1(1->2) + L2(3->4) = 1 -> 2 -> 3 -> 4`,
-      finalResult: '`tail` işaretçisiyle O(1), yalnızca `head` ile O(n) zamanda iki liste birleşir.',
+      finalResult: 'tail işaretçisiyle O(1), yalnızca head ile O(n) zamanda iki liste birleşir.',
       pitfall:
-        '`list1.bas == null` kontrolünü atlamak — boş `list1` üzerinde `temp.ileri` erişimi `NullPointerException` fırlatır.',
+        'list1.bas == null kontrolünü atlamak — boş list1 üzerinde temp.ileri erişimi NullPointerException fırlatır.',
     },
     {
       id: 't02-q8',
@@ -993,13 +993,13 @@ export const topic02: TopicData = {
       questionText:
         'Öğrencilerin numara, isim, vize ve genel sınav notları tek yönlü bağlı listede tutulacaktır (ortalama = vize * 0.4 + genel * 0.6).\na) Düğüm yapısını tanımlayınız.\nb) Sınıf ortalamasını hesaplayan metodu yazınız.\nc) Ortalaması sınıf ortalamasından küçük olanları ALT, eşit veya büyük olanları UST bağlı listesine aktaran metodu yazınız.',
       whatIsAsked:
-        'Öğrenci düğüm sınıfını tanımlamak, tüm öğrencilerin ortalamalarının ortalamasını bulmak ve listeyi `ALT` / `UST` şeklinde iki ayrı bağlı listeye bölmek.',
+        'Öğrenci düğüm sınıfını tanımlamak, tüm öğrencilerin ortalamalarının ortalamasını bulmak ve listeyi ALT / UST şeklinde iki ayrı bağlı listeye bölmek.',
       strategy:
-        'İki geçiş gerekir: 1. geçişte `sinifOrtalamasi()` hesaplanır; 2. geçişte her öğrenci için `ort < sinifOrt` ise `ALT` listesine, `ort >= sinifOrt` ise `UST` listesine yeni düğüm olarak eklenir.',
+        'İki geçiş gerekir: 1. geçişte sinifOrtalamasi() hesaplanır; 2. geçişte her öğrenci için ort < sinifOrt ise ALT listesine, ort >= sinifOrt ise UST listesine yeni düğüm olarak eklenir.',
       steps: [
-        'a) `Ogrenci` düğümü: `int no; String isim; double vize; double genel; double ort; Ogrenci ileri;` (kurucuda `ort = vize * 0.4 + genel * 0.6`).',
-        'b) `sinifOrtalamasi()`: Liste boşsa 0 döndür; değilse `toplam` ve `sayac` biriktirip `toplam / sayac` döndür.',
-        'c) `listeyiAyir(OgrenciListe alt, OgrenciListe ust)`: Önce `double sinifOrt = sinifOrtalamasi();` bul. Sonra tüm düğümleri gezerek `gez.ort < sinifOrt` ise `alt.ekle(...)`, değilse `ust.ekle(...)` çağır.',
+        'a) Ogrenci düğümü: int no; String isim; double vize; double genel; double ort; Ogrenci ileri; (kurucuda ort = vize * 0.4 + genel * 0.6).',
+        'b) sinifOrtalamasi(): Liste boşsa 0 döndür; değilse toplam ve sayac biriktirip toplam / sayac döndür.',
+        'c) listeyiAyir(OgrenciListe alt, OgrenciListe ust): Önce double sinifOrt = sinifOrtalamasi(); bul. Sonra tüm düğümleri gezerek gez.ort < sinifOrt ise alt.ekle(...), değilse ust.ekle(...) çağır.',
       ],
       traceTable: {
         headers: ['Öğrenci', 'Vize (40%)', 'Genel (60%)', 'Ortalama', 'Sınıf Ort = 65.0 → Liste'],
@@ -1072,7 +1072,7 @@ export const topic02: TopicData = {
       consoleOutput: `Sinif Ortalamasi = 65.0 | ALT: Ali, Mehmet | UST: Ayse, Zeynep`,
       finalResult: 'İki doğrusal geçişle toplam O(n) zamanda sınıf ortalaması hesaplanıp ALT ve UST listeleri doldurulur.',
       pitfall:
-        'Aynı düğüm referansını (`gez`) kopyalamadan doğrudan `alt` veya `ust` listesine bağlamak! `gez.ileri` bozulur ve orijinal döngü kopar; yeni düğüm oluşturmak en güvenli yoldur.',
+        'Aynı düğüm referansını (gez) kopyalamadan doğrudan alt veya ust listesine bağlamak! gez.ileri bozulur ve orijinal döngü kopar; yeni düğüm oluşturmak en güvenli yoldur.',
     },
     {
       id: 't02-q9',
@@ -1085,14 +1085,14 @@ export const topic02: TopicData = {
       questionText:
         'Tek yönlü bağlı listede parametre olarak verilen değere eşit olan TÜM düğümleri silip güncellenmiş başlangıç düğümünü döndüren metodu yazınız.\nÖrnek: head = 1 → 2 → 3 → 2 → 4, value = 2  ⇒  1 → 3 → 4.',
       whatIsAsked:
-        'Sadece ilk eşleşeni değil, baştaki, ardışık (2 → 2) ve sondaki TÜM eşleşen düğümleri silip yeni `head` referansını döndürmek.',
+        'Sadece ilk eşleşeni değil, baştaki, ardışık (2 → 2) ve sondaki TÜM eşleşen düğümleri silip yeni head referansını döndürmek.',
       strategy:
-        'Önce `while (head != null && head.icerik == value)` ile listenin başındaki tüm eşleşenleri temizle. Ardından içeride silme yaptığında `curr`’u İLERLETME, çünkü yeni `curr.ileri` de silinecek değere eşit olabilir!',
+        'Önce while (head != null && head.icerik == value) ile listenin başındaki tüm eşleşenleri temizle. Ardından içeride silme yaptığında curr’u İLERLETME, çünkü yeni curr.ileri de silinecek değere eşit olabilir!',
       steps: [
-        'Adım 1 (Baş temizliği): `while (head != null && head.icerik == value)` olduğu sürece `head = head.ileri;` yap.',
-        'Eğer tüm liste silindiyse (`head == null`) `return null;`.',
-        'Adım 2 (Gövde temizliği): `curr = head;` başlat, `while (curr.ileri != null)` boyunca kontrol et.',
-        'Eğer `curr.ileri.icerik == value` ise `curr.ileri = curr.ileri.ileri;` (bağlantıyı atla, `curr` sabit kalsın!). Değilse `curr = curr.ileri;` ilerle.',
+        'Adım 1 (Baş temizliği): while (head != null && head.icerik == value) olduğu sürece head = head.ileri; yap.',
+        'Eğer tüm liste silindiyse (head == null) return null;.',
+        'Adım 2 (Gövde temizliği): curr = head; başlat, while (curr.ileri != null) boyunca kontrol et.',
+        'Eğer curr.ileri.icerik == value ise curr.ileri = curr.ileri.ileri; (bağlantıyı atla, curr sabit kalsın!). Değilse curr = curr.ileri; ilerle.',
       ],
       traceTable: {
         headers: ['Adım', 'curr', 'curr.ileri', 'İşlem', 'Liste Durumu'],
@@ -1136,7 +1136,7 @@ export const topic02: TopicData = {
       consoleOutput: `Once: 1 -> 2 -> 3 -> 2 -> 4 (sil=2) | Sonra: 1 -> 3 -> 4`,
       finalResult: 'Tek geçişte O(n) zaman, O(1) bellek ile tüm eşleşen düğümler silinir.',
       pitfall:
-        '1) Başta `if` yerine `while` kullanmamak (`2 → 2 → 5` durumunda ikinci 2 kalır!). 2) İçeride silme yaptıktan sonra `curr = curr.ileri` demek (ardışık `2 → 2` varsa ikincisi atlanır!).',
+        '1) Başta if yerine while kullanmamak (2 → 2 → 5 durumunda ikinci 2 kalır!). 2) İçeride silme yaptıktan sonra curr = curr.ileri demek (ardışık 2 → 2 varsa ikincisi atlanır!).',
     },
     {
       id: 't02-q10',
@@ -1147,15 +1147,15 @@ export const topic02: TopicData = {
       questionType: 'Kod Yazma',
       imageKeys: ['2024_vize/2024_vize_sayfa_6.jpg'],
       questionText:
-        'Elemanlarının yarısından fazlası 0 olan matrislere seyrek matris (sparse matrix) denir; sıfır olmayan her hücre (satır, sütun, değer) düğümü olarak tek yönlü bağlı listede saklanır.\na) Düğüm yapısını tanımlayınız.\nb) Yalnızca `head` referansı tutulan listeye `addElement(row, col, value)` ile sona ekleme yapan metodu yazınız.\nc) Tamamen sıfırdan oluşan (hiç eleman içermeyen) sütun numaralarını ilkel dizi olarak bulan metodu yazınız.',
+        'Elemanlarının yarısından fazlası 0 olan matrislere seyrek matris (sparse matrix) denir; sıfır olmayan her hücre (satır, sütun, değer) düğümü olarak tek yönlü bağlı listede saklanır.\na) Düğüm yapısını tanımlayınız.\nb) Yalnızca head referansı tutulan listeye addElement(row, col, value) ile sona ekleme yapan metodu yazınız.\nc) Tamamen sıfırdan oluşan (hiç eleman içermeyen) sütun numaralarını ilkel dizi olarak bulan metodu yazınız.',
       whatIsAsked:
-        '`(satir, sutun, deger, ileri)` düğümü kurmak, yalnızca `head` ile sona eklemek ve `boolean[] doluSutun` yardımcı dizisiyle sıfır sütunları ilkel `int[]` olarak döndürmek.',
+        '(satir, sutun, deger, ileri) düğümü kurmak, yalnızca head ile sona eklemek ve boolean[] doluSutun yardımcı dizisiyle sıfır sütunları ilkel int[] olarak döndürmek.',
       strategy:
-        'Sıfır sütunları bulmak için iç içe döngü kurmaya gerek yok! `boolean[] doluSutun = new boolean[sutunSayisi]` aç, listeyi 1 kez gezip `doluSutun[temp.sutun] = true` işaretle, sonra `false` kalanları sayıp tam boyutta `int[]` oluştur.',
+        'Sıfır sütunları bulmak için iç içe döngü kurmaya gerek yok! boolean[] doluSutun = new boolean[sutunSayisi] aç, listeyi 1 kez gezip doluSutun[temp.sutun] = true işaretle, sonra false kalanları sayıp tam boyutta int[] oluştur.',
       steps: [
-        'a) `Hucre` sınıfı: `int satir, sutun, deger; Hucre ileri;`.',
-        'b) `addElement(row, col, value)`: `value == 0` ise saklamadan dön. `head == null` ise `head = yeni;`, değilse `while (temp.ileri != null)` ile sona gidip `temp.ileri = yeni;` bağla.',
-        'c) `sifirSutunlariBul()`: `doluSutun[]` dizisini doldur (O(k)), `false` sayısını bulup `int[] sonuc = new int[bosAdet]` oluştur ve sütun indekslerini yerleştir — toplam O(k + C).',
+        'a) Hucre sınıfı: int satir, sutun, deger; Hucre ileri;.',
+        'b) addElement(row, col, value): value == 0 ise saklamadan dön. head == null ise head = yeni;, değilse while (temp.ileri != null) ile sona gidip temp.ileri = yeni; bağla.',
+        'c) sifirSutunlariBul(): doluSutun[] dizisini doldur (O(k)), false sayısını bulup int[] sonuc = new int[bosAdet] oluştur ve sütun indekslerini yerleştir — toplam O(k + C).',
       ],
       codeKey: 't02-exam-q10-seyrek-matris',
       codeTitle: 'SeyrekMatris2024.java — a) Düğüm, b) addElement, c) İlkel int[] Sıfır Sütunlar',
@@ -1227,9 +1227,9 @@ export const topic02: TopicData = {
     }
 }`,
       consoleOutput: `4x5 matriste (0,1)=7, (2,3)=9 -> Sifir sutunlar: [0, 2, 4]`,
-      finalResult: '`boolean[] doluSutun` ile O(k + C) zamanda ve `java.util.*` olmadan sıfır sütunlar döndürülür.',
+      finalResult: 'boolean[] doluSutun ile O(k + C) zamanda ve java.util.* olmadan sıfır sütunlar döndürülür.',
       pitfall:
-        '`ArrayList` kullanmak (sınavda yasaktır!) veya `value == 0` kontrolünü unutup sıfır hücreleri listeye eklemek.',
+        'ArrayList kullanmak (sınavda yasaktır!) veya value == 0 kontrolünü unutup sıfır hücreleri listeye eklemek.',
     },
     {
       id: 't02-q11',
@@ -1240,16 +1240,16 @@ export const topic02: TopicData = {
       questionType: 'Kod Yazma',
       imageKeys: ['2025_final/2025_final_sayfa_4.jpg', '2025_final/2025_final_sayfa_2.jpg'],
       questionText:
-        '`class Eleman { double deger; Eleman ileri; }` ile gösterilen tek yönlü bağlı listede en büyük elemanı bulan metodu Java dilinde yazınız.',
+        'class Eleman { double deger; Eleman ileri; } ile gösterilen tek yönlü bağlı listede en büyük elemanı bulan metodu Java dilinde yazınız.',
       whatIsAsked:
-        'Tüm elemanların negatif olabileceği `double` türünde bağlı listede maksimum değeri tek geçişte O(n) sürede bulmak.',
+        'Tüm elemanların negatif olabileceği double türünde bağlı listede maksimum değeri tek geçişte O(n) sürede bulmak.',
       strategy:
-        'Başlangıç değerini ASLA `0` veya `Double.MIN_VALUE` yapma! Doğrudan ilk düğümün değerini (`double max = bas.deger;`) başlangıç kabul edip `bas.ileri`’den itibaren karşılaştır.',
+        'Başlangıç değerini ASLA 0 veya Double.MIN_VALUE yapma! Doğrudan ilk düğümün değerini (double max = bas.deger;) başlangıç kabul edip bas.ileri’den itibaren karşılaştır.',
       steps: [
-        'Liste boşsa (`bas == null`) istisna fırlat (`IllegalArgumentException`).',
-        '`double max = bas.deger;` ve `Eleman temp = bas.ileri;` ile başla.',
-        '`while (temp != null)` boyunca `if (temp.deger > max)` ise `max = temp.deger;` güncelle.',
-        'Döngü bitince `return max;`.',
+        'Liste boşsa (bas == null) istisna fırlat (IllegalArgumentException).',
+        'double max = bas.deger; ve Eleman temp = bas.ileri; ile başla.',
+        'while (temp != null) boyunca if (temp.deger > max) ise max = temp.deger; güncelle.',
+        'Döngü bitince return max;.',
       ],
       codeKey: 't02-exam-q11-max-double',
       codeTitle: 'enBuyukDouble2025.java — Negatif Sayılara Dayanıklı O(n) Maksimum Bulma',
@@ -1272,9 +1272,9 @@ export const topic02: TopicData = {
     return max;
 }`,
       consoleOutput: `[-12.5 -> -3.2 -> -9.8] -> En buyuk = -3.2`,
-      finalResult: 'Tek geçişte O(n) zaman, O(1) bellek ile en büyük `double` değer bulunur.',
+      finalResult: 'Tek geçişte O(n) zaman, O(1) bellek ile en büyük double değer bulunur.',
       pitfall:
-        'Java’da `Double.MIN_VALUE` negatif değil, en küçük POZİTİF sayıdır! Tüm elemanları negatif olan listede `max = Double.MIN_VALUE` veya `max = 0` yazmak yanlış sonuç verir.',
+        'Java’da Double.MIN_VALUE negatif değil, en küçük POZİTİF sayıdır! Tüm elemanları negatif olan listede max = Double.MIN_VALUE veya max = 0 yazmak yanlış sonuç verir.',
     },
   ],
   predictedQuestions: [
@@ -1283,28 +1283,28 @@ export const topic02: TopicData = {
       title: 'Tahmini 1: Floyd Tavşan-Kaplumbağa ile Ortadaki Elemanı Bulma',
       difficulty: 'Sınav Klasik',
       questionText: 'Tek yönlü bağlı listede eleman sayısını saymadan tek geçişte ortadaki düğümü döndüren metodu yazınız.',
-      solutionSummary: '`yavas` 1 adım, `hizli` 2 adım ilerler (`while (hizli != null && hizli.ileri != null)`). Döngü bittiğinde `yavas` ortadaki düğümdür.',
+      solutionSummary: 'yavas 1 adım, hizli 2 adım ilerler (while (hizli != null && hizli.ileri != null)). Döngü bittiğinde yavas ortadaki düğümdür.',
     },
     {
       id: 't02-p2',
       title: 'Tahmini 2: Tek Yönlü Listede Döngü (Cycle) Tespiti',
       difficulty: 'Orta',
       questionText: 'Listenin içinde dairesel bir döngü olup olmadığını O(1) ek bellekle nasıl anlarsınız?',
-      solutionSummary: 'Yine yavaş (+1) ve hızlı (+2) işaretçiler yürütülür; `yavas == hizli` olursa döngü vardır, `hizli == null` olursa döngü yoktur.',
+      solutionSummary: 'Yine yavaş (+1) ve hızlı (+2) işaretçiler yürütülür; yavas == hizli olursa döngü vardır, hizli == null olursa döngü yoktur.',
     },
     {
       id: 't02-p3',
       title: 'Tahmini 3: Sondan k. Elemanı Tek Geçişte Bulma',
       difficulty: 'Orta',
       questionText: 'Uzunluğu bilinmeyen tek yönlü listede sondan k. düğümü tek geçişte nasıl bulursunuz?',
-      solutionSummary: 'Birinci işaretçiyi k adım öne alın; sonra iki işaretçiyi birlikte ilerletin. Öndeki `null` olunca arkadaki sondan k. düğümdür.',
+      solutionSummary: 'Birinci işaretçiyi k adım öne alın; sonra iki işaretçiyi birlikte ilerletin. Öndeki null olunca arkadaki sondan k. düğümdür.',
     },
     {
       id: 't02-p4',
       title: 'Tahmini 4: Sıralı Tek Yönlü Listede Tekrarları Temizleme',
       difficulty: 'Orta',
       questionText: '1 → 1 → 2 → 3 → 3 → 3 → 5 sıralı listesinden tekrar eden düğümleri O(n) zamanda siliniz.',
-      solutionSummary: '`curr.veri == curr.ileri.veri` ise `curr.ileri = curr.ileri.ileri;`, değilse `curr = curr.ileri;` uygulanır.',
+      solutionSummary: 'curr.veri == curr.ileri.veri ise curr.ileri = curr.ileri.ileri;, değilse curr = curr.ileri; uygulanır.',
     },
   ],
 };

@@ -14,17 +14,17 @@ export const topic10: TopicData = {
       id: 't10-c1',
       title: '1. Insertion Sort (Eklemeli Sıralama) + 8 Algoritma Büyük Karşılaştırma Tablosu',
       summary:
-        'Insertion Sort, dizinin sol tarafını daima sıralı tutar ve sağdaki her yeni elemanı (`anahtar`) sol taraftaki doğru konumuna kaydırarak yerleştirir. Neredeyse sıralı veya küçük dizilerde en hızlı algoritmadır (En iyi O(n), En kötü O(n²), Ek bellek O(1), Kararlı).',
+        'Insertion Sort, dizinin sol tarafını daima sıralı tutar ve sağdaki her yeni elemanı (anahtar) sol taraftaki doğru konumuna kaydırarak yerleştirir. Neredeyse sıralı veya küçük dizilerde en hızlı algoritmadır (En iyi O(n), En kötü O(n²), Ek bellek O(1), Kararlı).',
       analogy:
         'İskambil Kağıdı Benzetmesi (Medium):\nElinizde sol tarafı zaten sıralı 5 kağıt var; masadan yeni bir kağıt çektiğinizde sağdan sola bakıp büyük kağıtları birer adım kaydırarak yeni kağıdı tam yerine sokarsınız.',
       glossary: [
         {
           term: 'Kararlılık (Stability)',
-          def: 'Değeri eşit iki eleman (örn. `5a` ve `5b`) sıralama sonrasında da baştaki sırasını (`5a` önde) koruyorsa algoritma kararlıdır. Kararlılar: **Insertion, Bubble, Merge, Counting, Radix**.',
+          def: 'Değeri eşit iki eleman (örn. 5a ve 5b) sıralama sonrasında da baştaki sırasını (5a önde) koruyorsa algoritma kararlıdır. Kararlılar: Insertion, Bubble, Merge, Counting, Radix.',
         },
         {
           term: 'Yerinde Sıralama (In-Place)',
-          def: 'Ek dizi açmadan O(1) sabit yardımcı bellekle çalışan algoritmalardır: **Insertion, Selection, Bubble, Shell, Heap**.',
+          def: 'Ek dizi açmadan O(1) sabit yardımcı bellekle çalışan algoritmalardır: Insertion, Selection, Bubble, Shell, Heap.',
         },
       ],
       table: {
@@ -42,7 +42,7 @@ export const topic10: TopicData = {
       },
       workedExample: {
         title: 'Kodsuz Çözüm (2025 Final S6 & 2018 Büt S5): [8, 2, 7, 1, 6, 9, 4] Insertion Sort',
-        scenario: 'Dış döngü `i = 1`’den başlar (`i = 0` tek başına sıralı kabul edilir):',
+        scenario: 'Dış döngü i = 1’den başlar (i = 0 tek başına sıralı kabul edilir):',
         table: {
           headers: ['Geçiş', 'Seçilen Anahtar', 'Sol Sıralı Bölge | Sağ Kalan'],
           rows: [
@@ -54,7 +54,7 @@ export const topic10: TopicData = {
             ['6. Geçiş (i=6)', '4', '[1, 2, 4, 6, 7, 8, 9] ✓'],
           ],
         },
-        conclusion: 'Zaten sıralı bir dizide iç `while` döngüsü hiç çalışmadığı için En İyi Durum O(n) olur.',
+        conclusion: 'Zaten sıralı bir dizide iç while döngüsü hiç çalışmadığı için En İyi Durum O(n) olur.',
       },
       sim: {
         engine: 'sorting',
@@ -91,10 +91,10 @@ export const topic10: TopicData = {
       id: 't10-c2',
       title: '2. Selection Sort (Seçmeli Sıralama)',
       summary:
-        'Selection Sort her dış geçişte sıralanmamış bölgedeki EN KÜÇÜK elemanı bulup o geçişin başındaki (`i`) elemanla tek bir takasla (swap) yer değiştirir. Dizi zaten sıralı olsa bile minimumu aramaya devam ettiği için her durumda O(n²) karşılaştırma yapar; ancak toplamda en fazla `n - 1` takas yaptığı için yazma maliyeti çok düşüktür. Uzun mesafeli takas yaptığı için KARARSIZDIR (Unstable).',
+        'Selection Sort her dış geçişte sıralanmamış bölgedeki EN KÜÇÜK elemanı bulup o geçişin başındaki (i) elemanla tek bir takasla (swap) yer değiştirir. Dizi zaten sıralı olsa bile minimumu aramaya devam ettiği için her durumda O(n²) karşılaştırma yapar; ancak toplamda en fazla n - 1 takas yaptığı için yazma maliyeti çok düşüktür. Uzun mesafeli takas yaptığı için KARARSIZDIR (Unstable).',
       workedExample: {
         title: 'Kodsuz Çözüm (2025 Final S6): [8, 2, 7, 1, 6, 9, 4] Selection Sort',
-        scenario: 'Her geçişte kalan kısımdaki en küçük değer seçilip `i` indisiyle takas edilir:',
+        scenario: 'Her geçişte kalan kısımdaki en küçük değer seçilip i indisiyle takas edilir:',
         table: {
           headers: ['Geçiş', 'Bulunan Min & Takas', 'Dizi Durumu'],
           rows: [
@@ -139,7 +139,7 @@ export const topic10: TopicData = {
       id: 't10-c3',
       title: '3. Bayraklı Bubble Sort (Kabarcık Sıralaması)',
       summary:
-        'Bubble Sort yan yana duran komşu ikilileri (`a[j]` ve `a[j+1]`) karşılaştırıp ters sıradaysa takas eder; her tam geçiş sonunda en büyük eleman tıpkı su yüzeyine çıkan bir baloncuk gibi dizinin en sonuna oturur. `boolean takasOldu` bayrağı eklendiğinde, bir turda hiç takas olmazsa dizinin zaten sıralı olduğu anlaşılıp döngü kırılır ve En İyi Durum **O(n)** olur (Kararlı).',
+        'Bubble Sort yan yana duran komşu ikilileri (a[j] ve a[j+1]) karşılaştırıp ters sıradaysa takas eder; her tam geçiş sonunda en büyük eleman tıpkı su yüzeyine çıkan bir baloncuk gibi dizinin en sonuna oturur. boolean takasOldu bayrağı eklendiğinde, bir turda hiç takas olmazsa dizinin zaten sıralı olduğu anlaşılıp döngü kırılır ve En İyi Durum O(n) olur (Kararlı).',
       workedExample: {
         title: 'Kodsuz Çözüm: [5, 1, 4, 2, 8] Bayraklı Bubble Sort',
         scenario: 'Her tam geçiş sonunda sağ uca sabitlenen elemanları görelim:',
@@ -185,10 +185,10 @@ export const topic10: TopicData = {
       id: 't10-c4',
       title: '4. Shell Sort (Aralıklı / Gap Sıralama)',
       summary:
-        'Insertion Sort’un en büyük zaafı, dizinin en sonundaki çok küçük bir elemanı başa taşımak için tek tek 1’er adım kaydırmasıdır. Shell Sort bunu aşar: önce geniş bir aralıkla (`gap = n / 2`) uzak elemanları kendi aralarında Insertion Sort ile sıralar, sonra `gap` değerini yarıya indirir (`n/4, ..., 1`). Son adım `gap = 1` olduğunda dizi zaten neredeyse sıralı olduğu için çok hızlı biter! Yerinde O(1) bellekli ama uzun atlamalar yüzünden KARARSIZDIR.',
+        'Insertion Sort’un en büyük zaafı, dizinin en sonundaki çok küçük bir elemanı başa taşımak için tek tek 1’er adım kaydırmasıdır. Shell Sort bunu aşar: önce geniş bir aralıkla (gap = n / 2) uzak elemanları kendi aralarında Insertion Sort ile sıralar, sonra gap değerini yarıya indirir (n/4, ..., 1). Son adım gap = 1 olduğunda dizi zaten neredeyse sıralı olduğu için çok hızlı biter! Yerinde O(1) bellekli ama uzun atlamalar yüzünden KARARSIZDIR.',
       workedExample: {
         title: 'Kodsuz Çözüm: [23, 12, 1, 8, 34, 54, 2, 3] (n = 8) Shell Sort',
-        scenario: 'gap sırası: `4 → 2 → 1`:',
+        scenario: 'gap sırası: 4 → 2 → 1:',
         table: {
           headers: ['Gap', 'Karşılaştırılan Gruplar', 'Geçiş Sonu Dizi'],
           rows: [
@@ -197,7 +197,7 @@ export const topic10: TopicData = {
             ['gap = 1', 'Neredeyse sıralı diziye Insertion Sort', '[1, 2, 3, 8, 12, 23, 34, 54] ✓'],
           ],
         },
-        conclusion: 'Büyük atlamalar küçük elemanları (`2, 3`) ilk turda başa yaklaştırdı.',
+        conclusion: 'Büyük atlamalar küçük elemanları (2, 3) ilk turda başa yaklaştırdı.',
       },
       sim: {
         engine: 'sorting',
@@ -228,7 +228,7 @@ export const topic10: TopicData = {
       id: 't10-c5',
       title: '5. Merge Sort (Birleştirmeli Sıralama — Böl ve Yönet)',
       summary:
-        'Merge Sort, Böl-ve-Yönet (Divide & Conquer) paradigmasının ders kitabı örneğidir: diziyi tek eleman kalana kadar sürekli ikiye böler (`log₂ n` seviye), ardından her seviyede iki sıralı yarıyı doğrusal zamanda (`O(n)`) birleştirir. Rekürans: `T(n) = 2T(n/2) + O(n) = Θ(n log n)`. En kötü durumda bile O(n log n) garantiler ve KARARLIDIR (`a[i] <= a[j]`), ancak birleştirme için **O(n) ek dizi belleği** ister.',
+        'Merge Sort, Böl-ve-Yönet (Divide & Conquer) paradigmasının ders kitabı örneğidir: diziyi tek eleman kalana kadar sürekli ikiye böler (log₂ n seviye), ardından her seviyede iki sıralı yarıyı doğrusal zamanda (O(n)) birleştirir. Rekürans: T(n) = 2T(n/2) + O(n) = Θ(n log n). En kötü durumda bile O(n log n) garantiler ve KARARLIDIR (a[i] <= a[j]), ancak birleştirme için O(n) ek dizi belleği ister.',
       workedExample: {
         title: 'Kodsuz Çözüm (2018 Büt S5): [8, 2, 7, 1, 6, 9, 4] Merge Sort',
         scenario: 'Bölme ve aşağıdan yukarı sıralı birleştirme seviyeleri:',
@@ -300,10 +300,10 @@ export const topic10: TopicData = {
       id: 't10-c6',
       title: '6. QuickSort (Hızlı Sıralama — Pivot & Partition)',
       summary:
-        'QuickSort, diziden bir **pivot** eleman seçer ve `partition` işlemiyle pivottan küçük/eşit elemanları sola, büyük elemanları sağa toplar. Partition bittiğinde pivot kesin nihai konumuna oturur! Pratikte önbellek dostu ve ek dizi gerektirmediği için en hızlı karşılaştırmalı sıralamadır (Ortalama O(n log n)). Ancak zaten sıralı dizide sürekli en küçük/en büyük eleman pivot seçilirse En Kötü Durum **O(n²)** olur (Kararsız).',
+        'QuickSort, diziden bir pivot eleman seçer ve partition işlemiyle pivottan küçük/eşit elemanları sola, büyük elemanları sağa toplar. Partition bittiğinde pivot kesin nihai konumuna oturur! Pratikte önbellek dostu ve ek dizi gerektirmediği için en hızlı karşılaştırmalı sıralamadır (Ortalama O(n log n)). Ancak zaten sıralı dizide sürekli en küçük/en büyük eleman pivot seçilirse En Kötü Durum O(n²) olur (Kararsız).',
       workedExample: {
         title: 'Kodsuz Çözüm (2026 Final S4a): [38, 27, 43, 3, 9, 82, 10, 32, 12, 29] QuickSort',
-        scenario: 'Lomuto Partition (son eleman pivot = `29`) ile 1. bölünme:',
+        scenario: 'Lomuto Partition (son eleman pivot = 29) ile 1. bölünme:',
         table: {
           headers: ['Bölüm', 'Elemanlar', 'Açıklama'],
           rows: [
@@ -312,7 +312,7 @@ export const topic10: TopicData = {
             ['Sağ Alt Dizi (> 29)', '[38, 43, 82, 32]', 'Kendi içinde sıralanınca [32, 38, 43, 82]'],
           ],
         },
-        conclusion: 'Sonuç: `[3, 9, 10, 12, 27, 29, 32, 38, 43, 82]`. Sınavda hangi pivotu (ilk/son/orta) seçtiğinizi mutlaka başlıkta belirtin!',
+        conclusion: 'Sonuç: [3, 9, 10, 12, 27, 29, 32, 38, 43, 82]. Sınavda hangi pivotu (ilk/son/orta) seçtiğinizi mutlaka başlıkta belirtin!',
       },
       sim: {
         engine: 'sorting',
@@ -355,10 +355,10 @@ export const topic10: TopicData = {
       id: 't10-c7',
       title: '7. Counting Sort (Sayma Sıralaması — Karşılaştırmasız O(n + k))',
       summary:
-        'Counting Sort iki elemanı asla birbiriyle karşılaştırmaz! Elemanlar `0 .. k` aralığında küçük tam sayılarsa her değerin kaç kez geçtiğini bir `sayac[k + 1]` frekans dizisinde sayar, ardından kümülatif toplamla (prefix sum) her elemanı doğrudan çıktı dizisindeki kesin indisine yerleştirir. Zaman: **Θ(n + k)**, Kararlı (sondan başa yerleştirme ile). Not: 2018 Final S1’deki O(n) `boolean[]` sıralama sorusu tam olarak `k = 1` olan Counting Sort’tur!',
+        'Counting Sort iki elemanı asla birbiriyle karşılaştırmaz! Elemanlar 0 .. k aralığında küçük tam sayılarsa her değerin kaç kez geçtiğini bir sayac[k + 1] frekans dizisinde sayar, ardından kümülatif toplamla (prefix sum) her elemanı doğrudan çıktı dizisindeki kesin indisine yerleştirir. Zaman: Θ(n + k), Kararlı (sondan başa yerleştirme ile). Not: 2018 Final S1’deki O(n) boolean[] sıralama sorusu tam olarak k = 1 olan Counting Sort’tur!',
       workedExample: {
         title: 'Kodsuz Çözüm: [4, 2, 2, 8, 3, 3, 1] (k = 8) Counting Sort',
-        scenario: 'Frekans dizisi `count[]` ve kümülatif konum dizisi:',
+        scenario: 'Frekans dizisi count[] ve kümülatif konum dizisi:',
         table: {
           headers: ['Değer (v)', '0', '1', '2', '3', '4', '5', '6', '7', '8'],
           rows: [
@@ -366,7 +366,7 @@ export const topic10: TopicData = {
             ['Kümülatif Konum', '0', '1', '3', '5', '6', '6', '6', '6', '7'],
           ],
         },
-        conclusion: 'Çıktı dizisi: `[1, 2, 2, 3, 3, 4, 8]`. Eğer `k` çok büyükse (örn. 1 milyar) bellek israfı nedeniyle Counting Sort uygun değildir.',
+        conclusion: 'Çıktı dizisi: [1, 2, 2, 3, 3, 4, 8]. Eğer k çok büyükse (örn. 1 milyar) bellek israfı nedeniyle Counting Sort uygun değildir.',
       },
       sim: {
         engine: 'sorting',
@@ -405,7 +405,7 @@ export const topic10: TopicData = {
       id: 't10-c8',
       title: '8. Radix Sort (Taban / Basamak Sıralaması — O(d · (n + b)))',
       summary:
-        'Counting Sort `k` (en büyük sayı) büyüdüğünde çöker (örn. 9 basamaklı TC/öğrenci numaraları). Radix Sort bunu çözer: sayıları doğrudan değerine göre değil, en anlamsız basamaktan (LSD — birler → onlar → yüzler...) başlayarak her basamakta 0..9 arası **kararlı Counting Sort** uygulayarak sıralar! `d` basamak sayısı ve `b = 10` taban olmak üzere toplam süre **Θ(d · (n + 10))** = doğrusal zamanlıdır.',
+        'Counting Sort k (en büyük sayı) büyüdüğünde çöker (örn. 9 basamaklı TC/öğrenci numaraları). Radix Sort bunu çözer: sayıları doğrudan değerine göre değil, en anlamsız basamaktan (LSD — birler → onlar → yüzler...) başlayarak her basamakta 0..9 arası kararlı Counting Sort uygulayarak sıralar! d basamak sayısı ve b = 10 taban olmak üzere toplam süre Θ(d · (n + 10)) = doğrusal zamanlıdır.',
       workedExample: {
         title: 'Kodsuz Çözüm: [170, 45, 75, 90, 802, 24, 2, 66] Radix Sort (3 Basamak)',
         scenario: 'Her basamakta 0..9 kovalarına kararlı dağıtım:',
@@ -417,7 +417,7 @@ export const topic10: TopicData = {
             ['3. Yüzler (exp=100)', '[2, 24, 45, 66, 75, 90, 170, 802] ✓'],
           ],
         },
-        conclusion: 'Neden alt sıralama KARARLI olmalı? 2. geçişte `802` ve `2` aynı onlar basamağına (`0`) düşer; alt sıralama kararlı olduğu için 1. geçişte kazanılan sıra korunur!',
+        conclusion: 'Neden alt sıralama KARARLI olmalı? 2. geçişte 802 ve 2 aynı onlar basamağına (0) düşer; alt sıralama kararlı olduğu için 1. geçişte kazanılan sıra korunur!',
       },
       sim: {
         engine: 'sorting',
@@ -492,15 +492,15 @@ export const topic10: TopicData = {
       questionType: 'Çıktı / İzleme',
       imageKeys: ['2018_sinavlar/2018_sinavlar_sayfa_1.jpg'],
       questionText:
-        'Bir dizide sırasıyla `8, 2, 7, 1, 6, 9, 4` elemanları bulunmaktadır. Bunları her bir geçişi göstererek sıralayınız:\na) Eklemeli Sıralama (Insertion Sort)\nb) Birleştirmeli Sıralama (Merge Sort)',
+        'Bir dizide sırasıyla 8, 2, 7, 1, 6, 9, 4 elemanları bulunmaktadır. Bunları her bir geçişi göstererek sıralayınız:\na) Eklemeli Sıralama (Insertion Sort)\nb) Birleştirmeli Sıralama (Merge Sort)',
       whatIsAsked:
         'Insertion Sort’un 6 dış geçişini ve Merge Sort’un böl-ve-birleştir (divide & conquer) ağacını eksiksiz göstermek.',
       strategy:
-        'Insertion Sort’ta `i = 1..6` her eleman solundaki sıralı alt diziye kaydırılarak yerleşir. Merge Sort’ta dizi tek eleman kalana kadar ikiye bölünür (`[8,2,7,1]` ve `[6,9,4]`), sonra sıralı birleştirilir.',
+        'Insertion Sort’ta i = 1..6 her eleman solundaki sıralı alt diziye kaydırılarak yerleşir. Merge Sort’ta dizi tek eleman kalana kadar ikiye bölünür ([8,2,7,1] ve [6,9,4]), sonra sıralı birleştirilir.',
       steps: [
-        'a) Insertion Sort (`i = 1..6`): `2`→`[2,8]`, `7`→`[2,7,8]`, `1`→`[1,2,7,8]`, `6`→`[1,2,6,7,8]`, `9`→`[1,2,6,7,8,9]`, `4`→`[1,2,4,6,7,8,9]`.',
-        'b) Merge Sort Bölme: `[8,2,7,1,6,9,4]` → `[8,2,7,1]` + `[6,9,4]` → `[8,2]`, `[7,1]`, `[6,9]`, `[4]`.',
-        'b) Merge Sort Birleştirme: `[2,8]` + `[1,7]` → `[1,2,7,8]`; `[6,9]` + `[4]` → `[4,6,9]`; son birleştirme → `[1,2,4,6,7,8,9]`.',
+        'a) Insertion Sort (i = 1..6): 2→[2,8], 7→[2,7,8], 1→[1,2,7,8], 6→[1,2,6,7,8], 9→[1,2,6,7,8,9], 4→[1,2,4,6,7,8,9].',
+        'b) Merge Sort Bölme: [8,2,7,1,6,9,4] → [8,2,7,1] + [6,9,4] → [8,2], [7,1], [6,9], [4].',
+        'b) Merge Sort Birleştirme: [2,8] + [1,7] → [1,2,7,8]; [6,9] + [4] → [4,6,9]; son birleştirme → [1,2,4,6,7,8,9].',
       ],
       traceTable: {
         headers: ['Aşama', 'Insertion Sort', 'Merge Sort (Böl / Birleştir)'],
@@ -512,13 +512,21 @@ export const topic10: TopicData = {
           ['5–6', '[1, 2, 6, 7, 8, 9, 4] → [1, 2, 4, 6, 7, 8, 9]', 'Son Birleştir: [1, 2, 4, 6, 7, 8, 9]'],
         ],
       },
-      sim: {
-        engine: 'sorting',
-        defaultMode: 'merge',
-        defaultInput: '8, 2, 7, 1, 6, 9, 4',
-        title: 'Canlı Simülasyon: 2018 Bütünleme S5 (`8, 2, 7, 1, 6, 9, 4` Merge & Insertion Sort)',
-      },
-      finalResult: 'Sıralı sonuç: `[1, 2, 4, 6, 7, 8, 9]` (Insertion O(n²), Merge O(n log n)).',
+      sims: [
+        {
+          engine: 'sorting',
+          defaultMode: 'insertion',
+          defaultInput: '8, 2, 7, 1, 6, 9, 4',
+          title: 'Cevap 1 Simülasyonu — Insertion Sort (8, 2, 7, 1, 6, 9, 4)',
+        },
+        {
+          engine: 'sorting',
+          defaultMode: 'merge',
+          defaultInput: '8, 2, 7, 1, 6, 9, 4',
+          title: 'Cevap 2 Simülasyonu — Merge Sort (8, 2, 7, 1, 6, 9, 4)',
+        },
+      ],
+      finalResult: 'Sıralı sonuç: [1, 2, 4, 6, 7, 8, 9] (Insertion O(n²), Merge O(n log n)).',
       pitfall:
         'Merge Sort’ta yalnızca tek seferde sıralı sonucu yazmak! Bölme ve ikişer-dörder birleştirme katmanları mutlaka gösterilmelidir.',
     },
@@ -531,15 +539,15 @@ export const topic10: TopicData = {
       questionType: 'Kod Yazma',
       imageKeys: ['2018_sinavlar/2018_sinavlar_sayfa_4.jpg'],
       questionText:
-        'Kendisine parametre olarak `boolean` bir dizi alan ve diziyi **O(n)** zamanda sıralayarak geri döndüren `boolean[] sirala(boolean[] dizi)` metodunu yazınız.',
+        'Kendisine parametre olarak boolean bir dizi alan ve diziyi O(n) zamanda sıralayarak geri döndüren boolean[] sirala(boolean[] dizi) metodunu yazınız.',
       whatIsAsked:
-        'Karşılaştırma tabanlı O(n²) veya O(n log n) algoritmalar yerine, yalnızca 2 olası değer (`false`, `true`) olduğunu kullanarak O(n) sürede sıralama yapmak.',
+        'Karşılaştırma tabanlı O(n²) veya O(n log n) algoritmalar yerine, yalnızca 2 olası değer (false, true) olduğunu kullanarak O(n) sürede sıralama yapmak.',
       strategy:
-        '1. geçişte dizideki `false` sayısını (`falseSayisi`) say. 2. geçişte ilk `falseSayisi` indise `false`, geri kalan tüm indislere `true` yaz! Toplam `2n = O(n)` zaman, `O(1)` ek bellek!',
+        '1. geçişte dizideki false sayısını (falseSayisi) say. 2. geçişte ilk falseSayisi indise false, geri kalan tüm indislere true yaz! Toplam 2n = O(n) zaman, O(1) ek bellek!',
       steps: [
-        '`int falseSayisi = 0;` başlat ve diziyi 1 kez gezerek `!dizi[i]` gördükçe sayacı artır.',
-        'İkinci döngüde `i < falseSayisi` için `dizi[i] = false;`, aksi halde `dizi[i] = true;` ata.',
-        'Diziyi döndür (`return dizi;`).',
+        'int falseSayisi = 0; başlat ve diziyi 1 kez gezerek !dizi[i] gördükçe sayacı artır.',
+        'İkinci döngüde i < falseSayisi için dizi[i] = false;, aksi halde dizi[i] = true; ata.',
+        'Diziyi döndür (return dizi;).',
       ],
       codeKey: 't10-exam-q2-boolean-sort',
       codeTitle: 'BooleanSirala2018.java — O(n) Zaman, O(1) Ek Bellek',
@@ -564,7 +572,7 @@ export const topic10: TopicData = {
     }
 }`,
       consoleOutput: `[true, false, true, false, false] -> [false, false, false, true, true]`,
-      finalResult: 'Zaman: **O(n)**, Ek Bellek: **O(1)**.',
+      finalResult: 'Zaman: O(n), Ek Bellek: O(1).',
       pitfall:
         'Boolean diziyi Bubble/Selection Sort ile O(n²) sıralamaya çalışmak — soru açıkça O(n) istemektedir!',
     },
@@ -577,14 +585,14 @@ export const topic10: TopicData = {
       questionType: 'Çıktı / İzleme & Kod',
       imageKeys: ['2018_sinavlar/2018_sinavlar_sayfa_2.jpg'],
       questionText:
-        '`[8, 7, 4, 1, 2, 5, 6, 3]` verilerinin sıralanmasında her dış döngü sonundaki dizi durumunu çiziniz:\nA) (10p) Selection Sort\nB) (10p) Insertion Sort\nC) (15p) Bu algoritmalardan birinin kodlamasını yazınız.',
+        '[8, 7, 4, 1, 2, 5, 6, 3] verilerinin sıralanmasında her dış döngü sonundaki dizi durumunu çiziniz:\nA) (10p) Selection Sort\nB) (10p) Insertion Sort\nC) (15p) Bu algoritmalardan birinin kodlamasını yazınız.',
       whatIsAsked:
         '8 elemanlı dizide 7 dış geçiş boyunca Selection Sort ve Insertion Sort dizilerini satır satır çıkarmak ve birini eksiksiz Java’da kodlamak.',
       strategy:
-        'Selection Sort her geçişte kalanların en küçüğünü `i` indisine takaslar; Insertion Sort ise `i` indisindeki `key` değerini solundaki sıralı bölgeye kaydırarak sokar.',
+        'Selection Sort her geçişte kalanların en küçüğünü i indisine takaslar; Insertion Sort ise i indisindeki key değerini solundaki sıralı bölgeye kaydırarak sokar.',
       steps: [
-        'Selection Sort: `i=0` (8↔1), `i=1` (7↔2), `i=2` (4↔3), `i=3` (8↔4), `i=4` (7↔5), `i=5` (8↔6), `i=6` (8↔7).',
-        'Insertion Sort: `key=7`→`[7,8]`, `key=4`→`[4,7,8]`, `key=1`→`[1,4,7,8]`, `key=2`→`[1,2,4,7,8]`, `key=5`→`[1,2,4,5,7,8]`, `key=6`→`[1,2,4,5,6,7,8]`, `key=3`→`[1,2,3,4,5,6,7,8]`.',
+        'Selection Sort: i=0 (8↔1), i=1 (7↔2), i=2 (4↔3), i=3 (8↔4), i=4 (7↔5), i=5 (8↔6), i=6 (8↔7).',
+        'Insertion Sort: key=7→[7,8], key=4→[4,7,8], key=1→[1,4,7,8], key=2→[1,2,4,7,8], key=5→[1,2,4,5,7,8], key=6→[1,2,4,5,6,7,8], key=3→[1,2,3,4,5,6,7,8].',
       ],
       traceTable: {
         headers: ['Geçiş', 'A) Selection Sort', 'B) Insertion Sort'],
@@ -599,12 +607,20 @@ export const topic10: TopicData = {
           ['7. Geçiş', '[1, 2, 3, 4, 5, 6, 7, 8] (yerinde)', '[1, 2, 3, 4, 5, 6, 7, 8] (key=3)'],
         ],
       },
-      sim: {
-        engine: 'sorting',
-        defaultMode: 'selection',
-        defaultInput: '8, 7, 4, 1, 2, 5, 6, 3',
-        title: 'Canlı Simülasyon: 2018 Mazeret S3 (`8, 7, 4, 1, 2, 5, 6, 3` Selection & Insertion)',
-      },
+      sims: [
+        {
+          engine: 'sorting',
+          defaultMode: 'selection',
+          defaultInput: '8, 7, 4, 1, 2, 5, 6, 3',
+          title: 'Cevap 1 Simülasyonu — Selection Sort (8, 7, 4, 1, 2, 5, 6, 3)',
+        },
+        {
+          engine: 'sorting',
+          defaultMode: 'insertion',
+          defaultInput: '8, 7, 4, 1, 2, 5, 6, 3',
+          title: 'Cevap 2 Simülasyonu — Insertion Sort (8, 7, 4, 1, 2, 5, 6, 3)',
+        },
+      ],
       codeKey: 't10-exam-q3-mazeret-sort',
       codeTitle: 'Mazeret2018SecmeliEklemeli.java — Selection Sort & Insertion Sort Tam Kodları',
       code: `public class Mazeret2018SecmeliEklemeli {
@@ -639,9 +655,9 @@ export const topic10: TopicData = {
     }
 }`,
       consoleOutput: `Sirali: [1, 2, 3, 4, 5, 6, 7, 8]`,
-      finalResult: 'Her iki algoritma da 7 geçiş sonunda `[1, 2, 3, 4, 5, 6, 7, 8]` verir.',
+      finalResult: 'Her iki algoritma da 7 geçiş sonunda [1, 2, 3, 4, 5, 6, 7, 8] verir.',
       pitfall:
-        'Selection Sort’ta 4. geçişte `[1, 2, 3, 8, 7, 5, 6, 4]` dizisinde `8` ile `4` yer değiştirir (`8` sona gider); kaydırma yapılmaz, sadece takas yapılır!',
+        'Selection Sort’ta 4. geçişte [1, 2, 3, 8, 7, 5, 6, 4] dizisinde 8 ile 4 yer değiştirir (8 sona gider); kaydırma yapılmaz, sadece takas yapılır!',
     },
     {
       id: 't10-q4',
@@ -652,14 +668,14 @@ export const topic10: TopicData = {
       questionType: 'Çıktı / İzleme',
       imageKeys: ['2022_final/2022_final_sayfa_3.jpg'],
       questionText:
-        'Elimizde `[3, 8, 5, 4, 1, 9, -2]` şeklinde bir dizi bulunmaktadır. Dıştaki döngü **4 kez** işletilene kadar Insertion Sort ve Selection Sort’a göre dizinin adım adım değişimini yazınız.',
+        'Elimizde [3, 8, 5, 4, 1, 9, -2] şeklinde bir dizi bulunmaktadır. Dıştaki döngü 4 kez işletilene kadar Insertion Sort ve Selection Sort’a göre dizinin adım adım değişimini yazınız.',
       whatIsAsked:
-        'Negatif `-2` elemanına dikkat ederek her iki algoritmanın yalnızca ilk 4 dış döngü turu sonundaki dizi hallerini çıkarmak.',
+        'Negatif -2 elemanına dikkat ederek her iki algoritmanın yalnızca ilk 4 dış döngü turu sonundaki dizi hallerini çıkarmak.',
       strategy:
-        'Selection Sort’ta en küçük eleman `-2`’dir, dolayısıyla 1. turda hemen başa (`3 ↔ -2`) geçer! Insertion Sort’ta ise `-2` en sonda olduğu için ilk 4 turda HİÇ dokunulmaz, `i = 1, 2, 3, 4` (`8, 5, 4, 1`) işlenir!',
+        'Selection Sort’ta en küçük eleman -2’dir, dolayısıyla 1. turda hemen başa (3 ↔ -2) geçer! Insertion Sort’ta ise -2 en sonda olduğu için ilk 4 turda HİÇ dokunulmaz, i = 1, 2, 3, 4 (8, 5, 4, 1) işlenir!',
       steps: [
-        'Insertion Sort: 1. tur (`key=8`): değişmez; 2. tur (`key=5`): `[3,5,8,4,1,9,-2]`; 3. tur (`key=4`): `[3,4,5,8,1,9,-2]`; 4. tur (`key=1`): `[1,3,4,5,8,9,-2]`.',
-        'Selection Sort: 1. tur (`3 ↔ -2`): `[-2,8,5,4,1,9,3]`; 2. tur (`8 ↔ 1`): `[-2,1,5,4,8,9,3]`; 3. tur (`5 ↔ 3`): `[-2,1,3,4,8,9,5]`; 4. tur (`4` yerinde): `[-2,1,3,4,8,9,5]`.',
+        'Insertion Sort: 1. tur (key=8): değişmez; 2. tur (key=5): [3,5,8,4,1,9,-2]; 3. tur (key=4): [3,4,5,8,1,9,-2]; 4. tur (key=1): [1,3,4,5,8,9,-2].',
+        'Selection Sort: 1. tur (3 ↔ -2): [-2,8,5,4,1,9,3]; 2. tur (8 ↔ 1): [-2,1,5,4,8,9,3]; 3. tur (5 ↔ 3): [-2,1,3,4,8,9,5]; 4. tur (4 yerinde): [-2,1,3,4,8,9,5].',
       ],
       traceTable: {
         headers: ['Dış Döngü Turu', 'Insertion Sort', 'Selection Sort'],
@@ -671,10 +687,24 @@ export const topic10: TopicData = {
           ['4. Tur Sonu', '[1, 3, 4, 5, 8, 9, -2] (key=1)', '[-2, 1, 3, 4, 8, 9, 5] (4 yerinde)'],
         ],
       },
+      sims: [
+        {
+          engine: 'sorting',
+          defaultMode: 'insertion',
+          defaultInput: '3, 8, 5, 4, 1, 9, -2',
+          title: 'Cevap 1 Simülasyonu — Insertion Sort (3, 8, 5, 4, 1, 9, -2)',
+        },
+        {
+          engine: 'sorting',
+          defaultMode: 'selection',
+          defaultInput: '3, 8, 5, 4, 1, 9, -2',
+          title: 'Cevap 2 Simülasyonu — Selection Sort (3, 8, 5, 4, 1, 9, -2)',
+        },
+      ],
       finalResult:
-        '4. Tur Sonu — Insertion Sort: `[1, 3, 4, 5, 8, 9, -2]`  |  Selection Sort: `[-2, 1, 3, 4, 8, 9, 5]`.',
+        '4. Tur Sonu — Insertion Sort: [1, 3, 4, 5, 8, 9, -2]  |  Selection Sort: [-2, 1, 3, 4, 8, 9, 5].',
       pitfall:
-        'Insertion Sort’ta 1. turda `8 > 3` olduğu için dizi değişmez; bu turu saymayıp fazladan 5. tura geçmek!',
+        'Insertion Sort’ta 1. turda 8 > 3 olduğu için dizi değişmez; bu turu saymayıp fazladan 5. tura geçmek!',
     },
     {
       id: 't10-q5',
@@ -685,16 +715,16 @@ export const topic10: TopicData = {
       questionType: 'Kod Yazma',
       imageKeys: ['2023_vize/2023_vize_sayfa_1.jpg'],
       questionText:
-        'Sabit bir hat üzerindeki robot önündeki ardışık iki kutuyu görebilmekte ve hattaki kutu sayısı (`N`) bilinmektedir. Robot en soldan başlar ve `SOL()`, `SAG()`, `KARSILASTIR()` (sol ≤ sağ ise `true`), `DEGISTIR()` komutlarını anlar. Kutuları küçükten büyüğe sıralayan algoritmayı yazıp karmaşıklık analizini yapınız.',
+        'Sabit bir hat üzerindeki robot önündeki ardışık iki kutuyu görebilmekte ve hattaki kutu sayısı (N) bilinmektedir. Robot en soldan başlar ve SOL(), SAG(), KARSILASTIR() (sol ≤ sağ ise true), DEGISTIR() komutlarını anlar. Kutuları küçükten büyüğe sıralayan algoritmayı yazıp karmaşıklık analizini yapınız.',
       whatIsAsked:
-        'Yalnızca komşu iki elemanı kıyaslayıp takaslayabilen kısıtlı bir robot için **Bubble Sort** (veya ileri-geri Cocktail Shaker Sort) algoritmasını robot komutlarıyla yazmak ve O(N²) analizini vermek.',
+        'Yalnızca komşu iki elemanı kıyaslayıp takaslayabilen kısıtlı bir robot için Bubble Sort (veya ileri-geri Cocktail Shaker Sort) algoritmasını robot komutlarıyla yazmak ve O(N²) analizini vermek.',
       strategy:
-        'Robot sadece yan yana iki kutuyu (`i` ve `i+1`) görebildiği için tek doğal algoritma **Bubble Sort**’tur! Her geçişte `0`’dan `N - 2 - tur`’a kadar `SAG()` yürüyüp `!KARSILASTIR()` ise `DEGISTIR()` yap, sonra başa dönmek için `SOL()` ile geri yürü (veya dönerken de ters yönde kıyasla!).',
+        'Robot sadece yan yana iki kutuyu (i ve i+1) görebildiği için tek doğal algoritma Bubble Sort’tur! Her geçişte 0’dan N - 2 - tur’a kadar SAG() yürüyüp !KARSILASTIR() ise DEGISTIR() yap, sonra başa dönmek için SOL() ile geri yürü (veya dönerken de ters yönde kıyasla!).',
       steps: [
-        'Dış döngü `tur = 0 .. N - 2` (en fazla `N - 1` geçiş).',
-        'Sağa yürüyüş (`j = 0 .. N - 2 - tur`): Eğer `!KARSILASTIR()` (sol > sağ) ise `DEGISTIR()` yap; son adımda değilse `SAG()` ilerle. Her tur sonunda en büyük kutu en sağa oturur.',
-        'Başa dönüş: `N - 2 - tur` kez `SOL()` ile 0. konuma geri dön (eğer bir turda hiç takas yapılmadıysa erken bitir → En İyi Durum O(N)!).',
-        'Karmaşıklık: En kötü durum **O(N²)** karşılaştırma/hareket, erken çıkışlı en iyi durum **O(N)**.',
+        'Dış döngü tur = 0 .. N - 2 (en fazla N - 1 geçiş).',
+        'Sağa yürüyüş (j = 0 .. N - 2 - tur): Eğer !KARSILASTIR() (sol > sağ) ise DEGISTIR() yap; son adımda değilse SAG() ilerle. Her tur sonunda en büyük kutu en sağa oturur.',
+        'Başa dönüş: N - 2 - tur kez SOL() ile 0. konuma geri dön (eğer bir turda hiç takas yapılmadıysa erken bitir → En İyi Durum O(N)!).',
+        'Karmaşıklık: En kötü durum O(N²) karşılaştırma/hareket, erken çıkışlı en iyi durum O(N).',
       ],
       sim: {
         engine: 'sorting',
@@ -735,9 +765,9 @@ export const topic10: TopicData = {
     }
 }`,
       consoleOutput: `En kotu durum: O(N^2) | En iyi durum (erken cikisli): O(N)`,
-      finalResult: 'Bubble Sort mantığıyla en kötü durum **O(N²)**, erken çıkışla en iyi durum **O(N)**, ek bellek **O(1)**.',
+      finalResult: 'Bubble Sort mantığıyla en kötü durum O(N²), erken çıkışla en iyi durum O(N), ek bellek O(1).',
       pitfall:
-        'Robotun her turun sonunda en sağda kaldığını unutup `SOL()` ile başa döndürmeden yeni tura başlamak!',
+        'Robotun her turun sonunda en sağda kaldığını unutup SOL() ile başa döndürmeden yeni tura başlamak!',
     },
     {
       id: 't10-q6',
@@ -748,16 +778,16 @@ export const topic10: TopicData = {
       questionType: 'Çıktı / İzleme',
       imageKeys: ['2023_final/2023_final_sayfa_1.jpg'],
       questionText:
-        'Tersten sıralı `dizi[5] = {50, 40, 30, 20, 10}` dizisi bulunmaktadır. Eklemeli sıralama (Insertion Sort) algoritmasında dıştaki döngünün her bir dönüşünde (1., 2., 3., 4. İterasyon) dizinin yeni görünümünü yazınız.',
+        'Tersten sıralı dizi[5] = {50, 40, 30, 20, 10} dizisi bulunmaktadır. Eklemeli sıralama (Insertion Sort) algoritmasında dıştaki döngünün her bir dönüşünde (1., 2., 3., 4. İterasyon) dizinin yeni görünümünü yazınız.',
       whatIsAsked:
         'Insertion Sort’un EN KÖTÜ durum girdisi olan tersten sıralı 5 elemanlı dizide her dış iterasyon sonucunu göstermek.',
       strategy:
-        'Her iterasyonda seçilen `key` (`40, 30, 20, 10`) solundaki tüm elemanlardan küçük olduğu için en başa (`indis 0`) oturur ve solundaki `i` elemanı 1 sağa kaydırır (toplam `1+2+3+4 = 10` kaydırma).',
+        'Her iterasyonda seçilen key (40, 30, 20, 10) solundaki tüm elemanlardan küçük olduğu için en başa (indis 0) oturur ve solundaki i elemanı 1 sağa kaydırır (toplam 1+2+3+4 = 10 kaydırma).',
       steps: [
-        '1. İterasyon (`i=1, key=40`): `50` sağa kayar, `40` başa gelir → `[40, 50, 30, 20, 10]`.',
-        '2. İterasyon (`i=2, key=30`): `50, 40` sağa kayar, `30` başa gelir → `[30, 40, 50, 20, 10]`.',
-        '3. İterasyon (`i=3, key=20`): `50, 40, 30` sağa kayar, `20` başa gelir → `[20, 30, 40, 50, 10]`.',
-        '4. İterasyon (`i=4, key=10`): `50, 40, 30, 20` sağa kayar, `10` başa gelir → `[10, 20, 30, 40, 50]`.',
+        '1. İterasyon (i=1, key=40): 50 sağa kayar, 40 başa gelir → [40, 50, 30, 20, 10].',
+        '2. İterasyon (i=2, key=30): 50, 40 sağa kayar, 30 başa gelir → [30, 40, 50, 20, 10].',
+        '3. İterasyon (i=3, key=20): 50, 40, 30 sağa kayar, 20 başa gelir → [20, 30, 40, 50, 10].',
+        '4. İterasyon (i=4, key=10): 50, 40, 30, 20 sağa kayar, 10 başa gelir → [10, 20, 30, 40, 50].',
       ],
       traceTable: {
         headers: ['İterasyon', 'Seçilen Anahtar (key)', 'Kaydırma Sayısı', 'Dizi Durumu'],
@@ -772,11 +802,11 @@ export const topic10: TopicData = {
         engine: 'sorting',
         defaultMode: 'insertion',
         defaultInput: '50, 40, 30, 20, 10',
-        title: 'Canlı Simülasyon: 2023 Final S5d (`50, 40, 30, 20, 10` Insertion Sort En Kötü Durum)',
+        title: 'Canlı Simülasyon: 2023 Final S5d (50, 40, 30, 20, 10 Insertion Sort En Kötü Durum)',
       },
-      finalResult: '`[40,50,30,20,10]` → `[30,40,50,20,10]` → `[20,30,40,50,10]` → `[10,20,30,40,50]` (Toplam 10 kaydırma = `n(n-1)/2`).',
+      finalResult: '[40,50,30,20,10] → [30,40,50,20,10] → [20,30,40,50,10] → [10,20,30,40,50] (Toplam 10 kaydırma = n(n-1)/2).',
       pitfall:
-        'Insertion Sort’u Selection Sort ile karıştırıp 1. iterasyonda `50` ile `10`’u takas etmek!',
+        'Insertion Sort’u Selection Sort ile karıştırıp 1. iterasyonda 50 ile 10’u takas etmek!',
     },
     {
       id: 't10-q7',
@@ -787,14 +817,14 @@ export const topic10: TopicData = {
       questionType: 'Big-O Analizi',
       imageKeys: ['2024_vize/2024_vize_sayfa_6.jpg'],
       questionText:
-        'Verilen `sampleAlgorithm(int[] A)` (`for i = 1..n-1; j = i-1; while (j >= 0 && A[j] > A[j+1]) { swap(A[j], A[j+1]); j--; }`) metodunun en iyi durum ve en kötü durum çalışma zamanlarını hesaplayınız, her iki durum için örnek diziler veriniz.',
+        'Verilen sampleAlgorithm(int[] A) (for i = 1..n-1; j = i-1; while (j >= 0 && A[j] > A[j+1]) { swap(A[j], A[j+1]); j--; }) metodunun en iyi durum ve en kötü durum çalışma zamanlarını hesaplayınız, her iki durum için örnek diziler veriniz.',
       whatIsAsked:
-        'Verilen kodun takaslı (swap-based) **Insertion Sort** olduğunu tanımak, en iyi durumda `while` koşulunun hiç sağlanmadığını (`O(n)`), en kötü durumda `1 + 2 + ... + (n-1) = n(n-1)/2` (`O(n²)`) olduğunu göstermek.',
+        'Verilen kodun takaslı (swap-based) Insertion Sort olduğunu tanımak, en iyi durumda while koşulunun hiç sağlanmadığını (O(n)), en kötü durumda 1 + 2 + ... + (n-1) = n(n-1)/2 (O(n²)) olduğunu göstermek.',
       strategy:
-        'Kodun içine bak: `j = i - 1`’den geriye gidip komşu büyükse takaslıyor — bu birebir Insertion Sort’tur! Artan sıralı dizide `A[j] > A[j+1]` her seferinde `false` döner (O(n)); azalan sıralı dizide her seferinde `0`’a kadar iner (O(n²)).',
+        'Kodun içine bak: j = i - 1’den geriye gidip komşu büyükse takaslıyor — bu birebir Insertion Sort’tur! Artan sıralı dizide A[j] > A[j+1] her seferinde false döner (O(n)); azalan sıralı dizide her seferinde 0’a kadar iner (O(n²)).',
       steps: [
-        'En İyi Durum (Best Case): Dizi zaten küçükten büyüğe sıralıysa (örn. `[1, 2, 3, 4, 5]`), iç `while` gövdesi 0 kez çalışır; her dış turda sadece 1 karşılaştırma yapılır → toplam `n - 1` karşılaştırma = **O(n)**.',
-        'En Kötü Durum (Worst Case): Dizi büyükten küçüğe tersten sıralıysa (örn. `[5, 4, 3, 2, 1]`), `i`. dış turda iç `while` `i` kez çalışır → `1 + 2 + ... + (n - 1) = n(n - 1) / 2` = **O(n²)**.',
+        'En İyi Durum (Best Case): Dizi zaten küçükten büyüğe sıralıysa (örn. [1, 2, 3, 4, 5]), iç while gövdesi 0 kez çalışır; her dış turda sadece 1 karşılaştırma yapılır → toplam n - 1 karşılaştırma = O(n).',
+        'En Kötü Durum (Worst Case): Dizi büyükten küçüğe tersten sıralıysa (örn. [5, 4, 3, 2, 1]), i. dış turda iç while i kez çalışır → 1 + 2 + ... + (n - 1) = n(n - 1) / 2 = O(n²).',
       ],
       traceTable: {
         headers: ['Durum', 'Örnek Dizi', 'İç while Tur Sayısı', 'Big-O'],
@@ -821,9 +851,9 @@ export const topic10: TopicData = {
     }
 }`,
       consoleOutput: `[1,2,3,4,5] -> 0 takas (O(n)) | [5,4,3,2,1] -> 10 takas (O(n^2))`,
-      finalResult: 'En İyi Durum: **O(n)** (`[1, 2, 3, 4, 5]`)  |  En Kötü Durum: **O(n²)** (`[5, 4, 3, 2, 1]`).',
+      finalResult: 'En İyi Durum: O(n) ([1, 2, 3, 4, 5])  |  En Kötü Durum: O(n²) ([5, 4, 3, 2, 1]).',
       pitfall:
-        'İç içe iki döngü (`for` + `while`) görüp hem en iyi hem en kötü duruma O(n²) yazmak! `while` koşulu sıralı dizide anında kesilir.',
+        'İç içe iki döngü (for + while) görüp hem en iyi hem en kötü duruma O(n²) yazmak! while koşulu sıralı dizide anında kesilir.',
     },
     {
       id: 't10-q8',
@@ -834,14 +864,14 @@ export const topic10: TopicData = {
       questionType: 'Çıktı / İzleme',
       imageKeys: ['2025_final/2025_final_sayfa_4.jpg', '2025_final/2025_final_sayfa_3.jpg'],
       questionText:
-        'Bir dizide sırasıyla `8, 2, 7, 1, 6, 9, 4` sayıları bulunmaktadır. Her bir dış döngünün işletilmesinde dizinin yeni durumunu gösteriniz:\na) Seçmeli sıralama (Selection Sort)\nb) Eklemeli sıralama (Insertion Sort)',
+        'Bir dizide sırasıyla 8, 2, 7, 1, 6, 9, 4 sayıları bulunmaktadır. Her bir dış döngünün işletilmesinde dizinin yeni durumunu gösteriniz:\na) Seçmeli sıralama (Selection Sort)\nb) Eklemeli sıralama (Insertion Sort)',
       whatIsAsked:
         '7 elemanlı dizide toplam 6 dış döngü turunun her birinde iki algoritmanın ürettiği ara dizileri satır satır göstermek.',
       strategy:
-        'Selection Sort’ta her turda kalan sağ bölgedeki minimum `i` ile takaslanır (`8↔1`, `2` sabit, `7↔4`, `8↔6`, `8↔7`, `9↔8`). Insertion Sort’ta her turda `d[i]` solundaki sıralı bölgeye sokulur.',
+        'Selection Sort’ta her turda kalan sağ bölgedeki minimum i ile takaslanır (8↔1, 2 sabit, 7↔4, 8↔6, 8↔7, 9↔8). Insertion Sort’ta her turda d[i] solundaki sıralı bölgeye sokulur.',
       steps: [
-        'Selection Sort: 1. turda `1` başa gelir (`8↔1`), 2. turda `2` zaten yerindedir, 3. turda `4` gelir (`7↔4`), 4. turda `6` (`8↔6`), 5. turda `7` (`8↔7`), 6. turda `8` (`9↔8`).',
-        'Insertion Sort: 1. turda `2`, 2. turda `7`, 3. turda `1` en başa, 4. turda `6`, 5. turda `9` (sabit), 6. turda `4` (`2` ile `6` arasına) yerleşir.',
+        'Selection Sort: 1. turda 1 başa gelir (8↔1), 2. turda 2 zaten yerindedir, 3. turda 4 gelir (7↔4), 4. turda 6 (8↔6), 5. turda 7 (8↔7), 6. turda 8 (9↔8).',
+        'Insertion Sort: 1. turda 2, 2. turda 7, 3. turda 1 en başa, 4. turda 6, 5. turda 9 (sabit), 6. turda 4 (2 ile 6 arasına) yerleşir.',
       ],
       traceTable: {
         headers: ['Geçiş', 'a) Selection Sort', 'b) Insertion Sort'],
@@ -855,15 +885,23 @@ export const topic10: TopicData = {
           ['6. Geçiş', '[1, 2, 4, 6, 7, 8, 9] (9↔8)', '[1, 2, 4, 6, 7, 8, 9] (key=4)'],
         ],
       },
-      sim: {
-        engine: 'sorting',
-        defaultMode: 'insertion',
-        defaultInput: '8, 2, 7, 1, 6, 9, 4',
-        title: 'Canlı Simülasyon: 2025 Final S6 (`8, 2, 7, 1, 6, 9, 4` Insertion & Selection Sort)',
-      },
-      finalResult: '6. geçiş sonunda her iki algoritma da `[1, 2, 4, 6, 7, 8, 9]` üretir.',
+      sims: [
+        {
+          engine: 'sorting',
+          defaultMode: 'selection',
+          defaultInput: '8, 2, 7, 1, 6, 9, 4',
+          title: 'Cevap 1 Simülasyonu — Selection Sort (8, 2, 7, 1, 6, 9, 4)',
+        },
+        {
+          engine: 'sorting',
+          defaultMode: 'insertion',
+          defaultInput: '8, 2, 7, 1, 6, 9, 4',
+          title: 'Cevap 2 Simülasyonu — Insertion Sort (8, 2, 7, 1, 6, 9, 4)',
+        },
+      ],
+      finalResult: '6. geçiş sonunda her iki algoritma da [1, 2, 4, 6, 7, 8, 9] üretir.',
       pitfall:
-        'Insertion Sort’ta 1. geçişi `i = 0` sanmak! Dış döngü `i = 1` (`key = 2`) ile başlar ve toplam `n - 1 = 6` geçiş sürer.',
+        'Insertion Sort’ta 1. geçişi i = 0 sanmak! Dış döngü i = 1 (key = 2) ile başlar ve toplam n - 1 = 6 geçiş sürer.',
     },
     {
       id: 't10-q9',
@@ -874,17 +912,17 @@ export const topic10: TopicData = {
       questionType: 'Çıktı / İzleme',
       imageKeys: ['2026_final/2026_final_sayfa_1.jpg'],
       questionText:
-        'Aşağıda verilen diziyi i) Selection Sort algoritmasına göre, ii) QuickSort algoritmasına göre adım adım göstererek sıralayınız:\n`[38, 27, 43, 3, 9, 82, 10, 32, 12, 29]`',
+        'Aşağıda verilen diziyi i) Selection Sort algoritmasına göre, ii) QuickSort algoritmasına göre adım adım göstererek sıralayınız:\n[38, 27, 43, 3, 9, 82, 10, 32, 12, 29]',
       whatIsAsked:
-        '10 elemanlı dizide Selection Sort’un 9 geçişini ve QuickSort’un pivot seçimi (örn. Lomuto son eleman = `29`) ile bölünme (partition) adımlarını eksiksiz göstermek.',
+        '10 elemanlı dizide Selection Sort’un 9 geçişini ve QuickSort’un pivot seçimi (örn. Lomuto son eleman = 29) ile bölünme (partition) adımlarını eksiksiz göstermek.',
       strategy:
-        'QuickSort çözerken ilk satırda "Pivot = son eleman (Lomuto)" diye stratejini açıkça yaz! `29`’dan küçükler sola (`[27, 3, 9, 10, 12]`), büyükler sağa (`[38, 43, 82, 32]`) ayrılır, sonra iki parça kendi içinde özyinelemeli bölünür.',
+        'QuickSort çözerken ilk satırda "Pivot = son eleman (Lomuto)" diye stratejini açıkça yaz! 29’dan küçükler sola ([27, 3, 9, 10, 12]), büyükler sağa ([38, 43, 82, 32]) ayrılır, sonra iki parça kendi içinde özyinelemeli bölünür.',
       steps: [
-        'i) Selection Sort (9 geçiş): Her adımda `min` bulunup `i` ile takaslanır → `3`, `9`, `10`, `12`, `27`, `29`, `32`, `38`, `43`, `82`.',
-        'ii) QuickSort 1. Partition (`pivot = 29`): Sol `< 29` = `[27, 3, 9, 10, 12]`, Pivot = **`29`**, Sağ `> 29` = `[38, 43, 82, 32]`.',
-        'ii) Sol alt dizi (`pivot = 12`): `[3, 9, 10] | 12 | [27]` → `[3, 9, 10]` sıralı → `[3, 9, 10, 12, 27]`.',
-        'ii) Sağ alt dizi (`pivot = 32`): `[] | 32 | [38, 43, 82]` → `[32, 38, 43, 82]`.',
-        'Birleştirme: `[3, 9, 10, 12, 27, 29, 32, 38, 43, 82]`.',
+        'i) Selection Sort (9 geçiş): Her adımda min bulunup i ile takaslanır → 3, 9, 10, 12, 27, 29, 32, 38, 43, 82.',
+        'ii) QuickSort 1. Partition (pivot = 29): Sol < 29 = [27, 3, 9, 10, 12], Pivot = 29, Sağ > 29 = [38, 43, 82, 32].',
+        'ii) Sol alt dizi (pivot = 12): [3, 9, 10] | 12 | [27] → [3, 9, 10] sıralı → [3, 9, 10, 12, 27].',
+        'ii) Sağ alt dizi (pivot = 32): [] | 32 | [38, 43, 82] → [32, 38, 43, 82].',
+        'Birleştirme: [3, 9, 10, 12, 27, 29, 32, 38, 43, 82].',
       ],
       traceTable: {
         headers: ['Selection Sort Geçişi', 'Dizi Durumu (Takas)'],
@@ -899,13 +937,21 @@ export const topic10: TopicData = {
           ['8–9. Geçiş', '[3, 9, 10, 12, 27, 29, 32, 38, 43, 82] (43↔38)'],
         ],
       },
-      sim: {
-        engine: 'sorting',
-        defaultMode: 'quick',
-        defaultInput: '38, 27, 43, 3, 9, 82, 10, 32, 12, 29',
-        title: 'Canlı Simülasyon: 2026 Final S4a (`38, 27, 43, 3, 9, 82, 10, 32, 12, 29` QuickSort & Selection)',
-      },
-      finalResult: '`[3, 9, 10, 12, 27, 29, 32, 38, 43, 82]`',
+      sims: [
+        {
+          engine: 'sorting',
+          defaultMode: 'selection',
+          defaultInput: '38, 27, 43, 3, 9, 82, 10, 32, 12, 29',
+          title: 'Cevap 1 Simülasyonu — Selection Sort (38, 27, 43, 3, 9, 82, 10, 32, 12, 29)',
+        },
+        {
+          engine: 'sorting',
+          defaultMode: 'quick',
+          defaultInput: '38, 27, 43, 3, 9, 82, 10, 32, 12, 29',
+          title: 'Cevap 2 Simülasyonu — QuickSort (38, 27, 43, 3, 9, 82, 10, 32, 12, 29)',
+        },
+      ],
+      finalResult: '[3, 9, 10, 12, 27, 29, 32, 38, 43, 82]',
       pitfall:
         'QuickSort’ta hangi pivot stratejisini (son / ilk / orta) seçtiğini belirtmeden tutarsız bölmek!',
     },
@@ -915,7 +961,7 @@ export const topic10: TopicData = {
       id: 't10-p1',
       title: 'Tahmini 1: Radix Sort Basamak İzleme',
       difficulty: 'Sınav Klasik',
-      questionText: '`[170, 45, 75, 90, 802, 24, 2, 66]` dizisinin birler ve onlar basamağı sonrası durumunu yazınız.',
+      questionText: '[170, 45, 75, 90, 802, 24, 2, 66] dizisinin birler ve onlar basamağı sonrası durumunu yazınız.',
       solutionSummary: 'Birler: [170, 90, 802, 2, 24, 45, 75, 66]. Onlar: [802, 2, 24, 45, 66, 170, 75, 90]. Yüzler: [2, 24, 45, 66, 75, 90, 170, 802].',
     },
     {

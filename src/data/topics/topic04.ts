@@ -8,27 +8,27 @@ export const topic04: TopicData = {
   examWeight: 'Çok Yüksek (12 Çıkmış Soru)',
   ready: true,
   overview:
-    'Yığıt (Stack / Çıkın), erişimi yalnızca tek bir uçtan (tepe / top) kısıtlanmış LIFO (Last-In First-Out — Son Giren İlk Çıkar) veri yapısıdır. Gerçek dünyada metin editörlerindeki Ctrl+Z (Geri Al), tarayıcı geri tuşu, fonksiyon çağrı yığıtı (Call Stack) ve derleyicilerin aritmetik ifade çözücüleri yığıt üzerine kuruludur. Bu bölümde dizi & bağlı yığıt, parantez/dil tanıma (`w$w\'`), görsel Shunting-Yard ile Infix → Postfix / Prefix dönüşümleri ve adım adım hesaplama kurallarını eksiksiz öğreneceksiniz.',
+    'Yığıt (Stack / Çıkın), erişimi yalnızca tek bir uçtan (tepe / top) kısıtlanmış LIFO (Last-In First-Out — Son Giren İlk Çıkar) veri yapısıdır. Gerçek dünyada metin editörlerindeki Ctrl+Z (Geri Al), tarayıcı geri tuşu, fonksiyon çağrı yığıtı (Call Stack) ve derleyicilerin aritmetik ifade çözücüleri yığıt üzerine kuruludur. Bu bölümde dizi & bağlı yığıt, parantez/dil tanıma (w$w\'), görsel Shunting-Yard ile Infix → Postfix / Prefix dönüşümleri ve adım adım hesaplama kurallarını eksiksiz öğreneceksiniz.',
   concepts: [
     {
       id: 't04-c1',
       title: '1. LIFO Prensibi, Gerçek Hayat Hikayesi (Ctrl+Z Editörü), Dizi & Bağlı Yığıt',
       summary:
-        'Yığıtın tüm temel işlemleri (`push`, `pop`, `peek`, `bosMu`, `doluMu`) yalnızca tepe (`top` / `ust`) üzerinden O(1) zamanda gerçekleşir. Dizi tabanlı uygulamada yığıt boşken `top = -1`, doluyken `top == kapasite - 1` değerindedir; bağlı liste tabanlı uygulamada ise kapasite sınırı yoktur ve ekleme/silme doğrudan `ust` düğümünden yapılır.',
+        'Yığıtın tüm temel işlemleri (push, pop, peek, bosMu, doluMu) yalnızca tepe (top / ust) üzerinden O(1) zamanda gerçekleşir. Dizi tabanlı uygulamada yığıt boşken top = -1, doluyken top == kapasite - 1 değerindedir; bağlı liste tabanlı uygulamada ise kapasite sınırı yoktur ve ekleme/silme doğrudan ust düğümünden yapılır.',
       analogy:
-        'Gerçek Hayat Hikayesi — "Metin Editörü Ctrl+Z (Geri Al) Sistemi":\nBir rapor yazarken sırasıyla şu 3 işlemi yaptınız: (1) "Başlık yaz", (2) "Tablo ekle", (3) "Grafik ekle".\nHer işlem bir `DiziYigit` tepesine `push` edilir. Yanlışlıkla grafiği bozup `Ctrl+Z` tuşuna bastığınızda editör EN SON yaptığınız işlemi ("Grafik ekle") `pop` ederek geri alır! Bir kez daha `Ctrl+Z` basarsanız "Tablo ekle" geri alınır. İşte LIFO (Son Giren İlk Çıkar) tam olarak budur!',
+        'Gerçek Hayat Hikayesi — "Metin Editörü Ctrl+Z (Geri Al) Sistemi":\nBir rapor yazarken sırasıyla şu 3 işlemi yaptınız: (1) "Başlık yaz", (2) "Tablo ekle", (3) "Grafik ekle".\nHer işlem bir DiziYigit tepesine push edilir. Yanlışlıkla grafiği bozup Ctrl+Z tuşuna bastığınızda editör EN SON yaptığınız işlemi ("Grafik ekle") pop ederek geri alır! Bir kez daha Ctrl+Z basarsanız "Tablo ekle" geri alınır. İşte LIFO (Son Giren İlk Çıkar) tam olarak budur!',
       glossary: [
         {
           term: 'push(x) — Tepeye Ekleme [O(1)]',
-          def: 'Önce `doluMu()` (Overflow) kontrol edilir; yer varsa `top = top + 1` yapılıp `dizi[top] = x` yazılır.',
+          def: 'Önce doluMu() (Overflow) kontrol edilir; yer varsa top = top + 1 yapılıp dizi[top] = x yazılır.',
         },
         {
           term: 'pop() — Tepeden Çıkarma [O(1)]',
-          def: 'Önce `bosMu()` (Underflow) kontrol edilir; boş değilse `dizi[top]` alınır ve `top = top - 1` yapılır.',
+          def: 'Önce bosMu() (Underflow) kontrol edilir; boş değilse dizi[top] alınır ve top = top - 1 yapılır.',
         },
         {
           term: 'peek() — Tepeyi Okuma [O(1)]',
-          def: 'Yığıtın durumunu bozmadan (`top` değerini değiştirmeden) yalnızca en üstteki elemanı döndürür.',
+          def: 'Yığıtın durumunu bozmadan (top değerini değiştirmeden) yalnızca en üstteki elemanı döndürür.',
         },
         {
           term: 'Overflow & Underflow',
@@ -41,7 +41,7 @@ export const topic04: TopicData = {
           ['push(x)', 'O(1)', 'O(1)', 'Dizide taşma kontrolü şarttır'],
           ['pop()', 'O(1)', 'O(1)', 'Her ikisinde boş kontrolü şarttır'],
           ['peek()', 'O(1)', 'O(1)', 'Tepe elemanı silinmeden okunur'],
-          ['Bellek & Kapasite', 'Sabit boyut, ek bağ yok', 'Dinamik boyut, +`ileri` bağı', 'Lab 5’te her ikisi de işlenir'],
+          ['Bellek & Kapasite', 'Sabit boyut, ek bağ yok', 'Dinamik boyut, +ileri bağı', 'Lab 5’te her ikisi de işlenir'],
         ],
       },
       sim: {
@@ -166,12 +166,12 @@ Ctrl+Z Geri Alindi: Tablo ekle`,
       ],
       examFocus: {
         patterns: [
-          '2022 Final S7 & 2026 Final S2a: Bağlı yığıtta ek veri yapısız `hepsini_sil(int sayi)`.',
+          '2022 Final S7 & 2026 Final S2a: Bağlı yığıtta ek veri yapısız hepsini_sil(int sayi).',
           '2021 & 2025 Vize S5: Yukarıdan aşağıya azalmayan yığıt oluşturma; 2024 Vize S3: İki sıralı yığıtı üçüncü yığıtta birleştirme.',
         ],
         pitfalls: [
-          'Lab 5 PDF’sinde basım hatası olarak `return ust == 1;` görülebilir — doğru boş koşulu daima `ust == -1` olmalıdır!',
-          'Sayı ters çevirmede (`6899 → 9986`) yığıttan çekerken `ters = ters * 10 + basamak` yapmak sayıyı tekrar `6899` yapar; `carpan = 1, 10, 100...` ile çarpılmalıdır.',
+          'Lab 5 PDF’sinde basım hatası olarak return ust == 1; görülebilir — doğru boş koşulu daima ust == -1 olmalıdır!',
+          'Sayı ters çevirmede (6899 → 9986) yığıttan çekerken ters = ters * 10 + basamak yapmak sayıyı tekrar 6899 yapar; carpan = 1, 10, 100... ile çarpılmalıdır.',
         ],
       },
     },
@@ -179,10 +179,10 @@ Ctrl+Z Geri Alindi: Tablo ekle`,
       id: 't04-c2',
       title: '2. Derleyici Uygulamaları: Parantez Eşleştirme ve L = {w$w\'} Dil Tanıma (Lab 5)',
       summary:
-        'Java derleyicisi kodunuzdaki `()`, `{}`, `[]` bloklarının doğru açılıp kapandığını tek geçişte O(n) bir yığıtla doğrular. Aynı mantık BMÜ-221 Lab 5’te işlenen `L = {w$w\'}` (ortadaki `$` işaretinin solunun ve sağının birbirinin tam tersi olması) ve palindrom kontrolünde de kullanılır.',
+        'Java derleyicisi kodunuzdaki (), {}, [] bloklarının doğru açılıp kapandığını tek geçişte O(n) bir yığıtla doğrular. Aynı mantık BMÜ-221 Lab 5’te işlenen L = {w$w\'} (ortadaki $ işaretinin solunun ve sağının birbirinin tam tersi olması) ve palindrom kontrolünde de kullanılır.',
       howItWorks: [
-        'Parantez Eşleştirme: Açılan `(`, `{`, `[` karakterleri yığıta `push` edilir. Kapanan `)`, `}`, `]` geldiğinde yığıt boşsa HATA; değilse `pop()` edilen karakterin karşılığı eşleşmiyorsa HATA! Metin bittiğinde yığıt tamamen boş (`top == -1`) olmalıdır.',
-        'L = {w$w\'} Dil Tanıma (Lab 5): `$` işaretine kadar tüm karakterler yığıta itilir. `$` geçildikten sonra her gelen karakter `pop()` edilenle birebir eşleşmelidir; sonda hem metin hem yığıt aynı anda bitmelidir.',
+        'Parantez Eşleştirme: Açılan (, {, [ karakterleri yığıta push edilir. Kapanan ), }, ] geldiğinde yığıt boşsa HATA; değilse pop() edilen karakterin karşılığı eşleşmiyorsa HATA! Metin bittiğinde yığıt tamamen boş (top == -1) olmalıdır.',
+        'L = {w$w\'} Dil Tanıma (Lab 5): $ işaretine kadar tüm karakterler yığıta itilir. $ geçildikten sonra her gelen karakter pop() edilenle birebir eşleşmelidir; sonda hem metin hem yığıt aynı anda bitmelidir.',
       ],
       codeKey: 't04-parantez-ve-dil',
       codeTitle: 'ParantezVeDilTanima.java — İlkel char[] Yığıt ile Parantez ve w$w\' Kontrolü',
@@ -266,11 +266,11 @@ abc$cba       -> true
 abc$abc       -> false`,
       examFocus: {
         patterns: [
-          '2024 Vize (2) S2 (15p): Metin dosyasındaki `()`, `{}`, `[]` parantezlerini kontrol etme.',
-          'Lab 5 Uygulama 3 & Ödev 4: `w$w\'` dil tanıma ve yığıtla palindrom kontrolü.',
+          '2024 Vize (2) S2 (15p): Metin dosyasındaki (), {}, [] parantezlerini kontrol etme.',
+          'Lab 5 Uygulama 3 & Ödev 4: w$w\' dil tanıma ve yığıtla palindrom kontrolü.',
         ],
         pitfalls: [
-          'Döngü bittikten sonra `top == -1` kontrolünü yazmadan doğrudan `return true;` demek! `"((("` gibi kapatılmamış parantezleri yanlışlıkla geçerli sayar.',
+          'Döngü bittikten sonra top == -1 kontrolünü yazmadan doğrudan return true; demek! "(((" gibi kapatılmamış parantezleri yanlışlıkla geçerli sayar.',
         ],
       },
     },
@@ -278,9 +278,9 @@ abc$abc       -> false`,
       id: 't04-c3',
       title: '3. Görsel Shunting-Yard: Infix → Postfix ve Infix → Prefix Adım Adım Dönüşüm',
       summary:
-        'İnsanlar Infix (`(8 + 3) * (6 - 2) / 2`) yazımını sever ama bilgisayarlar parantez ve işlem önceliği belirsizliği olmadan tek geçişte işlem yapmak için Postfix (Son-ek: `8 3 + 6 2 - * 2 /`) veya Prefix (Ön-ek: `/ * + 8 3 - 6 2 2`) biçimini kullanır. Edsger Dijkstra’nın Shunting-Yard algoritması tek bir operatör yığıtı ile bu dönüşümü O(n) zamanda yapar.',
+        'İnsanlar Infix ((8 + 3) * (6 - 2) / 2) yazımını sever ama bilgisayarlar parantez ve işlem önceliği belirsizliği olmadan tek geçişte işlem yapmak için Postfix (Son-ek: 8 3 + 6 2 - * 2 /) veya Prefix (Ön-ek: / * + 8 3 - 6 2 2) biçimini kullanır. Edsger Dijkstra’nın Shunting-Yard algoritması tek bir operatör yığıtı ile bu dönüşümü O(n) zamanda yapar.',
       analogy:
-        'Dijkstra’nın "Demiryolu Makas Sahası (Shunting Yard)" Benzetmesi:\n• Tren vagonlarını (tokenları) tek bir ana hattan geçiriyorsunuz.\n• Sayı vagonları (operandlar) hiç beklemeden doğrudan çıkış rayına (Postfix çıktısına) gider!\n• Operatör vagonları (`+`, `-`, `*`, `/`, `^`) ise öncelik sırasını beklemek için kör yan hatta (Operatör Yığıtına) park edilir. Yan hattaki daha yüksek/eşit öncelikli operatörler önce çıkış rayına gönderilir!',
+        'Dijkstra’nın "Demiryolu Makas Sahası (Shunting Yard)" Benzetmesi:\n• Tren vagonlarını (tokenları) tek bir ana hattan geçiriyorsunuz.\n• Sayı vagonları (operandlar) hiç beklemeden doğrudan çıkış rayına (Postfix çıktısına) gider!\n• Operatör vagonları (+, -, *, /, ^) ise öncelik sırasını beklemek için kör yan hatta (Operatör Yığıtına) park edilir. Yan hattaki daha yüksek/eşit öncelikli operatörler önce çıkış rayına gönderilir!',
       table: {
         headers: ['Operatör', 'Öncelik', 'Birleşme Yönü', 'Infix → Postfix Eşit Öncelikte Pop?', 'Örnek'],
         rows: [
@@ -306,13 +306,22 @@ abc$abc       -> false`,
           ],
         },
         conclusion:
-          'Postfix: `8 3 + 6 2 - * 2 /`\nPrefix (3 Aşama — aşağıda `Infix → Prefix` sekmesinde canlı izleyin!):\n1) Ters çevir & parantez takas: `2 / (2 - 6) * (3 + 8)`\n2) Yığıtla dönüştür: `2 2 6 - 3 8 + * /`\n3) Çıktıyı ters çevir: `/ * + 8 3 - 6 2 2`',
+          'Postfix: 8 3 + 6 2 - * 2 /\nPrefix (3 Aşama — aşağıda Infix → Prefix sekmesinde canlı izleyin!):\n1) Ters çevir & parantez takas: 2 / (2 - 6) * (3 + 8)\n2) Yığıtla dönüştür: 2 2 6 - 3 8 + * /\n3) Çıktıyı ters çevir: / * + 8 3 - 6 2 2',
       },
-      sim: {
-        engine: 'stack-expr',
-        defaultMode: 'infix-postfix',
-        defaultInput: '(8+3)*(6-2)/2',
-      },
+      sims: [
+        {
+          engine: 'stack-expr',
+          defaultMode: 'infix-postfix',
+          defaultInput: '(8+3)*(6-2)/2',
+          title: 'Canlı Simülasyon 1 — Infix → Postfix Dönüşümü: (8+3)*(6-2)/2',
+        },
+        {
+          engine: 'stack-expr',
+          defaultMode: 'infix-prefix',
+          defaultInput: '(8+3)*(6-2)/2',
+          title: 'Canlı Simülasyon 2 — Infix → Prefix Dönüşümü: (8+3)*(6-2)/2',
+        },
+      ],
       codeKey: 't04-infix-postfix',
       codeTitle: 'InfixDonusturucu.java — Hem Infix → Postfix Hem Infix → Prefix (İlkel char[] Yığıt)',
       code: `public class InfixDonusturucu {
@@ -456,12 +465,12 @@ abc$abc       -> false`,
 Prefix : / * + 8 3 - 6 2 2`,
       examFocus: {
         patterns: [
-          '2024 Vize (2) S4a: `(8+3)*(6-2)/2` ifadesini hem Postfix hem Prefix olarak yazmak.',
-          'Sağdan sola birleşen üs (`A ^ B ^ C`) ifadesini `A B C ^ ^` olarak doğru çevirmek.',
+          '2024 Vize (2) S4a: (8+3)*(6-2)/2 ifadesini hem Postfix hem Prefix olarak yazmak.',
+          'Sağdan sola birleşen üs (A ^ B ^ C) ifadesini A B C ^ ^ olarak doğru çevirmek.',
         ],
         pitfalls: [
-          'Prefix dönüşümünde ifadeyi ters çevirirken `(` ile `)` parantezlerini birbirleriyle TAKAS ETMEYİ unutmak!',
-          'Prefix ara aşamasında sol-birleşen eşit öncelikli operatörleri (`*` ve `/`) pop etmek — yanlış parantezleme üretir!',
+          'Prefix dönüşümünde ifadeyi ters çevirirken ( ile ) parantezlerini birbirleriyle TAKAS ETMEYİ unutmak!',
+          'Prefix ara aşamasında sol-birleşen eşit öncelikli operatörleri (* ve /) pop etmek — yanlış parantezleme üretir!',
         ],
       },
     },
@@ -469,25 +478,34 @@ Prefix : / * + 8 3 - 6 2 2`,
       id: 't04-c4',
       title: '4. Postfix ve Prefix İfade Hesaplama (Operand Sırası Görsel Karşılaştırma)',
       summary:
-        'Postfix ve Prefix ifadelerin hesaplanmasında hiçbir paranteze veya operatör önceliğine ihtiyaç yoktur; tek bir sayı yığıtı yeterlidir. Sınavlarda en sık yapılan hata çıkarma (`-`) ve bölme (`/`) işlemlerinde operand sırasını karıştırmaktır:\n• POSTFIX (Soldan → Sağa): 1. pop = SAĞ (b), 2. pop = SOL (a) ⇒ `a op b`.\n• PREFIX (Sağdan ← Sola): 1. pop = SOL (a), 2. pop = SAĞ (b) ⇒ `a op b`.',
+        'Postfix ve Prefix ifadelerin hesaplanmasında hiçbir paranteze veya operatör önceliğine ihtiyaç yoktur; tek bir sayı yığıtı yeterlidir. Sınavlarda en sık yapılan hata çıkarma (-) ve bölme (/) işlemlerinde operand sırasını karıştırmaktır:\n• POSTFIX (Soldan → Sağa): 1. pop = SAĞ (b), 2. pop = SOL (a) ⇒ a op b.\n• PREFIX (Sağdan ← Sola): 1. pop = SOL (a), 2. pop = SAĞ (b) ⇒ a op b.',
       workedExample: {
         title: 'Aynı İfadenin Postfix (Soldan Sağa) vs Prefix (Sağdan Sola) Hesabı',
-        scenario: '2019–2020 S8 (`5 2 * 3 3 2 + * +`) ve Prefix (`- + * 2 3 * 5 4 9`) adımlarını karşılaştıralım:',
+        scenario: '2019–2020 S8 (5 2 * 3 3 2 + * +) ve Prefix (- + * 2 3 * 5 4 9) adımlarını karşılaştıralım:',
         table: {
           headers: ['Gösterim', 'Tarama Yönü', '1. pop / 2. pop Kuralı', 'Sonuç'],
           rows: [
-            ['Postfix: `5 2 * 3 3 2 + * +`', 'Soldan → Sağa', '1. pop = Sağ (b), 2. pop = Sol (a)', '10 + (3 * 5) = 25'],
-            ['Prefix: `- + * 2 3 * 5 4 9`', 'Sağdan ← Sola', '1. pop = Sol (a), 2. pop = Sağ (b)', '(6 + 20) - 9 = 17'],
+            ['Postfix: 5 2 * 3 3 2 + * +', 'Soldan → Sağa', '1. pop = Sağ (b), 2. pop = Sol (a)', '10 + (3 * 5) = 25'],
+            ['Prefix: - + * 2 3 * 5 4 9', 'Sağdan ← Sola', '1. pop = Sol (a), 2. pop = Sağ (b)', '(6 + 20) - 9 = 17'],
           ],
         },
         conclusion:
-          'Aşağıdaki simülatörde `Postfix Hesapla` ve `Prefix Hesapla` sekmeleri arasında geçiş yaparak Sol (a) ve Sağ (b) kutularının nasıl dolduğunu canlı izleyin!',
+          'Aşağıdaki simülatörde Postfix Hesapla ve Prefix Hesapla sekmeleri arasında geçiş yaparak Sol (a) ve Sağ (b) kutularının nasıl dolduğunu canlı izleyin!',
       },
-      sim: {
-        engine: 'stack-expr',
-        defaultMode: 'postfix-eval',
-        defaultInput: '5 2 * 3 3 2 + * +',
-      },
+      sims: [
+        {
+          engine: 'stack-expr',
+          defaultMode: 'postfix-eval',
+          defaultInput: '5 2 * 3 3 2 + * +',
+          title: 'Canlı Simülasyon 1 — Postfix Değerlendirme: 5 2 * 3 3 2 + * +',
+        },
+        {
+          engine: 'stack-expr',
+          defaultMode: 'prefix-eval',
+          defaultInput: '/ * + 8 3 - 6 2 2',
+          title: 'Canlı Simülasyon 2 — Prefix Değerlendirme: / * + 8 3 - 6 2 2',
+        },
+      ],
       codeKey: 't04-postfix-eval',
       codeTitle: 'PostfixVePrefixHesapla.java — Her İki Gösterim İçin İlkel int[] Yığıt Çözümü',
       code: `public class PostfixVePrefixHesapla {
@@ -562,11 +580,11 @@ Prefix : / * + 8 3 - 6 2 2`,
 Prefix Sonuc  = 17`,
       examFocus: {
         patterns: [
-          '2022 Final S1a (`a a + b c - *`, negatif `c = -2`), 2024 Vize S4b (`10 5 2 * + 4 -`) ve 2019–2020 S8.',
-          'Postfix’te `20 4 -` için `20 - 4 = 16`, Prefix’te `- 26 9` için `26 - 9 = 17` sırasını yığıt adımlarıyla göstermek.',
+          '2022 Final S1a (a a + b c - *, negatif c = -2), 2024 Vize S4b (10 5 2 * + 4 -) ve 2019–2020 S8.',
+          'Postfix’te 20 4 - için 20 - 4 = 16, Prefix’te - 26 9 için 26 - 9 = 17 sırasını yığıt adımlarıyla göstermek.',
         ],
         pitfalls: [
-          'Postfix’te ilk çekilen sayıyı sol operand sanıp `4 - 20 = -16` bulmak!',
+          'Postfix’te ilk çekilen sayıyı sol operand sanıp 4 - 20 = -16 bulmak!',
           'Prefix ifadeyi soldan sağa taramaya çalışmak (Prefix mutlaka SAĞDAN SOLA taranır).',
         ],
       },
@@ -576,7 +594,7 @@ Prefix Sonuc  = 17`,
     {
       label: 'GeeksforGeeks — Infix to Postfix/Prefix & Right-Associativity',
       url: 'https://www.geeksforgeeks.org/',
-      note: 'Shunting-Yard, üs (`^`) sağdan sola birleşme kuralı ve yığıtla değerlendirme.',
+      note: 'Shunting-Yard, üs (^) sağdan sola birleşme kuralı ve yığıtla değerlendirme.',
     },
     {
       label: 'Princeton Algorithms 4th Ed. — Dijkstra Two-Stack & Stacks',
@@ -601,13 +619,13 @@ Prefix Sonuc  = 17`,
       questionText:
         'Bir yığıtta tam sayılar tutulmaktadır. Bu yığıtı kendisine parametre alan ve yığıttaki tek sayıları ayrı bir yığıta, çift sayıları ayrı bir yığıta atan metodu Java dilinde yazınız.',
       whatIsAsked:
-        'Verilen `ana` yığıt boşalana kadar `pop()` ile eleman çekip `x % 2 == 0` kontrolüne göre `ciftler` veya `tekler` yığıtına `push()` yapmak.',
+        'Verilen ana yığıt boşalana kadar pop() ile eleman çekip x % 2 == 0 kontrolüne göre ciftler veya tekler yığıtına push() yapmak.',
       strategy:
-        'Yığıtın tüm elemanlarını yalnızca `bosMu()`, `pop()` ve `push()` metotlarıyla işle. Negatif tek sayılar için `x % 2 == 1` yerine `x % 2 == 0` (çift) / `else` (tek) kullan ki `-3 % 2 == -1` tuzağına düşme!',
+        'Yığıtın tüm elemanlarını yalnızca bosMu(), pop() ve push() metotlarıyla işle. Negatif tek sayılar için x % 2 == 1 yerine x % 2 == 0 (çift) / else (tek) kullan ki -3 % 2 == -1 tuzağına düşme!',
       steps: [
-        '`while (!ana.bosMu())` döngüsünü aç.',
-        'Tepeden `int x = ana.pop();` çek.',
-        '`if (x % 2 == 0)` ise `ciftler.push(x);`, değilse `tekler.push(x);` yap.',
+        'while (!ana.bosMu()) döngüsünü aç.',
+        'Tepeden int x = ana.pop(); çek.',
+        'if (x % 2 == 0) ise ciftler.push(x);, değilse tekler.push(x); yap.',
       ],
       codeKey: 't04-exam-q1-tek-cift',
       codeTitle: 'tekCiftAyir2018.java — Negatif Sayılara Dayanıklı Yığıt Ayrımı',
@@ -622,9 +640,9 @@ Prefix Sonuc  = 17`,
     }
 }`,
       consoleOutput: `ana=[1, 4, -3, 8, 5] -> tekler=[5, -3, 1], ciftler=[8, 4]`,
-      finalResult: 'O(n) zamanda, `java.util.*` kullanmadan tek ve çift sayılar iki ayrı yığıta ayrılır.',
+      finalResult: 'O(n) zamanda, java.util.* kullanmadan tek ve çift sayılar iki ayrı yığıta ayrılır.',
       pitfall:
-        '`if (x % 2 == 1)` yazmak! Java’da `-3 % 2` sonucu `-1` döner, bu yüzden negatif tek sayılar yanlışlıkla çift yığıtına gider.',
+        'if (x % 2 == 1) yazmak! Java’da -3 % 2 sonucu -1 döner, bu yüzden negatif tek sayılar yanlışlıkla çift yığıtına gider.',
     },
     {
       id: 't04-q2',
@@ -635,16 +653,16 @@ Prefix Sonuc  = 17`,
       questionType: 'Kod Yazma',
       imageKeys: ['2018_sinavlar/2018_sinavlar_sayfa_3.jpg'],
       questionText:
-        'Bağlı liste ile tutulan bir yığıt veri yapısında `ax^n + bx^(n-1) + ... + cx + d` şeklinde polinomun katsayı ve derece bilgileri tutulacaktır. Polinom yığıta en yüksek dereceden başlanarak eklenmelidir:\na) Yığıt ve eleman yapısını tanımlayınız.\nb) Polinomu yığıta ekleme ve yığıttan çıkarıp ekrana yazdırma metotlarını yazınız.\nc) Verilen x değeri için polinom değerini hesaplayan metodu yazınız.\nd) İki polinom yığıtını alıp toplamını aynı düzende başka bir yığıta yazdıran metodu yazınız.',
+        'Bağlı liste ile tutulan bir yığıt veri yapısında ax^n + bx^(n-1) + ... + cx + d şeklinde polinomun katsayı ve derece bilgileri tutulacaktır. Polinom yığıta en yüksek dereceden başlanarak eklenmelidir:\na) Yığıt ve eleman yapısını tanımlayınız.\nb) Polinomu yığıta ekleme ve yığıttan çıkarıp ekrana yazdırma metotlarını yazınız.\nc) Verilen x değeri için polinom değerini hesaplayan metodu yazınız.\nd) İki polinom yığıtını alıp toplamını aynı düzende başka bir yığıta yazdıran metodu yazınız.',
       whatIsAsked:
         'En yüksek dereceden eklenen terimler LIFO gereği tepede EN KÜÇÜK dereceyi (sabit terimi) bırakır. İki polinom yığıtını toplarken tepedeki küçük dereceleri karşılaştırıp geçici yığıta, sonra tekrar tersleyerek sonuç yığıtına aktarmak gerekir.',
       strategy:
-        'Yığıta `x³, x², x¹, x⁰` sırasıyla itildiği için tepede `x⁰` vardır. İki polinom yığıtını toplarken tepedeki derecelerden küçük olanı al (eşitse katsayıları topla), `gecici` yığıta it (böylece `gecici` tepesinde en büyük derece olur), sonra `gecici`’den `sonuc`’a aktararak tekrar küçük dereceyi tepeye getir!',
+        'Yığıta x³, x², x¹, x⁰ sırasıyla itildiği için tepede x⁰ vardır. İki polinom yığıtını toplarken tepedeki derecelerden küçük olanı al (eşitse katsayıları topla), gecici yığıta it (böylece gecici tepesinde en büyük derece olur), sonra gecici’den sonuc’a aktararak tekrar küçük dereceyi tepeye getir!',
       steps: [
-        'a) `PolinomNode(int katsayi, int derece, PolinomNode ileri)` ve `top` referanslı `PolinomYigit` sınıfı tanımlanır.',
-        'b) `push(katsayi, derece)` yeni düğümü `top` önüne ekler; `pop()` tepedeki terimi döndürür. Yazdırma yığıtı boşaltarak her terimi `katsayi + "x^" + derece` biçiminde basar.',
-        'c) `hesapla(double x)`: `top`’tan aşağı gezerek (veya çekip) `toplam += temp.katsayi * Math.pow(x, temp.derece)` hesaplar.',
-        'd) `topla(P1, P2)`: Tepedeki dereceleri kıyasla; küçük dereceyi `gecici`’ye at, eşitse katsayıları toplayıp tek terim olarak `gecici`’ye at. Sonra `gecici`’yi `sonuc`’a boşalt.',
+        'a) PolinomNode(int katsayi, int derece, PolinomNode ileri) ve top referanslı PolinomYigit sınıfı tanımlanır.',
+        'b) push(katsayi, derece) yeni düğümü top önüne ekler; pop() tepedeki terimi döndürür. Yazdırma yığıtı boşaltarak her terimi katsayi + "x^" + derece biçiminde basar.',
+        'c) hesapla(double x): top’tan aşağı gezerek (veya çekip) toplam += temp.katsayi * Math.pow(x, temp.derece) hesaplar.',
+        'd) topla(P1, P2): Tepedeki dereceleri kıyasla; küçük dereceyi gecici’ye at, eşitse katsayıları toplayıp tek terim olarak gecici’ye at. Sonra gecici’yi sonuc’a boşalt.',
       ],
       codeKey: 't04-exam-q2-polinom-yigit',
       codeTitle: 'PolinomYigit2019.java — a) Yapı, b) Ekle/Yazdır, c) P(x), d) İki Polinom Toplamı',
@@ -745,7 +763,7 @@ Prefix Sonuc  = 17`,
       consoleOutput: `(2x^2 + 3x + 1) + (x^2 + 4) = 3x^2 + 3x + 5`,
       finalResult: 'Tüm 4 şık bağlı liste tabanlı yığıtla O(n + m) sürede çalışır.',
       pitfall:
-        'd şıkkında `gecici` yığıtından `sonuc` yığıtına geri aktarım yapmayı unutmak! Aktarılmazsa sonuç yığıtının sırası ters kalır.',
+        'd şıkkında gecici yığıtından sonuc yığıtına geri aktarım yapmayı unutmak! Aktarılmazsa sonuç yığıtının sırası ters kalır.',
     },
     {
       id: 't04-q3',
@@ -756,18 +774,18 @@ Prefix Sonuc  = 17`,
       questionType: 'Çıktı / İzleme',
       imageKeys: ['2018_sinavlar/2018_sinavlar_sayfa_3.jpg'],
       questionText:
-        '`5 2 * 3 3 2 + * +` postfix ifadesinin sonucu kaçtır? Yığıt adımlarını göstererek hesaplayınız.',
+        '5 2 * 3 3 2 + * + postfix ifadesinin sonucu kaçtır? Yığıt adımlarını göstererek hesaplayınız.',
       whatIsAsked:
-        'İfadeyi soldan sağa okuyup sayıları yığıta itmek, operatör geldiğinde tepedeki 2 sayıyı çekip (`sol op sag`) sonucu tekrar yığıta itmek.',
+        'İfadeyi soldan sağa okuyup sayıları yığıta itmek, operatör geldiğinde tepedeki 2 sayıyı çekip (sol op sag) sonucu tekrar yığıta itmek.',
       strategy:
-        'Her operatörde İLK çekilen SAĞ operand (`b`), İKİNCİ çekilen SOL operand (`a`) olur: `sonuc = a op b`.',
+        'Her operatörde İLK çekilen SAĞ operand (b), İKİNCİ çekilen SOL operand (a) olur: sonuc = a op b.',
       steps: [
-        '5 ve 2 yığıta itilir: `[5, 2]`.',
-        '`*` gelir: `5 * 2 = 10` itilir → `[10]`.',
-        '3, 3, 2 sırayla itilir → `[10, 3, 3, 2]`.',
-        '`+` gelir: `3 + 2 = 5` itilir → `[10, 3, 5]`.',
-        '`*` gelir: `3 * 5 = 15` itilir → `[10, 15]`.',
-        '`+` gelir: `10 + 15 = 25` itilir → Sonuç **25**.',
+        '5 ve 2 yığıta itilir: [5, 2].',
+        '* gelir: 5 * 2 = 10 itilir → [10].',
+        '3, 3, 2 sırayla itilir → [10, 3, 3, 2].',
+        '+ gelir: 3 + 2 = 5 itilir → [10, 3, 5].',
+        '* gelir: 3 * 5 = 15 itilir → [10, 15].',
+        '+ gelir: 10 + 15 = 25 itilir → Sonuç 25.',
       ],
       traceTable: {
         headers: ['Adım', 'Okunan Token', 'İşlem', 'Yığıt (Alt → Üst)'],
@@ -786,9 +804,9 @@ Prefix Sonuc  = 17`,
         defaultInput: '5 2 * 3 3 2 + * +',
         title: 'Canlı Simülasyon: 5 2 * 3 3 2 + * + Postfix Hesaplama',
       },
-      finalResult: '(5 * 2) + (3 * (3 + 2)) = 10 + 15 = **25**',
+      finalResult: '(5 * 2) + (3 * (3 + 2)) = 10 + 15 = 25',
       pitfall:
-        'Ardışık gelen `3, 3, 2` sayılarından sonra `+` operatörünü yanlışlıkla `10 + 3` yerine en üstteki iki sayıya (`3 + 2`) uygulamamak!',
+        'Ardışık gelen 3, 3, 2 sayılarından sonra + operatörünü yanlışlıkla 10 + 3 yerine en üstteki iki sayıya (3 + 2) uygulamamak!',
     },
     {
       id: 't04-q4',
@@ -799,16 +817,16 @@ Prefix Sonuc  = 17`,
       questionType: 'Kod Yazma',
       imageKeys: ['2021_vize/2021_vize_sayfa_2.jpg', '2025_vize/2025_vize_sayfa_2.jpg'],
       questionText:
-        'Bir tamsayı yığıtını parametre olarak alan ve yığıtın elemanlarının yukarıdan aşağıya azalmayan bir sırada olmasını sağlayan bir yöntem yazınız. Yığıtın tepesindeki herhangi bir elemandan daha küçük olan alttaki elemanlar silinir.\nÖrnek: alt `[4, 20, 15, 15, 8, 5, 7, 12, 3, 10, 5, 0]` üst  ⇒  alt `[20, 15, 15, 12, 10, 5, 0]` üst. Ek bir yığıt kullanabilirsiniz.',
+        'Bir tamsayı yığıtını parametre olarak alan ve yığıtın elemanlarının yukarıdan aşağıya azalmayan bir sırada olmasını sağlayan bir yöntem yazınız. Yığıtın tepesindeki herhangi bir elemandan daha küçük olan alttaki elemanlar silinir.\nÖrnek: alt [4, 20, 15, 15, 8, 5, 7, 12, 3, 10, 5, 0] üst  ⇒  alt [20, 15, 15, 12, 10, 5, 0] üst. Ek bir yığıt kullanabilirsiniz.',
       whatIsAsked:
-        'Tepeden aşağı inerken o ana kadar kabul edilen en son değerden (`esik`) küçük olanları silmek, `>= esik` olanları ek yığıtta saklayıp orijinal yığıta geri aktarmak.',
+        'Tepeden aşağı inerken o ana kadar kabul edilen en son değerden (esik) küçük olanları silmek, >= esik olanları ek yığıtta saklayıp orijinal yığıta geri aktarmak.',
       strategy:
-        'Tepedeki eleman (0) her zaman kalır ve ilk `esik` olur. Her yeni `deger = s.pop()` için `deger >= esik` ise `gecici.push(deger)` yap ve `esik = deger` güncelle; küçükse çöpe at! Sonra `gecici`’yi `s`’ye geri aktar.',
+        'Tepedeki eleman (0) her zaman kalır ve ilk esik olur. Her yeni deger = s.pop() için deger >= esik ise gecici.push(deger) yap ve esik = deger güncelle; küçükse çöpe at! Sonra gecici’yi s’ye geri aktar.',
       steps: [
         'Yığıt boşsa doğrudan dön.',
-        '`esik = s.pop(); gecici.push(esik);` (örnekte 0 alınır).',
-        '`while (!s.bosMu())`: `deger = s.pop()`. Eğer `deger >= esik` ise `gecici.push(deger); esik = deger;`. (Örnekte sırasıyla 5, 10, 12, 15, 15, 20 tutulur; 3, 7, 5, 8, 4 elenir).',
-        '`while (!gecici.bosMu())` ile `s.push(gecici.pop());` yaparak orijinal tepe-alt düzenini geri kur.',
+        'esik = s.pop(); gecici.push(esik); (örnekte 0 alınır).',
+        'while (!s.bosMu()): deger = s.pop(). Eğer deger >= esik ise gecici.push(deger); esik = deger;. (Örnekte sırasıyla 5, 10, 12, 15, 15, 20 tutulur; 3, 7, 5, 8, 4 elenir).',
+        'while (!gecici.bosMu()) ile s.push(gecici.pop()); yaparak orijinal tepe-alt düzenini geri kur.',
       ],
       traceTable: {
         headers: ['Çekilen (Tepeden)', 'Eşik', 'deger >= esik?', 'gecici Yığıt (Alt → Üst)'],
@@ -846,9 +864,9 @@ Prefix Sonuc  = 17`,
     }
 }`,
       consoleOutput: `Sonuc: alt [20, 15, 15, 12, 10, 5, 0] ust`,
-      finalResult: 'Tepeden 0, 5, 10, 12, 15, 15, 20 tutulur; geri aktarıldığında alt `[20, 15, 15, 12, 10, 5, 0]` üst elde edilir.',
+      finalResult: 'Tepeden 0, 5, 10, 12, 15, 15, 20 tutulur; geri aktarıldığında alt [20, 15, 15, 12, 10, 5, 0] üst elde edilir.',
       pitfall:
-        'Eşit değerleri (`15, 15`) silmek! Soru "azalmayan" (`>=`) dediği için eşit elemanlar mutlaka korunmalıdır.',
+        'Eşit değerleri (15, 15) silmek! Soru "azalmayan" (>=) dediği için eşit elemanlar mutlaka korunmalıdır.',
     },
     {
       id: 't04-q5',
@@ -859,27 +877,42 @@ Prefix Sonuc  = 17`,
       questionType: 'Çıktı / İzleme',
       imageKeys: ['2021_vize/2021_vize_sayfa_2.jpg', '2025_vize/2025_vize_sayfa_2.jpg'],
       questionText:
-        'Bir `Yigit` sınıfınız olduğunu ve tüm metotlarının yazıldığını kabul ederek kağıtta verilen işlemler sonucunda 5 kapasiteli yığıtın son halini ve `top` indisini çiziniz.',
+        'Bir Yigit sınıfınız olduğunu ve tüm metotlarının yazıldığını kabul ederek aşağıdaki işlemler sonucunda 5 kapasiteli yığıtın son halini çiziniz:\nYigit y = new Yigit(5);\ny.Push(10); y.Peek(); y.Push(-5); y.Push(-2); y.Peek(); y.Pop();\ny.Push(30); y.Peek(); y.Push(99); y.Peek(); y.Pop(); y.Pop();\ny.Push(50); y.Push(10); y.Push(14);',
       whatIsAsked:
-        'Orijinal sınav fotoğrafındaki ardışık `push`/`pop` satırlarını sırasıyla izleyip taşma (`top == 4`) veya boşaltma (`top == -1`) durumlarına dikkat ederek 5 hücreli yığıtın son halini çizmek.',
+        'Verilen 15 ardışık Push, Peek ve Pop çağrısını izleyerek 5 kapasiteli yığıtın son elemanlarını (alttan üste) ve top indisini bulmak.',
       strategy:
-        'Başlangıçta `top = -1` (boş). Her `push(x)` önce `top++` yapıp `dizi[top] = x` yazar; her `pop()` `dizi[top]` değerini alıp `top--` yapar. Kapasite 5 iken geçerli indisler `0..4`’tür.',
+        'Başlangıçta top = -1 (boş). Push(x) tepeye ekler (top++), Pop() tepedeki elemanı çıkarır (top--), Peek() ise yığıtı değiştirmeden sadece tepedeki elemanı okur.',
       steps: [
-        '5 hücreli kutu çiz (`indis 0, 1, 2, 3, 4`) ve `top = -1` başlat.',
-        'Fotoğraftaki her `push` işleminde `top == 4` ise taşma (Overflow) uyarısı verip ekleme; değilse `top`’ı 1 artır ve değeri yaz.',
-        'Her `pop` işleminde `top == -1` ise yığıt boş (Underflow); değilse tepedeki değeri çıkarıp `top`’ı 1 azalt.',
+        'Push(10), Peek() → Yığıt: [10], top = 0.',
+        'Push(-5), Push(-2), Peek() → Yığıt: [10, -5, -2], top = 2.',
+        'Pop() → Tepedeki -2 çıkarılır → Yığıt: [10, -5], top = 1.',
+        'Push(30), Peek(), Push(99), Peek() → Yığıt: [10, -5, 30, 99], top = 3.',
+        'Pop(), Pop() → Sırasıyla 99 ve 30 çıkarılır → Yığıt: [10, -5], top = 1.',
+        'Push(50), Push(10), Push(14) → Sırasıyla [2], [3], [4] gözlerine eklenir → Yığıt: [10, -5, 50, 10, 14], top = 4 (tam dolu).',
       ],
-      sim: {
-        engine: 'stack-expr',
-        defaultMode: 'array-stack',
-        title: '5 Kapasiteli Dizi Yığıt (push / pop / top) Canlı Simülatörü',
+      traceTable: {
+        headers: ['İşlem Grubu', 'Yığıt Durumu (Alt → Üst)', 'top İndisi'],
+        rows: [
+          ['Push(10), Peek()', '[10]', '0'],
+          ['Push(-5), Push(-2), Peek()', '[10, -5, -2]', '2'],
+          ['Pop() (-2 çıkar)', '[10, -5]', '1'],
+          ['Push(30), Peek(), Push(99), Peek()', '[10, -5, 30, 99]', '3'],
+          ['Pop() (99), Pop() (30)', '[10, -5]', '1'],
+          ['Push(50), Push(10), Push(14)', '[10, -5, 50, 10, 14]', '4 (Dolu)'],
+        ],
       },
+      sims: [
+        {
+          engine: 'stack-expr',
+          defaultMode: 'array-stack',
+          defaultInput: 'push 10, peek, push -5, push -2, peek, pop, push 30, peek, push 99, peek, pop, pop, push 50, push 10, push 14',
+          title: 'Canlı Simülasyon — 2025 Vize Soru 6a (15 Adımlı Dizi Yığıt İzleme)',
+        },
+      ],
       finalResult:
-        'Kapasite 5 için indisler `0..4`, boş durum `top = -1`, dolu durum `top = 4`’tür. Orijinal fotoğraftaki adımları üstteki canlı simülatörde doğrulayabilirsiniz.',
+        'Son Durum (Alt → Üst): [0:10, 1:-5, 2:50, 3:10, 4:14] ve top = 4 (kapasite 5 tam dolu).',
       pitfall:
-        '`top` indisini `-1` yerine `0`’dan başlatmak veya `pop()` sonrası eski hücreyi sildiğini sanıp `top` indisini güncellemeyi unutmak.',
-      controlNote:
-        '[KONTROL ET] Soru 6a’nın işlem dizisi orijinal kağıtta şekil/kod kutusu içinde yer alır; fotoğrafa tıklayıp büyüterek satırları birebir takip ediniz.',
+        'Peek() çağrılarının yığıttan eleman sildiğini sanmak! Peek() yalnızca tepedeki değeri okur, top indisini değiştirmez.',
     },
     {
       id: 't04-q6',
@@ -890,17 +923,17 @@ Prefix Sonuc  = 17`,
       questionType: 'Çıktı / İzleme',
       imageKeys: ['2022_final/2022_final_sayfa_3.jpg'],
       questionText:
-        'Aşağıda verilen postfix ifadenin değerini `a = 10`, `b = 3` ve `c = -2` için hesaplayınız:\n`a a + b c - * =`',
+        'Aşağıda verilen postfix ifadenin değerini a = 10, b = 3 ve c = -2 için hesaplayınız:\na a + b c - * =',
       whatIsAsked:
-        'Değişken değerlerini yerine koyarak (`10 10 + 3 -2 - *`) yığıt adımlarıyla sonucu hesaplamak.',
+        'Değişken değerlerini yerine koyarak (10 10 + 3 -2 - *) yığıt adımlarıyla sonucu hesaplamak.',
       strategy:
-        'Önce harfleri sayılarla değiştir: `10 10 + 3 -2 - *`. Çıkarma operatöründe `b - c = 3 - (-2) = 5` işaretine ekstra dikkat et!',
+        'Önce harfleri sayılarla değiştir: 10 10 + 3 -2 - *. Çıkarma operatöründe b - c = 3 - (-2) = 5 işaretine ekstra dikkat et!',
       steps: [
-        '`10`, `10` yığıta itilir → `[10, 10]`.',
-        '`+` gelir: `10 + 10 = 20` itilir → `[20]`.',
-        '`3`, `-2` yığıta itilir → `[20, 3, -2]`.',
-        '`-` gelir: `sag = -2`, `sol = 3` → `3 - (-2) = 5` itilir → `[20, 5]`.',
-        '`*` gelir: `20 * 5 = 100` → Sonuç **100**.',
+        '10, 10 yığıta itilir → [10, 10].',
+        '+ gelir: 10 + 10 = 20 itilir → [20].',
+        '3, -2 yığıta itilir → [20, 3, -2].',
+        '- gelir: sag = -2, sol = 3 → 3 - (-2) = 5 itilir → [20, 5].',
+        '* gelir: 20 * 5 = 100 → Sonuç 100.',
       ],
       traceTable: {
         headers: ['Adım', 'Token', 'İşlem', 'Yığıt (Alt → Üst)'],
@@ -918,9 +951,9 @@ Prefix Sonuc  = 17`,
         defaultInput: '10 10 + 3 -2 - *',
         title: 'Canlı Simülasyon: 10 10 + 3 -2 - * Postfix Hesaplama',
       },
-      finalResult: '(10 + 10) * (3 - (-2)) = 20 * 5 = **100**',
+      finalResult: '(10 + 10) * (3 - (-2)) = 20 * 5 = 100',
       pitfall:
-        '`3 - (-2)` işlemini aceleyle `3 - 2 = 1` yapmak veya operand sırasını ters alıp `(-2) - 3 = -5` bulmak!',
+        '3 - (-2) işlemini aceleyle 3 - 2 = 1 yapmak veya operand sırasını ters alıp (-2) - 3 = -5 bulmak!',
     },
     {
       id: 't04-q7',
@@ -931,16 +964,16 @@ Prefix Sonuc  = 17`,
       questionType: 'Kod Yazma',
       imageKeys: ['2022_final/2022_final_sayfa_2.jpg'],
       questionText:
-        'Bir bağlı yığıt veri yapısında bulunan elemanlardan verilen parametrenin değerine eşit olan tüm elemanları silerek yığıtın yeni halini döndüren `hepsini_sil(int sayi)` metodunu yazınız. Örnek: `{9, 1, 9, 2, 3, 9, 4, 9, 9}` için `hepsini_sil(9)` → `{1, 2, 3, 4}`.\nNOT: Başka bir veri yapısı (yığıt, dizi, bağlı liste, kuyruk) tanımlamak yasaktır!',
+        'Bir bağlı yığıt veri yapısında bulunan elemanlardan verilen parametrenin değerine eşit olan tüm elemanları silerek yığıtın yeni halini döndüren hepsini_sil(int sayi) metodunu yazınız. Örnek: {9, 1, 9, 2, 3, 9, 4, 9, 9} için hepsini_sil(9) → {1, 2, 3, 4}.\nNOT: Başka bir veri yapısı (yığıt, dizi, bağlı liste, kuyruk) tanımlamak yasaktır!',
       whatIsAsked:
-        'Hiç ek veri yapısı açmadan, doğrudan bağlı yığıtın `top` düğümü ve `ileri` işaretçileri üzerinde O(1) ek bellekle tüm eşleşen düğümleri silmek.',
+        'Hiç ek veri yapısı açmadan, doğrudan bağlı yığıtın top düğümü ve ileri işaretçileri üzerinde O(1) ek bellekle tüm eşleşen düğümleri silmek.',
       strategy:
-        'İki aşamalı silme uygula: (1) `while (top != null && top.veri == sayi)` ile tepedeki tüm eşleşenleri temizle; (2) `curr = top` ile devam et ve `curr.ileri.veri == sayi` ise `curr.ileri = curr.ileri.ileri;` yap ama `curr`’u İLERLETME!',
+        'İki aşamalı silme uygula: (1) while (top != null && top.veri == sayi) ile tepedeki tüm eşleşenleri temizle; (2) curr = top ile devam et ve curr.ileri.veri == sayi ise curr.ileri = curr.ileri.ileri; yap ama curr’u İLERLETME!',
       steps: [
-        'Tepedeki ardışık 9’ları `while (top != null && top.veri == sayi) { top = top.ileri; }` ile temizle.',
-        'Eğer tüm yığıt 9’lardan oluşuyorsa `top == null` olur → doğrudan çık.',
-        '`curr = top;` başlat ve `while (curr.ileri != null)` boyunca ilerle.',
-        '`curr.ileri.veri == sayi` ise `curr.ileri = curr.ileri.ileri;` yap (ardışık `9 → 9` atlanmasın diye `curr` sabit kalır); değilse `curr = curr.ileri;`.',
+        'Tepedeki ardışık 9’ları while (top != null && top.veri == sayi) { top = top.ileri; } ile temizle.',
+        'Eğer tüm yığıt 9’lardan oluşuyorsa top == null olur → doğrudan çık.',
+        'curr = top; başlat ve while (curr.ileri != null) boyunca ilerle.',
+        'curr.ileri.veri == sayi ise curr.ileri = curr.ileri.ileri; yap (ardışık 9 → 9 atlanmasın diye curr sabit kalır); değilse curr = curr.ileri;.',
       ],
       traceTable: {
         headers: ['Aşama', 'Kontrol', 'Yığıt Durumu (Tepe Solda)'],
@@ -989,7 +1022,7 @@ Prefix Sonuc  = 17`,
       consoleOutput: `{9, 1, 9, 2, 3, 9, 4, 9, 9} -> hepsini_sil(9) -> {1, 2, 3, 4}`,
       finalResult: 'Zaman: O(n), Ek Bellek: O(1). Ek veri yapısı kullanmadan tüm eşleşenler temizlenir.',
       pitfall:
-        'Silme yapınca `curr = curr.ileri` satırını çalıştırmak! Sondaki `9 → 9` ikilisinde ikinci 9 atlanır ve silinmez.',
+        'Silme yapınca curr = curr.ileri satırını çalıştırmak! Sondaki 9 → 9 ikilisinde ikinci 9 atlanır ve silinmez.',
     },
     {
       id: 't04-q8',
@@ -1000,16 +1033,16 @@ Prefix Sonuc  = 17`,
       questionType: 'Kod Yazma',
       imageKeys: ['2023_final/2023_final_sayfa_1.jpg'],
       questionText:
-        'Kendisine parametre olarak bir pozitif tam sayı alan ve Yığıt kullanarak sayıyı ters çevirip döndüren `int ters_cevir(int sayi)` metodunu yazınız (Örnek: `6899` → `9986`).',
+        'Kendisine parametre olarak bir pozitif tam sayı alan ve Yığıt kullanarak sayıyı ters çevirip döndüren int ters_cevir(int sayi) metodunu yazınız (Örnek: 6899 → 9986).',
       whatIsAsked:
-        'Sayının basamaklarını `% 10` ile yığıta itmek, ardından yığıttan çekerek `1, 10, 100, 1000` basamak ağırlıklarıyla çarpıp ters çevrilmiş tam sayıyı döndürmek.',
+        'Sayının basamaklarını % 10 ile yığıta itmek, ardından yığıttan çekerek 1, 10, 100, 1000 basamak ağırlıklarıyla çarpıp ters çevrilmiş tam sayıyı döndürmek.',
       strategy:
-        'DİKKAT! `% 10` ile basamakları yığıta ittiğinde `6899` için yığıta sırasıyla `9, 9, 8, 6` girer (tepede `6` vardır!). Çekerken `ters = ters * 10 + basamak` yaparsan `6899` geri çıkar! Bunun yerine `carpan = 1, 10, 100, 1000` ile çarp: `6*1 + 8*10 + 9*100 + 9*1000 = 9986`!',
+        'DİKKAT! % 10 ile basamakları yığıta ittiğinde 6899 için yığıta sırasıyla 9, 9, 8, 6 girer (tepede 6 vardır!). Çekerken ters = ters * 10 + basamak yaparsan 6899 geri çıkar! Bunun yerine carpan = 1, 10, 100, 1000 ile çarp: 6*1 + 8*10 + 9*100 + 9*1000 = 9986!',
       steps: [
-        '`while (sayi > 0)`: `basamak = sayi % 10; push(basamak); sayi = sayi / 10;` (`6899` → alt `[9, 9, 8, 6]` üst).',
-        '`int ters = 0; int carpan = 1;` başlat.',
-        '`while (top >= 0)`: tepeden `basamak = pop()`, `ters = ters + basamak * carpan; carpan = carpan * 10;`.',
-        'Sonuç `9986` döner.',
+        'while (sayi > 0): basamak = sayi % 10; push(basamak); sayi = sayi / 10; (6899 → alt [9, 9, 8, 6] üst).',
+        'int ters = 0; int carpan = 1; başlat.',
+        'while (top >= 0): tepeden basamak = pop(), ters = ters + basamak * carpan; carpan = carpan * 10;.',
+        'Sonuç 9986 döner.',
       ],
       traceTable: {
         headers: ['Pop Sırası', 'Çekilen Basamak', 'carpan', 'ters Toplamı'],
@@ -1046,9 +1079,9 @@ Prefix Sonuc  = 17`,
     return ters;
 }`,
       consoleOutput: `ters_cevir(6899) = 9986`,
-      finalResult: '`6899` için `6·1 + 8·10 + 9·100 + 9·1000 = 9986` döner.',
+      finalResult: '6899 için 6·1 + 8·10 + 9·100 + 9·1000 = 9986 döner.',
       pitfall:
-        'Pop sırasında `ters = ters * 10 + basamak` yazmak! Bu formül `6899`’u tekrar `6899` yapar (çift tersleme!).',
+        'Pop sırasında ters = ters * 10 + basamak yazmak! Bu formül 6899’u tekrar 6899 yapar (çift tersleme!).',
     },
     {
       id: 't04-q9',
@@ -1059,15 +1092,15 @@ Prefix Sonuc  = 17`,
       questionType: 'Kod Yazma',
       imageKeys: ['2024_vize/2024_vize_sayfa_4.jpg', '2024_vize/2024_vize_sayfa_1.jpg'],
       questionText:
-        'Elinizde en küçük elemanı en üstte olan 2 adet sıralı yığıt bulunmaktadır. Bu iki yığıtı üçüncü bir yığıtta (yine en küçük eleman en üstte olacak şekilde) sıralı birleştirip döndüren `public Stack siralibirlestir(Stack A, Stack B)` metodunu yalnızca yığıt metotlarını kullanarak yazınız.',
+        'Elinizde en küçük elemanı en üstte olan 2 adet sıralı yığıt bulunmaktadır. Bu iki yığıtı üçüncü bir yığıtta (yine en küçük eleman en üstte olacak şekilde) sıralı birleştirip döndüren public Stack siralibirlestir(Stack A, Stack B) metodunu yalnızca yığıt metotlarını kullanarak yazınız.',
       whatIsAsked:
-        'A ve B tepelerinden küçük olanı seçip `gecici` yığıta aktarmak (burada büyük eleman üste çıkar), sonra `gecici`’yi `sonuc` yığıtına boşaltarak en küçük elemanı tekrar tepeye almak.',
+        'A ve B tepelerinden küçük olanı seçip gecici yığıta aktarmak (burada büyük eleman üste çıkar), sonra gecici’yi sonuc yığıtına boşaltarak en küçük elemanı tekrar tepeye almak.',
       strategy:
-        'A ve B’den küçük olanı çektikçe `gecici`’ye atarsan `gecici` ters sıralı olur (en büyük tepede). İkinci bir `while` ile `gecici`’den `sonuc`’a aktardığında en küçük eleman tekrar en üste yerleşir!',
+        'A ve B’den küçük olanı çektikçe gecici’ye atarsan gecici ters sıralı olur (en büyük tepede). İkinci bir while ile gecici’den sonuc’a aktardığında en küçük eleman tekrar en üste yerleşir!',
       steps: [
-        '`while (!A.bosMu() && !B.bosMu())`: `A.peek() <= B.peek()` ise `gecici.push(A.pop())`, değilse `gecici.push(B.pop())`.',
-        'Kalan elemanları (`!A.bosMu()` ve `!B.bosMu()`) `gecici`’ye boşalt.',
-        '`sonuc` yığıtını aç ve `while (!gecici.bosMu()) { sonuc.push(gecici.pop()); }` ile sırayı düzelt.',
+        'while (!A.bosMu() && !B.bosMu()): A.peek() <= B.peek() ise gecici.push(A.pop()), değilse gecici.push(B.pop()).',
+        'Kalan elemanları (!A.bosMu() ve !B.bosMu()) gecici’ye boşalt.',
+        'sonuc yığıtını aç ve while (!gecici.bosMu()) { sonuc.push(gecici.pop()); } ile sırayı düzelt.',
       ],
       codeKey: 't04-exam-q9-merge-stack',
       codeTitle: 'siraliBirlestirYigit2024.java — Sadece push/pop/peek ile O(n + m)',
@@ -1100,7 +1133,7 @@ Prefix Sonuc  = 17`,
       consoleOutput: `A(ust=1,4) + B(ust=2,5) -> sonuc(ust=1,2,4,5)`,
       finalResult: 'Zaman: O(n + m). Çift aktarım sayesinde en küçük eleman tekrar tepededir.',
       pitfall:
-        'İlk birleştirmeden sonra doğrudan `gecici` yığıtını döndürmek! O durumda en küçük eleman en altta kalır.',
+        'İlk birleştirmeden sonra doğrudan gecici yığıtını döndürmek! O durumda en küçük eleman en altta kalır.',
     },
     {
       id: 't04-q10',
@@ -1111,23 +1144,23 @@ Prefix Sonuc  = 17`,
       questionType: 'Kod Yazma',
       imageKeys: ['2024_vize/2024_vize_sayfa_6.jpg'],
       questionText:
-        'Bir metin dosyasındaki parantezlerin (`()`, `{}`, `[]`) doğru şekilde eşleştirilip eşleştirilmediğini kontrol eden Java programını yazınız (`"({})"` geçerli, `"(}"` geçersiz).',
+        'Bir metin dosyasındaki parantezlerin ((), {}, []) doğru şekilde eşleştirilip eşleştirilmediğini kontrol eden Java programını yazınız ("({})" geçerli, "(}" geçersiz).',
       whatIsAsked:
-        'Açma parantezlerini (`(`, `{`, `[`) yığıta itmek; kapama parantezi geldiğinde yığıt boşsa veya tepedeki açma paranteziyle eşleşmiyorsa `false` döndürmek; metin bitince yığıtın tamamen boş (`top == -1`) olduğunu doğrulamak.',
+        'Açma parantezlerini ((, {, [) yığıta itmek; kapama parantezi geldiğinde yığıt boşsa veya tepedeki açma paranteziyle eşleşmiyorsa false döndürmek; metin bitince yığıtın tamamen boş (top == -1) olduğunu doğrulamak.',
       strategy:
-        '3 hata durumunu da yakala: (1) Kapama geldiğinde yığıt boşsa (`")("`), (2) Tip uyuşmazlığı (`"(}"`), (3) Metin bittiğinde yığıtta kapanmamış parantez kaldıysa (`"((("`).',
+        '3 hata durumunu da yakala: (1) Kapama geldiğinde yığıt boşsa (")("), (2) Tip uyuşmazlığı ("(}"), (3) Metin bittiğinde yığıtta kapanmamış parantez kaldıysa ("(((").',
       steps: [
-        'Metin uzunluğu kadar `char[] yigit = new char[metin.length()];` ve `int top = -1;` tanımla.',
-        'Her karakter `c` için açma paranteziyse (`(`, `{`, `[`) yığıta it (`push`).',
-        'Kapama paranteziyse (`)`, `}`, `]`): yığıt boşsa `return false;`. Tepeden `acik = pop()` al; `(acik, c)` eşleşmiyorsa `return false;`.',
-        'Döngü bittiğinde `return top == -1;`.',
+        'Metin uzunluğu kadar char[] yigit = new char[metin.length()]; ve int top = -1; tanımla.',
+        'Her karakter c için açma paranteziyse ((, {, [) yığıta it (push).',
+        'Kapama paranteziyse (), }, ]): yığıt boşsa return false;. Tepeden acik = pop() al; (acik, c) eşleşmiyorsa return false;.',
+        'Döngü bittiğinde return top == -1;.',
       ],
       traceTable: {
         headers: ['Girdi', 'Adım Adım Yığıt', 'Sonuç'],
         rows: [
-          ['"({})"', '`[` → `(` → `({` → `(` → `[]` (boş)', 'Geçerli (true)'],
-          ['"(}"', '`(` → `}` geldi, tepede `(` ≠ `{`', 'Geçersiz (false)'],
-          ['"((("', '`(` → `((` → `(((` (döngü bitti, top = 2 ≠ -1)', 'Geçersiz (false)'],
+          ['"({})"', '[ → ( → ({ → ( → [] (boş)', 'Geçerli (true)'],
+          ['"(}"', '( → } geldi, tepede ( ≠ {', 'Geçersiz (false)'],
+          ['"((("', '( → (( → ((( (döngü bitti, top = 2 ≠ -1)', 'Geçersiz (false)'],
         ],
       },
       codeKey: 't04-exam-q10-parantez',
@@ -1172,7 +1205,7 @@ Prefix Sonuc  = 17`,
       consoleOutput: `dengeliMi("({})") = true | dengeliMi("(}") = false | dengeliMi("(((") = false`,
       finalResult: 'O(n) zaman, O(n) bellek ile tüm parantez tipleri eksiksiz kontrol edilir.',
       pitfall:
-        'Döngü sonunda doğrudan `return true;` yazmak! `return top == -1;` yazılmazsa `"((("` gibi kapanmamış parantezler hatalı şekilde `true` döner.',
+        'Döngü sonunda doğrudan return true; yazmak! return top == -1; yazılmazsa "(((" gibi kapanmamış parantezler hatalı şekilde true döner.',
     },
     {
       id: 't04-q11',
@@ -1183,15 +1216,24 @@ Prefix Sonuc  = 17`,
       questionType: 'Çıktı / İzleme',
       imageKeys: ['2024_vize/2024_vize_sayfa_6.jpg'],
       questionText:
-        'a) (5p) `(8+3)*(6-2)/2` ifadesini Postfix ve Prefix olarak yazınız.\nb) (5p) `10 5 2 * + 4 -` ifadesinin sonucunu yığıt kullanarak adım adım gösteriniz.',
+        'a) (5p) (8+3)*(6-2)/2 ifadesini Postfix ve Prefix olarak yazınız.\nb) (5p) 10 5 2 * + 4 - ifadesinin sonucunu yığıt kullanarak adım adım gösteriniz.',
       whatIsAsked:
-        'a) Parantez ve `* /` soldan sağa önceliğine göre hem Postfix hem Prefix yazmak; b) Postfix ifadenin yığıt adımlarını tablo halinde gösterip sonucu bulmak.',
+        'a) Parantez ve * / soldan sağa önceliğine göre hem Postfix hem Prefix yazmak; b) Postfix ifadenin yığıt adımlarını tablo halinde gösterip sonucu bulmak.',
       strategy:
-        'a) Parantezleri içten dışa çevir: `(8+3)` → `8 3 +`, `(6-2)` → `6 2 -`. `*` ve `/` aynı öncelikte ve soldan sağa birleştiği için önce `*` sonra `/` uygulanır.',
+        'a) Parantezleri içten dışa çevir: (8+3) → 8 3 +, (6-2) → 6 2 -. * ve / aynı öncelikte ve soldan sağa birleştiği için önce * sonra / uygulanır.',
       steps: [
-        'a) Postfix: `(8+3)` = `8 3 +`, `(6-2)` = `6 2 -` → çarpım: `8 3 + 6 2 - *` → 2’ye böl: `8 3 + 6 2 - * 2 /`.',
-        'a) Prefix: `(8+3)` = `+ 8 3`, `(6-2)` = `- 6 2` → çarpım: `* + 8 3 - 6 2` → 2’ye böl: `/ * + 8 3 - 6 2 2`.',
-        'b) `10 5 2 * + 4 -`: `5 * 2 = 10` → `10 + 10 = 20` → `20 - 4 = 16`.',
+        '— a-1) Infix → Postfix: (8 + 3) * (6 - 2) / 2 —',
+        '(8 + 3) alt ifadesi Postfix olarak 8 3 + olur.',
+        '(6 - 2) alt ifadesi Postfix olarak 6 2 - olur.',
+        '* ve / aynı öncelikte ve soldan sağa birleştiği için önce çarpım: 8 3 + 6 2 - *, ardından 2’ye bölüm: 8 3 + 6 2 - * 2 /.',
+        '— a-2) Infix → Prefix: (8 + 3) * (6 - 2) / 2 —',
+        '(8 + 3) → + 8 3 ve (6 - 2) → - 6 2 olur.',
+        'Çarpım: * + 8 3 - 6 2, ardından 2’ye bölüm: / * + 8 3 - 6 2 2.',
+        '— b) Postfix Değerlendirme: 10 5 2 * + 4 - —',
+        '10, 5, 2 yığıta itilir: [10, 5, 2].',
+        '* gelir: 5 * 2 = 10 → yığıt: [10, 10].',
+        '+ gelir: 10 + 10 = 20 → yığıt: [20].',
+        '4 itilir: [20, 4]. Ardından - gelir: 20 - 4 = 16 → Sonuç: 16.',
       ],
       traceTable: {
         headers: ['Adım (b şıkkı)', 'Token', 'İşlem', 'Yığıt (Alt → Üst)'],
@@ -1203,15 +1245,29 @@ Prefix Sonuc  = 17`,
           ['7', '-', '20 - 4 = 16 → push(16)', '[16]'],
         ],
       },
-      sim: {
-        engine: 'stack-expr',
-        defaultMode: 'infix-postfix',
-        defaultInput: '(8+3)*(6-2)/2',
-        title: 'Canlı Simülasyon: (8+3)*(6-2)/2 Infix → Postfix / Prefix (Mod Değiştirilebilir)',
-      },
-      finalResult: 'a) Postfix: `8 3 + 6 2 - * 2 /`  |  Prefix: `/ * + 8 3 - 6 2 2`   |   b) Sonuç = **16**',
+      sims: [
+        {
+          engine: 'stack-expr',
+          defaultMode: 'infix-postfix',
+          defaultInput: '(8+3)*(6-2)/2',
+          title: 'a-1) Şıkkı Simülasyonu — Infix → Postfix: (8+3)*(6-2)/2',
+        },
+        {
+          engine: 'stack-expr',
+          defaultMode: 'infix-prefix',
+          defaultInput: '(8+3)*(6-2)/2',
+          title: 'a-2) Şıkkı Simülasyonu — Infix → Prefix: (8+3)*(6-2)/2',
+        },
+        {
+          engine: 'stack-expr',
+          defaultMode: 'postfix-eval',
+          defaultInput: '10 5 2 * + 4 -',
+          title: 'b) Şıkkı Simülasyonu — Postfix Değerlendirme: 10 5 2 * + 4 -',
+        },
+      ],
+      finalResult: 'a) Postfix: 8 3 + 6 2 - * 2 /  |  Prefix: / * + 8 3 - 6 2 2\nb) Sonuç = 16',
       pitfall:
-        'a şıkkında `*` ve `/` aynı önceliktedir ve soldan sağa birleşir; önce `/` yaparsan yanlış ağaç çıkar. b şıkkında `4 - 20` değil `20 - 4` yapılmalıdır.',
+        'a şıkkında * ve / aynı önceliktedir ve soldan sağa birleşir; önce / yaparsan yanlış ağaç çıkar. b şıkkında 4 - 20 değil 20 - 4 yapılmalıdır.',
     },
     {
       id: 't04-q12',
@@ -1222,15 +1278,15 @@ Prefix Sonuc  = 17`,
       questionType: 'Kod Yazma',
       imageKeys: ['2026_final/2026_final_sayfa_1.jpg'],
       questionText:
-        'Tek yönlü bağlı liste ile tam sayıların tutulduğu bir yığıt (stack) yapısında `hepsini_sil(int sayi)` metodunu yazmanız isteniyor. Gerekirse yığıtın tepe (`top`) işaretçisi güncellenmelidir.\nÖrnek: Tepe solda `9, 1, 9, 2, 3, 9, 4, 9, 9` iken `hepsini_sil(9)` → `1, 2, 3, 4`.',
+        'Tek yönlü bağlı liste ile tam sayıların tutulduğu bir yığıt (stack) yapısında hepsini_sil(int sayi) metodunu yazmanız isteniyor. Gerekirse yığıtın tepe (top) işaretçisi güncellenmelidir.\nÖrnek: Tepe solda 9, 1, 9, 2, 3, 9, 4, 9, 9 iken hepsini_sil(9) → 1, 2, 3, 4.',
       whatIsAsked:
-        '2022 Final S7 ile aynı soru kalıbıdır: tek yönlü bağlı yığıtta hem `top` işaretçisini güncelleyerek hem de ara/son ardışık eşleşmeleri atlamadan tüm `sayi` düğümlerini silmek.',
+        '2022 Final S7 ile aynı soru kalıbıdır: tek yönlü bağlı yığıtta hem top işaretçisini güncelleyerek hem de ara/son ardışık eşleşmeleri atlamadan tüm sayi düğümlerini silmek.',
       strategy:
-        '`top` düğümü silinecek değere eşitse `while (top != null && top.veri == sayi)` ile `top`’ı aşağı kaydır; sonra `curr` ile kalan zinciri tararken silme anında `curr`’u sabit tut!',
+        'top düğümü silinecek değere eşitse while (top != null && top.veri == sayi) ile top’ı aşağı kaydır; sonra curr ile kalan zinciri tararken silme anında curr’u sabit tut!',
       steps: [
-        'Tepedeki `9` silinir ve `top` artık `1` düğümünü gösterir.',
-        'Ortadaki `9`’lar (`1 → 9 → 2` ve `3 → 9 → 4`) `curr.ileri = curr.ileri.ileri;` ile atlanır.',
-        'Sondaki ardışık `9 → 9` ikilisinde ilk `9` silinince `curr` (`4`) ilerletilmediği için ikinci `9` da yakalanır ve `4.ileri = null` olur.',
+        'Tepedeki 9 silinir ve top artık 1 düğümünü gösterir.',
+        'Ortadaki 9’lar (1 → 9 → 2 ve 3 → 9 → 4) curr.ileri = curr.ileri.ileri; ile atlanır.',
+        'Sondaki ardışık 9 → 9 ikilisinde ilk 9 silinince curr (4) ilerletilmediği için ikinci 9 da yakalanır ve 4.ileri = null olur.',
       ],
       sim: {
         engine: 'linked-list',
@@ -1261,9 +1317,9 @@ Prefix Sonuc  = 17`,
     return top;
 }`,
       consoleOutput: `Tepe 9 -> 1 -> 9 -> 2 -> 3 -> 9 -> 4 -> 9 -> 9  ==>  1 -> 2 -> 3 -> 4`,
-      finalResult: 'Yeni `top = 1`, sonuç yığıt `1 → 2 → 3 → 4`, zaman O(n), ek bellek O(1).',
+      finalResult: 'Yeni top = 1, sonuç yığıt 1 → 2 → 3 → 4, zaman O(n), ek bellek O(1).',
       pitfall:
-        'Baştaki `top` kontrolünü `while` yerine tek bir `if` ile yapmak (`9 → 9 → 1` durumunda ikinci 9 tepede kalır!).',
+        'Baştaki top kontrolünü while yerine tek bir if ile yapmak (9 → 9 → 1 durumunda ikinci 9 tepede kalır!).',
     },
   ],
   predictedQuestions: [
@@ -1271,9 +1327,9 @@ Prefix Sonuc  = 17`,
       id: 't04-p1',
       title: 'Tahmini 1: Sağdan Sola Birleşen Üs Operatörlü Infix → Postfix',
       difficulty: 'Sınav Klasik',
-      questionText: '`A + B * C ^ D ^ E - F` ifadesini Shunting-Yard adımlarıyla Postfix biçimine çeviriniz.',
+      questionText: 'A + B * C ^ D ^ E - F ifadesini Shunting-Yard adımlarıyla Postfix biçimine çeviriniz.',
       solutionSummary:
-        'Üs (`^`) sağdan sola birleştiği için ikinci `^` geldiğinde ilki yığıttan çıkarılmaz! Doğru Postfix: `A B C D E ^ ^ * + F -`.',
+        'Üs (^) sağdan sola birleştiği için ikinci ^ geldiğinde ilki yığıttan çıkarılmaz! Doğru Postfix: A B C D E ^ ^ * + F -.',
       traceTable: {
         headers: ['Token', 'Yığıt (Alt → Üst)', 'Postfix Çıktısı'],
         rows: [
@@ -1289,9 +1345,9 @@ Prefix Sonuc  = 17`,
       title: 'Tahmini 2: İki Yığıtla Kuyruk (enqueue / dequeue) Tasarımı',
       difficulty: 'Zor',
       questionText:
-        'Yalnızca iki adet `IntYigit` (`giris`, `cikis`) kullanarak FIFO çalışan `enqueue` ve `dequeue` metotlarını yazınız.',
+        'Yalnızca iki adet IntYigit (giris, cikis) kullanarak FIFO çalışan enqueue ve dequeue metotlarını yazınız.',
       solutionSummary:
-        'enqueue daima `giris.push(x)` yapar (O(1)). dequeue sırasında `cikis` boşsa `giris` tamamen `cikis` yığıtına boşaltılır, ardından `cikis.pop()` döndürülür (amortize O(1)).',
+        'enqueue daima giris.push(x) yapar (O(1)). dequeue sırasında cikis boşsa giris tamamen cikis yığıtına boşaltılır, ardından cikis.pop() döndürülür (amortize O(1)).',
       codeKey: 't04-pred-two-stack-queue',
       codeTitle: 'IkiYigitliKuyruk.java',
       code: `public class IkiYigitliKuyruk {
@@ -1321,18 +1377,18 @@ Prefix Sonuc  = 17`,
       id: 't04-p3',
       title: 'Tahmini 3: Prefix İfade Hesaplama',
       difficulty: 'Orta',
-      questionText: '`- + * 2 3 * 5 4 9` Prefix ifadesinin sonucunu yığıt kullanarak hesaplayınız.',
+      questionText: '- + * 2 3 * 5 4 9 Prefix ifadesinin sonucunu yığıt kullanarak hesaplayınız.',
       solutionSummary:
-        'Prefix ifadeler SAĞDAN SOLA okunur: 9, 4, 5 → `5*4=20`, sonra 3, 2 → `2*3=6`, sonra `+` → `6+20=26`, en son `-` → `26-9=17`.',
+        'Prefix ifadeler SAĞDAN SOLA okunur: 9, 4, 5 → 5*4=20, sonra 3, 2 → 2*3=6, sonra + → 6+20=26, en son - → 26-9=17.',
     },
     {
       id: 't04-p4',
       title: 'Tahmini 4: Yığıtta O(1) Minimum Eleman (MinStack)',
       difficulty: 'Zor',
       questionText:
-        'push, pop ve `getMin()` işlemlerinin tamamını O(1) zamanda yapan dizi tabanlı yığıt tasarlayınız.',
+        'push, pop ve getMin() işlemlerinin tamamını O(1) zamanda yapan dizi tabanlı yığıt tasarlayınız.',
       solutionSummary:
-        'İkinci bir `minDizi[]` tutulur. Her `push(x)` işleminde `minDizi` boşsa veya `x <= minDizi[minTop]` ise `x` yedek yığıta da itilir; `pop()` çıkan değer `minDizi[minTop]` ile eşitse yedek yığıttan da çıkarılır.',
+        'İkinci bir minDizi[] tutulur. Her push(x) işleminde minDizi boşsa veya x <= minDizi[minTop] ise x yedek yığıta da itilir; pop() çıkan değer minDizi[minTop] ile eşitse yedek yığıttan da çıkarılır.',
     },
   ],
 };
