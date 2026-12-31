@@ -12,6 +12,7 @@ export const topic09: TopicData = {
   concepts: [
     {
       id: 't09-c1',
+      focusLabel: 'Heap Mantığı & Dizi İndeksleri (Java)',
       title: '1. Binary Heap Nedir? Tam İkili Ağaç Özelliği ve Dizi İndeks Formülleri',
       summary:
         'Binary Heap iki kuralı aynı anda sağlar: (1) Şekil Özelliği: Tam İkili Ağaçtır (son seviye hariç tüm seviyeler tamamen dolu, son seviye en soldan doldurulur — arada boşluk olamaz!). (2) Heap Özelliği: Max-Heap’te her ebeveyn çocuklarından büyük veya eşittir (kök = en büyük); Min-Heap’te her ebeveyn çocuklarından küçük veya eşittir (kök = en küçük). Boşluksuz tam ağaç olduğu için sol/sag referansları yerine tek boyutlu bir dizide sıfır bellek israfıyla tutulur!',
@@ -40,6 +41,12 @@ export const topic09: TopicData = {
           ['Build-Heap (Floyd)', 'O(n) (NOT O(n log n)!)', 'Son iç düğümden (n/2 - 1) 0’a doğru siftDown'],
           ['Heap’te Rastgele Arama', 'O(n)', 'Kardeş sırası olmadığı için tüm dizi taranabilir'],
         ],
+      },
+      sim: {
+        engine: 'heap-sort',
+        defaultMode: 'max-heap',
+        defaultInput: '42, 29, 35, 18, 25, 12, 30',
+        title: 'Canlı Görsel — 0-İndisli Dizi & Tam İkili Ağaç Birebir Eşleşmesi (ata = (i-1)/2, sol = 2i+1, sağ = 2i+2)',
       },
       codeKey: 't09-lab10-maxheap',
       codeTitle: 'MaxHeapLab10.java — BMÜ-221 Lab 10 Standardında ekle (yukariCik) & azamiDondur (asagiIn)',
@@ -134,6 +141,7 @@ Sonraki en buyuk: 68`,
     },
     {
       id: 't09-c2',
+      focusLabel: 'Max-Heap & Min-Heap Canlı Görsel',
       title: '2. Canlı Ağaç + Eşzamanlı Dizi Görselleştirme (Max-Heap & Min-Heap)',
       summary:
         'Sınavlarda verilen bir sayı veya harf dizisini (örn. 2026 Final harfli Max-Heap veya 2023 Ek Min-Heap) adım adım hem ağaç hem dizi olarak çizmeniz istenir. Her ekle işleminde yeni eleman en alttaki ilk boş yaprağa konup yukarı tırmanır (siftUp); her sil işleminde son yaprak köke taşınıp aşağı iner (siftDown).',
@@ -151,11 +159,20 @@ Sonraki en buyuk: 68`,
         },
         conclusion: 'Aşağıdaki simülatörde "2018 Final Max" ve "2023 Ek Min-Heap" butonlarına basarak ağaç ile dizi arasındaki birebir eşleşmeyi canlı izleyin!',
       },
-      sim: {
-        engine: 'heap-sort',
-        defaultMode: 'max-heap',
-        defaultInput: '77, 22, 9, 68, 18, 34',
-      },
+      sims: [
+        {
+          engine: 'heap-sort',
+          defaultMode: 'max-heap',
+          defaultInput: '77, 22, 9, 68, 18, 34',
+          title: 'Canlı Görsel 1 — Max-Heap Kurulumu (77, 22, 9, 68, 18, 34 → Kök = 77)',
+        },
+        {
+          engine: 'heap-sort',
+          defaultMode: 'min-heap',
+          defaultInput: '4, 9, 3, 7, 2, 5, 8, 6, 1',
+          title: 'Canlı Görsel 2 — Min-Heap Kurulumu (4, 9, 3, 7, 2, 5, 8, 6, 1 → Kök = 1)',
+        },
+      ],
       codeKey: 't09-sinav-dizi-metotlari',
       codeTitle: 'HeapSinavMetotlari.java — maxheapmi, ucluHeapMi (Lab 10 Ödev), goster (Atalar) & yazkucukX',
       code: `public class HeapSinavMetotlari {
@@ -231,6 +248,7 @@ Sonraki en buyuk: 68`,
     },
     {
       id: 't09-c3',
+      focusLabel: 'Build-Heap O(n) & Heap Sort',
       title: '3. Floyd Build-Heap Neden O(n)? ve Yerinde Heap Sort (O(n log n), O(1) Bellek)',
       summary:
         'Bir diziyi tek tek ekle (siftUp) ile Heap’e dönüştürmek O(n log n) sürer. Ancak Floyd’un aşağıdan-yukarı (bottom-up) yöntemi, yapraklara hiç dokunmadan yalnızca iç düğümlere (n/2 - 1 → 0) heapify uygulayarak tüm diziyi O(n) zamanda Heap yapar! Ardından Heap Sort, kökü (en büyüğü) dizinin sonuna atıp boyutu 1 azaltarak diziyi ek bellek kullanmadan (in-place) O(n log n) zamanda sıralar.',

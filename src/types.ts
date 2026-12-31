@@ -37,6 +37,7 @@ export interface WorkedExample {
 
 export interface ConceptBlock {
   id: string;
+  focusLabel?: string;
   title: string;
   summary: string;
   analogy?: string;

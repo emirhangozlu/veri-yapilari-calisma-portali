@@ -12,6 +12,7 @@ export const topic06: TopicData = {
   concepts: [
     {
       id: 't06-c1',
+      focusLabel: 'Hash Mantığı & Rehashing (Java)',
       title: '1. Hash Tablosu Neden Var? Karma Fonksiyonları, Çakışma, Yük Faktörü (α) ve Rehashing',
       summary:
         'Sırasız dizide arama O(n), sıralı dizide İkili Arama (Binary Search) O(log n) sürer. Karma Tablo (Hash Table) ise aranan anahtarı tek bir matematiksel formülle — örneğin h(k) = k mod M — doğrudan dizi indisine çevirerek ortalama O(1) erişim sağlar. İki farklı anahtarın aynı indise düşmesine Çakışma (Collision) denir; iyi bir karma fonksiyonu anahtarları 0 .. M-1 aralığına olabildiğince eşit (tekdüze) dağıtmalıdır.',
@@ -47,6 +48,12 @@ export const topic06: TopicData = {
         },
         conclusion:
           'i² mod 10 asla 2, 3, 7 ve 8 indislerini üretemez. Tablonun %40’ı hep boş kalırken 1, 4, 6 ve 9 hücrelerinde yoğun çakışma oluşur. Eşit dağılım veren doğru seçim i mod 10’dur.',
+      },
+      sim: {
+        engine: 'hash',
+        defaultMode: 'linear',
+        defaultInput: 'M=7|15, 22, 29, 8, 19, 35',
+        title: 'Canlı Simülasyon — Asal Tablo (M = 7) Üzerinde Çakışma ve Yük Faktörü Artışı (α = 6/7 = 0.86 → Rehash Eşiği)',
       },
       codeKey: 't06-hash-and-rehash',
       codeTitle: 'HashFonksiyonVeRehash.java — Negatif Korumalı Mod, String Hash ve Otomatik Rehashing',
@@ -140,6 +147,7 @@ export const topic06: TopicData = {
     },
     {
       id: 't06-c2',
+      focusLabel: 'Separate Chaining',
       title: '2. Ayrık Zincirleme (Separate Chaining / Açık Karma)',
       summary:
         'Ayrık Zincirlemede (Separate Chaining) hash tablosunun her hücresi (kova) doğrudan veri yerine bir bağlı listenin baş (head) işaretçisini tutar. Aynı indise düşen tüm anahtarlar o hücrenin bağlı listesine arka arkaya eklenir. Tablo asla doldu hatası vermez (α > 1 olabilir) ve silme işlemi standart bağlı liste silmesi olduğu için Tombstone gerektirmez.',
@@ -250,6 +258,7 @@ export const topic06: TopicData = {
     },
     {
       id: 't06-c3',
+      focusLabel: 'Linear & Quadratic Probing',
       title: '3. Açık Adresleme: Linear Probing, Quadratic Probing ve Kümelenme (Clustering)',
       summary:
         'Açık Adreslemede (Open Addressing / Closed Hashing) ek bağlı liste kullanılmaz; TÜM elemanlar doğrudan hash dizisinin kendi hücrelerinde saklanır. Bir çakışma olduğunda belirli bir sınama (probing) formülüyle boş hücre bulunana kadar dizide sıçrama yapılır.',
@@ -370,6 +379,7 @@ export const topic06: TopicData = {
     },
     {
       id: 't06-c4',
+      focusLabel: 'Double Hashing & Tombstone',
       title: '4. Double Hashing (Çift Karma) ve Tombstone (Mezar Taşı) ile Güvenli Silme',
       summary:
         'Double Hashing, her anahtar için adım boyutunu ikinci bir karma fonksiyonu h2(k) = R - (k mod R) ile belirleyerek hem birincil hem ikincil kümelenmeyi ortadan kaldırır. Açık adreslemeli tüm tablolarda silme yaparken ise hücreyi doğrudan BOS yapmak arama zincirini kırar; bu yüzden özel bir Tombstone (Mezar Taşı / SILINDI) işareti kullanılır.',
@@ -498,6 +508,110 @@ export const topic06: TopicData = {
           'Ekleme sırasında ilk SILINDI hücresini görür görmez oraya yazıp çıkmak hatalıdır. Eğer aynı anahtar zincirin ilerisinde zaten varsa tabloda kopya oluşur; önce BOS görene kadar tarayıp ilk SILINDI hücresine yazmak gerekir.',
         ],
       },
+    },
+    {
+      id: 't06-c5',
+      focusLabel: '4 Yöntem Canlı Karşılaştırma',
+      title: '5. Nokta Atışı Karşılaştırma: Aynı Çakışan Veri Üzerinde 4 Yöntem (M = 7, R = 5)',
+      summary:
+        'Aynı başlangıç indisine düşen 19, 26, 33, 12, 40 anahtarlarının tamamı 7 ile bölündüğünde 5 kalanını verir (h1 = 5). Bu özel stres senaryosunu 4 yöntemde ayrı ayrı çalıştırarak Separate Chaining, Linear Probing, Quadratic Probing (ve α > 0.5 başarısızlığı!) ile Double Hashing arasındaki farkı canlı gözlemleyebilirsiniz.',
+      workedExample: {
+        title: 'Stres Testi (M = 7, R = 5): Hepsi [5] İndisine Çakışan 19, 26, 33, 12, 40',
+        scenario: 'Beş anahtarın da h1(k) = k mod 7 = 5 olmasına karşın 4 yöntemin ürettiği son tablolar tamamen farklıdır:',
+        table: {
+          headers: ['Yöntem', 'Son Tablo Durumu (M = 7)', 'Kritik Gözlem'],
+          rows: [
+            ['Separate Chaining', '[5]: 19 → 26 → 33 → 12 → 40', 'Asla başarısız olmaz ama tek kovada O(n) zincir uzar'],
+            ['Linear Probing', '[0:33, 1:12, 2:40, 3:-, 4:-, 5:19, 6:26]', '5→6→0→1→2 başa sarılır; yoğun Birincil Kümelenme oluşur'],
+            ['Quadratic Probing', '[0:12, 1:-, 2:33, 3:-, 4:-, 5:19, 6:26] — 40 BAŞARISIZ!', 'i² mod 7 yalnız {0,1,2,4} üretir; 3 boş göz varken 40 yerleşemez (α ≤ 0.5 kanıtı!)'],
+            ['Double Hashing (R=5)', '[0:33, 1:12, 2:26, 3:40, 4:-, 5:19, 6:-]', 'Farklı h2 adımları (4, 2, 3, 5) sayesinde 5 anahtarın tamamı rahatça yerleşir'],
+          ],
+        },
+        conclusion:
+          'Aşağıdaki 4 hazır simülatörde "Son Tablo" veya "Sonraki" butonlarına basarak özellikle Quadratic Probing’de 40 anahtarının neden yerleşemediğini canlı izleyebilirsiniz.',
+      },
+      sims: [
+        {
+          engine: 'hash',
+          defaultMode: 'chaining',
+          defaultInput: 'M=7|19, 26, 33, 12, 40',
+          title: '1) Separate Chaining — M = 7 (Tek Kovada 5 Elemanlık Zincir)',
+        },
+        {
+          engine: 'hash',
+          defaultMode: 'linear',
+          defaultInput: 'M=7|19, 26, 33, 12, 40',
+          title: '2) Linear Probing — M = 7 (5 → 6 → 0 → 1 → 2 Birincil Kümelenme)',
+        },
+        {
+          engine: 'hash',
+          defaultMode: 'quadratic',
+          defaultInput: 'M=7|19, 26, 33, 12, 40',
+          title: '3) Quadratic Probing — M = 7 (40 İçin Boş Hücre Bulunamama Kanıtı!)',
+        },
+        {
+          engine: 'hash',
+          defaultMode: 'double',
+          defaultInput: 'M=7;R=5|19, 26, 33, 12, 40',
+          title: '4) Double Hashing — M = 7, R = 5 (Tüm 5 Anahtar Başarıyla Yerleşir)',
+        },
+      ],
+      codeKey: 't06-dort-yontem-kiyas',
+      codeTitle: 'DortYontemKiyasM7.java — Aynı Veride Çakışma Sayacı Karşılaştırması',
+      code: `public class DortYontemKiyasM7 {
+    private static final int BOS = -1;
+
+    public static int linearToplamCakisma(int[] anahtarlar, int M) {
+        int[] tablo = new int[M];
+        for (int i = 0; i < M; i++) {
+            tablo[i] = BOS;
+        }
+        int cakisma = 0;
+        for (int k = 0; k < anahtarlar.length; k++) {
+            int key = anahtarlar[k];
+            int h = key % M;
+            for (int i = 0; i < M; i++) {
+                int indis = (h + i) % M;
+                if (tablo[indis] == BOS) {
+                    tablo[indis] = key;
+                    break;
+                }
+                cakisma = cakisma + 1;
+            }
+        }
+        return cakisma;
+    }
+
+    public static int doubleToplamCakisma(int[] anahtarlar, int M, int R) {
+        int[] tablo = new int[M];
+        for (int i = 0; i < M; i++) {
+            tablo[i] = BOS;
+        }
+        int cakisma = 0;
+        for (int k = 0; k < anahtarlar.length; k++) {
+            int key = anahtarlar[k];
+            int h1 = key % M;
+            int h2 = R - (key % R);
+            for (int i = 0; i < M; i++) {
+                int indis = (h1 + i * h2) % M;
+                if (tablo[indis] == BOS) {
+                    tablo[indis] = key;
+                    break;
+                }
+                cakisma = cakisma + 1;
+            }
+        }
+        return cakisma;
+    }
+
+    public static void main(String[] args) {
+        int[] veriler = {19, 26, 33, 12, 40};
+        System.out.println("Linear toplam cakisma : " + linearToplamCakisma(veriler, 7));
+        System.out.println("Double toplam cakisma : " + doubleToplamCakisma(veriler, 7, 5));
+    }
+}`,
+      consoleOutput: `Linear toplam cakisma : 10
+Double toplam cakisma : 4`,
     },
   ],
   webReferences: [

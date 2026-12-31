@@ -209,7 +209,7 @@ function parseNums(text: string): number[] {
     .split(/[\s,;]+/)
     .map((s) => Number(s.trim()))
     .filter((n) => Number.isFinite(n));
-  return nums.length > 0 ? nums.slice(0, 10) : [30, 20, 40, 10, 25, 35, 50];
+  return nums.length > 0 ? nums.slice(0, 15) : [30, 20, 40, 10, 25, 35, 50];
 }
 
 function computeTreeSteps(mode: Mode, nums: number[], deleteVal: number): SimStep<TreeState>[] {
@@ -310,9 +310,16 @@ export const TreeEngine: React.FC<{ defaultMode?: string; defaultInput?: string 
 }) => {
   const initialMode: Mode =
     defaultMode === 'bst' || defaultMode === 'splay' || defaultMode === 'btree' ? defaultMode : 'avl';
+  const parsedInput = useMemo(() => {
+    const m = defaultInput.match(/^(.*?)\|del=(-?\d+)$/);
+    if (m) {
+      return { keys: m[1].trim(), del: Number(m[2]) };
+    }
+    return { keys: defaultInput, del: 99999 };
+  }, [defaultInput]);
   const [mode, setMode] = useState<Mode>(initialMode);
-  const [keysText, setKeysText] = useState(defaultInput);
-  const [deleteVal, setDeleteVal] = useState(20);
+  const [keysText, setKeysText] = useState(parsedInput.keys);
+  const [deleteVal, setDeleteVal] = useState(parsedInput.del);
   const [stepIdx, setStepIdx] = useState(0);
 
   const steps = useMemo(() => computeTreeSteps(mode, parseNums(keysText), deleteVal), [mode, keysText, deleteVal]);
@@ -394,9 +401,10 @@ export const TreeEngine: React.FC<{ defaultMode?: string; defaultInput?: string 
                 <span>Sonda Sil:</span>
                 <input
                   type="number"
-                  value={deleteVal}
+                  value={deleteVal === 99999 ? '' : deleteVal}
+                  placeholder="yok"
                   onChange={(e) => {
-                    setDeleteVal(Number(e.target.value));
+                    setDeleteVal(e.target.value === '' ? 99999 : Number(e.target.value));
                     setStepIdx(0);
                   }}
                   className="w-16 rounded-md border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-100"
@@ -428,6 +436,13 @@ export const TreeEngine: React.FC<{ defaultMode?: string; defaultInput?: string 
               </button>
             </>
           )}
+          <button
+            type="button"
+            onClick={() => setStepIdx(steps.length - 1)}
+            className="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-500/20 cursor-pointer"
+          >
+            Son Ağaç
+          </button>
         </>
       }
     >

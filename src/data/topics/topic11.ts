@@ -12,6 +12,7 @@ export const topic11: TopicData = {
   concepts: [
     {
       id: 't11-c1',
+      focusLabel: 'Graf Mantığı & Java Temsili',
       title: '1. Çizge Terminolojisi, Komşuluk Matrisi vs Listesi ve Sınav Matris Metotları',
       summary:
         'Bir çizgeyi bellekte saklamanın iki temel yolu vardır: Komşuluk Matrisi (int[V][V]) ve Komşuluk Listesi (düğüm başına bağlı liste). Yoğun çizgelerde (kenar sayısı V²’ye yakın) matris O(1) kenar sorgusuyla parlar; seyrek çizgelerde (sosyal ağ, yol haritası) komşuluk listesi O(V + E) bellek avantajıyla öne çıkar.',
@@ -65,6 +66,20 @@ export const topic11: TopicData = {
         conclusion:
           'Sonuç matrisinde satır toplamları sırasıyla 2, 2, 1, 1 olur ve M[i][j] == M[j][i] simetrisi sağlandığı için çizge yönsüz ve geçerlidir (yol çizgesi: 2 — 0 — 1 — 3).',
       },
+      sims: [
+        {
+          engine: 'graph',
+          defaultMode: 'bfs',
+          defaultInput: 'teach-matrix-5',
+          title: 'Canlı Görsel 1 — Yönsüz Graf & Simetrik Komşuluk Matrisi (M[i][j] = M[j][i], 5 Düğüm 6 Kenar)',
+        },
+        {
+          engine: 'graph',
+          defaultMode: 'bfs',
+          defaultInput: 'teach-directed-5',
+          title: 'Canlı Görsel 2 — Yönlü Graf (DAG) & Asimetrik Komşuluk Matrisi (Ok Yönüne Dikkat!)',
+        },
+      ],
       codeKey: 't11-c1-matrix-methods',
       codeTitle: 'GrafMatrisMetotlari.java — Lab 11 + 4 Çıkmış Sınav Matris Metodu',
       code: `public class GrafMatrisMetotlari {
@@ -209,6 +224,7 @@ public class KomsulukListesiGraf {
     },
     {
       id: 't11-c2',
+      focusLabel: 'BFS (Kuyruk / Dalga)',
       title: '2. Genişlik Öncelikli Arama (BFS — Kuyruk / FIFO)',
       summary:
         'BFS (Breadth-First Search), başlangıç düğümünden başlayarak çizgeyi seviye seviye (katman katman) tarar. İlk giren ilk çıkar (FIFO) prensibiyle çalışan bir Kuyruk (Queue) kullanır ve ağırlıksız çizgelerde başlangıçtan diğer tüm düğümlere EN AZ KENARLI (en kısa) yolu garanti eder.',
@@ -251,11 +267,20 @@ public class KomsulukListesiGraf {
         conclusion:
           'BFS ziyaret sırası: 0 → 1 → 2 → 3 → 4 → 5. En kısa kenar mesafeleri: dist[0]=0, dist[1]=1, dist[2]=1, dist[3]=2, dist[4]=2, dist[5]=3.',
       },
-      sim: {
-        engine: 'graph',
-        defaultMode: 'bfs',
-        title: 'Canlı Simülasyon 1: BFS (Kuyruk / FIFO) — 2025/2026 Final a..g Grafı',
-      },
+      sims: [
+        {
+          engine: 'graph',
+          defaultMode: 'bfs',
+          defaultInput: 'teach-directed-5',
+          title: 'Özgün Öğretici Örnek — Yönlü A..E Grafında Katman Katman BFS (A → B,C → D,E)',
+        },
+        {
+          engine: 'graph',
+          defaultMode: 'bfs',
+          defaultInput: 'exam-2025',
+          title: 'Sınav Senaryosu — 2025/2026 Final a..g Grafında BFS (Kuyruk / FIFO)',
+        },
+      ],
       codeKey: 't11-c2-bfs',
       codeTitle: 'BFSIlkelKuyruk.java — İlkel Dizi Kuyruklu BFS ve Ağırlıksız En Kısa Mesafe',
       code: `public class BFSIlkelKuyruk {
@@ -323,6 +348,7 @@ Mesafe(0 -> 5) = 3`,
     },
     {
       id: 't11-c3',
+      focusLabel: 'DFS & Topolojik Sıralama',
       title: '3. Derinlik Öncelikli Arama (DFS — Yığıt / Özyineleme) ve Topolojik Sıralama',
       summary:
         'DFS (Depth-First Search), bir daldan gidebildiği kadar derine iner; çıkmaz sokağa gelince bir önceki kavşağa geri döner (backtracking). Yığıt (Stack — LIFO) veya doğrudan özyineleme (recursion) ile uygulanır. Döngü tespiti, bağlı bileşen bulma ve DAG üzerinde Topolojik Sıralama için temel taştır.',
@@ -372,11 +398,20 @@ Mesafe(0 -> 5) = 3`,
         conclusion:
           'DFS sırası: C → F → G → H. B → C kenarı ters yönde olduğu için B’ye (ve dolayısıyla A, D, E’ye) C’den ULAŞILAMAZ.',
       },
-      sim: {
-        engine: 'graph',
-        defaultMode: 'dfs',
-        title: 'Canlı Simülasyon 2: DFS (Yığıt / LIFO) — Derinlemesine Arama',
-      },
+      sims: [
+        {
+          engine: 'graph',
+          defaultMode: 'dfs',
+          defaultInput: 'teach-directed-5',
+          title: 'Özgün Öğretici Örnek — Yönlü A..E DAG Üzerinde Derinlemesine DFS (A → B → D → E → C)',
+        },
+        {
+          engine: 'graph',
+          defaultMode: 'dfs',
+          defaultInput: 'exam-2025',
+          title: 'Sınav Senaryosu — 2025/2026 Final a..g Grafında DFS (Yığıt / LIFO)',
+        },
+      ],
       codeKey: 't11-c3-dfs',
       codeTitle: 'DFSLab11.java — Lab 11 Uyumlu Yığıtlı (İteratif) ve Özyinelemeli DFS',
       code: `public class DFSLab11 {
@@ -497,6 +532,7 @@ Mesafe(0 -> 5) = 3`,
     },
     {
       id: 't11-c4',
+      focusLabel: 'Prim MST',
       title: '4. Minimum Kapsayan Ağaç (MST) — Prim Algoritması',
       summary:
         'Bağlı, yönsüz ve ağırlıklı bir çizgede tüm V düğümü birbirine bağlayan, döngü içermeyen (V − 1 kenarlı) ve kenar ağırlıkları toplamı EN KÜÇÜK olan alt çizgeye Minimum Kapsayan Ağaç (MST) denir. Prim algoritması tek bir başlangıç düğümünden ağacı adım adım büyütür; her adımda ağaçtan dışarı çıkan EN UCUZ TEK KENARI seçer.',
@@ -540,11 +576,20 @@ Mesafe(0 -> 5) = 3`,
         conclusion:
           'Seçilen 6 kenar: (a-d:3), (a-b:4), (b-g:2), (d-f:6), (f-c:2), (b-e:6). Toplam MST Ağırlığı = 3 + 4 + 2 + 6 + 2 + 6 = 23.',
       },
-      sim: {
-        engine: 'graph',
-        defaultMode: 'prim',
-        title: 'Canlı Simülasyon 3: Prim MST — 2025/2026 Final a..g Grafı (Toplam = 23)',
-      },
+      sims: [
+        {
+          engine: 'graph',
+          defaultMode: 'prim',
+          defaultInput: 'teach-mst-vs-dijkstra',
+          title: 'Özgün Öğretici Örnek — S..E Grafında Prim MST (S-A, A-B, A-C, C-D, D-E → Toplam = 15)',
+        },
+        {
+          engine: 'graph',
+          defaultMode: 'prim',
+          defaultInput: 'exam-2025',
+          title: 'Sınav Senaryosu — 2025/2026 Final a..g Grafında Prim MST (Toplam = 23)',
+        },
+      ],
       codeKey: 't11-c4-prim',
       codeTitle: 'PrimMSTLab11.java — Lab 11 Uyumlu O(V²) Matris Tabanlı Prim MST',
       code: `public class PrimMSTLab11 {
@@ -623,6 +668,7 @@ Toplam MST Agirligi: 23`,
     },
     {
       id: 't11-c5',
+      focusLabel: 'Kruskal MST (Union-Find)',
       title: '5. Minimum Kapsayan Ağaç (MST) — Kruskal Algoritması ve Union-Find (DSU)',
       summary:
         'Kruskal algoritması Prim’in aksine tek bir düğümden büyümez; çizgedeki TÜM KENARLARI ağırlığına göre küçükten büyüğe sıralar ve döngü (cycle) oluşturmayan en ucuz V − 1 kenarı seçer. Bir kenarın döngü oluşturup oluşturmadığını neredeyse O(1) sürede anlamak için Union-Find (Ayrık Kümeler / DSU) veri yapısını kullanır.',
@@ -675,11 +721,20 @@ Toplam MST Agirligi: 23`,
         conclusion:
           '6 kenar tamamlandığı için a-c(7) ve e-g(7) incelenmeden durulur. Toplam MST = 2 + 2 + 3 + 4 + 6 + 6 = 23 (Prim ile birebir aynı!).',
       },
-      sim: {
-        engine: 'graph',
-        defaultMode: 'kruskal',
-        title: 'Canlı Simülasyon 4: Kruskal MST & Union-Find — Döngü Kontrolü',
-      },
+      sims: [
+        {
+          engine: 'graph',
+          defaultMode: 'kruskal',
+          defaultInput: 'teach-mst-vs-dijkstra',
+          title: 'Özgün Öğretici Örnek — S..E Grafında Kruskal MST (2, 2, 3, 3, 5 → Toplam = 15, Döngü Reddi Canlı!)',
+        },
+        {
+          engine: 'graph',
+          defaultMode: 'kruskal',
+          defaultInput: 'exam-2025',
+          title: 'Sınav Senaryosu — 2025/2026 Final a..g Grafında Kruskal MST & Union-Find (Toplam = 23)',
+        },
+      ],
       codeKey: 't11-c5-kruskal',
       codeTitle: 'KruskalUnionFind.java — İlkel Dizi Sıralama ve Path Compression’lı Union-Find',
       code: `class Kenar {
@@ -776,6 +831,7 @@ Toplam MST Agirligi: 23`,
     },
     {
       id: 't11-c6',
+      focusLabel: 'Dijkstra En Kısa Yol',
       title: '6. Dijkstra En Kısa Yol Algoritması ve Prim vs Dijkstra Karşılaştırması',
       summary:
         'Dijkstra algoritması, negatif ağırlıklı kenar içermeyen (w ≥ 0) yönlü veya yönsüz bir çizgede, tek bir kaynak düğümden (s) diğer TÜM düğümlere giden en kısa toplam yolu (Single-Source Shortest Path) bulur. Her adımda kesinleşmemiş düğümlerden başlangıca en yakın olanını seçer ve komşularını gevşetir (relaxation).',
@@ -828,11 +884,20 @@ Toplam MST Agirligi: 23`,
         conclusion:
           '2025 Final a..g Dijkstra sonucu: a=0, d=3, b=4, g=6 (a→b→g), c=7 (a→c), f=9 (a→d→f veya a→c→f), e=10 (a→b→e). Not: 2023 Ek S7’de de aynı mantıkla C→A(1)→B(3)→E(5) yolu, C→D(1)→E(8) yolunu gevşeterek 5 bulunur.',
       },
-      sim: {
-        engine: 'graph',
-        defaultMode: 'dijkstra',
-        title: 'Canlı Simülasyon 5: Dijkstra En Kısa Yol — Adım Adım Gevşetme',
-      },
+      sims: [
+        {
+          engine: 'graph',
+          defaultMode: 'dijkstra',
+          defaultInput: 'teach-mst-vs-dijkstra',
+          title: 'Özgün Karşılaştırma — S..E Grafında Dijkstra (S→B=5, S→E=11; Prim’den Farklı Ağaç!)',
+        },
+        {
+          engine: 'graph',
+          defaultMode: 'dijkstra',
+          defaultInput: 'exam-2025',
+          title: 'Sınav Senaryosu — 2025/2026 Final a..g Grafında Dijkstra Gevşetme Adımları',
+        },
+      ],
       codeKey: 't11-c6-dijkstra',
       codeTitle: 'DijkstraEnKisaYol.java — O(V²) Dijkstra + prev[] ile Tam Rota Yazdırma',
       code: `public class DijkstraEnKisaYol {

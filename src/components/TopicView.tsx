@@ -1,14 +1,18 @@
 import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowLeft,
+  ArrowRight,
   BookOpen,
   Code2,
   Compass,
   FileQuestion,
   GraduationCap,
   Info,
+  Layers,
   Lightbulb,
   Star,
+  Target,
 } from 'lucide-react';
 import { CodeCategory, TableData, TopicData } from '../types';
 import { CODE_CATEGORY_META, collectTopicCodes } from '../utils/codeLibrary';
@@ -64,7 +68,26 @@ export const TopicView: React.FC<TopicViewProps> = ({
   searchQuery,
 }) => {
   const [tab, setTab] = useState<TabKey>('learn');
+  const [focusedConceptId, setFocusedConceptId] = useState<string>('ALL');
   const [codeCatFilter, setCodeCatFilter] = useState<'ALL' | CodeCategory>('ALL');
+
+  const getConceptShortLabel = (title: string, focusLabel?: string): string => {
+    if (focusLabel) return focusLabel;
+    const stripped = title.replace(/^\d+\.\s*/, '');
+    const cut = stripped.split(/[(:—]/)[0].trim();
+    return cut.length > 34 ? `${cut.slice(0, 32)}…` : cut;
+  };
+
+  const visibleConcepts = useMemo(() => {
+    if (focusedConceptId === 'ALL') return topic.concepts;
+    const found = topic.concepts.find((c) => c.id === focusedConceptId);
+    return found ? [found] : topic.concepts;
+  }, [topic.concepts, focusedConceptId]);
+
+  const focusedIdx = useMemo(
+    () => (focusedConceptId === 'ALL' ? -1 : topic.concepts.findIndex((c) => c.id === focusedConceptId)),
+    [topic.concepts, focusedConceptId]
+  );
 
   const qLower = searchQuery.trim().toLowerCase();
   const topicCodes = useMemo(() => collectTopicCodes(topic), [topic]);
@@ -140,12 +163,81 @@ export const TopicView: React.FC<TopicViewProps> = ({
       </div>
 
       {tab === 'learn' && (
-        <div className="space-y-6">
-          {topic.concepts.map((c) => (
+        <div className="space-y-5">
+          {/* Pinpoint Concept Focus Bar */}
+          <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-3.5 sm:p-4 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-xs font-bold theme-accent-text">
+                <Target className="h-4 w-4 shrink-0" />
+                <span>Nokta Atışı Kavram Odağı</span>
+              </div>
+              <span className="text-[11px] text-slate-400">
+                {focusedConceptId === 'ALL'
+                  ? `Tüm kavramlar gösteriliyor (${topic.concepts.length})`
+                  : `Odak Modu: ${focusedIdx + 1}/${topic.concepts.length}`}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setFocusedConceptId('ALL')}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                  focusedConceptId === 'ALL'
+                    ? 'theme-tab-active'
+                    : 'border border-slate-800 bg-slate-900/70 text-slate-300 hover:bg-slate-800'
+                }`}
+              >
+                <Layers className="h-3.5 w-3.5" />
+                <span>Tümü</span>
+                <span className="rounded-full bg-black/25 px-1.5 text-[10px] font-mono">
+                  {topic.concepts.length}
+                </span>
+              </button>
+
+              {topic.concepts.map((c, ci) => {
+                const isFocused = focusedConceptId === c.id;
+                const label = getConceptShortLabel(c.title, c.focusLabel);
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => setFocusedConceptId(isFocused ? 'ALL' : c.id)}
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                      isFocused
+                        ? 'theme-tab-active'
+                        : 'border border-slate-800 bg-slate-900/70 text-slate-300 hover:bg-slate-800 hover:text-white'
+                    }`}
+                  >
+                    <span className="font-mono text-[10px] opacity-75">{ci + 1}.</span>
+                    <span>{label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {visibleConcepts.map((c) => (
             <section key={c.id} className="rounded-xl border border-slate-800 ornate-card p-4 sm:p-6 space-y-4">
-              <div>
-                <h3 className="text-base sm:text-lg font-bold theme-accent-text">{c.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-200 whitespace-pre-line">{c.summary}</p>
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-base sm:text-lg font-bold theme-accent-text">{c.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-200 whitespace-pre-line">{c.summary}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setFocusedConceptId((prev) => (prev === c.id ? 'ALL' : c.id))
+                  }
+                  className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer shrink-0 ${
+                    focusedConceptId === c.id
+                      ? 'theme-pill'
+                      : 'border-slate-700 bg-slate-900/80 text-slate-300 hover:text-white hover:bg-slate-800'
+                  }`}
+                >
+                  <Target className="h-3 w-3" />
+                  {focusedConceptId === c.id ? 'Tümünü Göster' : 'Odaklan'}
+                </button>
               </div>
 
               {c.analogy && (
@@ -280,6 +372,50 @@ export const TopicView: React.FC<TopicViewProps> = ({
               )}
             </section>
           ))}
+
+          {/* Focus Mode Prev / All / Next Navigation */}
+          {focusedConceptId !== 'ALL' && focusedIdx >= 0 && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/80 p-3">
+              <button
+                type="button"
+                disabled={focusedIdx === 0}
+                onClick={() => setFocusedConceptId(topic.concepts[focusedIdx - 1].id)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-800 disabled:opacity-35 disabled:cursor-not-allowed transition cursor-pointer"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                {focusedIdx > 0
+                  ? `Önceki: ${getConceptShortLabel(
+                      topic.concepts[focusedIdx - 1].title,
+                      topic.concepts[focusedIdx - 1].focusLabel
+                    )}`
+                  : 'Önceki Kavram'}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setFocusedConceptId('ALL')}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-800 transition cursor-pointer"
+              >
+                <Layers className="h-3.5 w-3.5" />
+                Tüm Konu Akışına Dön
+              </button>
+
+              <button
+                type="button"
+                disabled={focusedIdx >= topic.concepts.length - 1}
+                onClick={() => setFocusedConceptId(topic.concepts[focusedIdx + 1].id)}
+                className="inline-flex items-center gap-1.5 rounded-lg theme-tab-active px-3 py-1.5 text-xs font-semibold disabled:opacity-35 disabled:cursor-not-allowed transition cursor-pointer"
+              >
+                {focusedIdx < topic.concepts.length - 1
+                  ? `Sonraki: ${getConceptShortLabel(
+                      topic.concepts[focusedIdx + 1].title,
+                      topic.concepts[focusedIdx + 1].focusLabel
+                    )}`
+                  : 'Son Kavram'}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
 
           {topic.webReferences.length > 0 && (
             <section className="rounded-xl border border-slate-800 bg-slate-900/40 p-4">

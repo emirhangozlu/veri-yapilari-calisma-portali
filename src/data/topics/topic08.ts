@@ -12,6 +12,7 @@ export const topic08: TopicData = {
   concepts: [
     {
       id: 't08-c1',
+      focusLabel: 'AVL & 4 Rotasyon (LL/RR/LR/RL)',
       title: '1. Neden Dengeli Ağaç? AVL Denge Faktörü (BF) ve 4 Rotasyonun Mekaniği',
       summary:
         'Adelson-Velsky ve Landis (1962) tarafından icat edilen AVL ağacı, HER düğümde sol alt ağaç yüksekliği ile sağ alt ağaç yüksekliği farkının (BF = yukseklik(sol) - yukseklik(sag)) yalnızca -1, 0, +1 olmasına izin verir. Bu katı kural sayesinde n düğümlü bir AVL ağacının yüksekliği daima h ≤ 1.44 · log₂(n) sınırında kalır ve arama/ekleme/silme EN KÖTÜ DURUMDA bile O(log n) garantilidir.',
@@ -58,11 +59,38 @@ export const topic08: TopicData = {
         },
         conclusion: 'Aşağıdaki canlı simülatörde "Lab 9 (10..50, 25)" ve "2019 S7 (RL: 70)" butonlarıyla her düğümün canlı BF değerini izleyin!',
       },
-      sim: {
-        engine: 'tree',
-        defaultMode: 'avl',
-        defaultInput: '10, 20, 30, 40, 50, 25',
-      },
+      sims: [
+        {
+          engine: 'tree',
+          defaultMode: 'avl',
+          defaultInput: '10, 20, 30, 40, 50, 25',
+          title: 'Ana Senaryo (Lab 9) — 10, 20, 30, 40, 50, 25 (RR + RL Birlikte)',
+        },
+        {
+          engine: 'tree',
+          defaultMode: 'avl',
+          defaultInput: '30, 20, 10',
+          title: '1) LL Rotasyonu (Tek Sağa Döndürme): 30, 20, 10 → 20 Köke Çıkar',
+        },
+        {
+          engine: 'tree',
+          defaultMode: 'avl',
+          defaultInput: '10, 20, 30',
+          title: '2) RR Rotasyonu (Tek Sola Döndürme): 10, 20, 30 → 20 Köke Çıkar',
+        },
+        {
+          engine: 'tree',
+          defaultMode: 'avl',
+          defaultInput: '30, 10, 20',
+          title: '3) LR Çift Rotasyonu (Sola + Sağa): 30, 10, 20 → 20 Köke Çıkar',
+        },
+        {
+          engine: 'tree',
+          defaultMode: 'avl',
+          defaultInput: '10, 30, 20',
+          title: '4) RL Çift Rotasyonu (Sağa + Sola): 10, 30, 20 → 20 Köke Çıkar',
+        },
+      ],
       codeKey: 't08-avl-rotations',
       codeTitle: 'AvlAgaciLab9.java — Lab 8/9 Tam AVL Ekleme + x’ten Büyükleri Sayma Görevi',
       code: `public class AvlAgaciLab9 {
@@ -201,6 +229,7 @@ export const topic08: TopicData = {
     },
     {
       id: 't08-c2',
+      focusLabel: 'Splay (Zig/Zig-Zig/Zig-Zag)',
       title: '2. Splay Ağaçları: Önbellek Dostu Kendini Ayarlayan Ağaç (Zig, Zig-Zig, Zig-Zag)',
       summary:
         'Splay ağacı (Sleator & Tarjan, 1985), düğümlerinde hiç yükseklik veya denge faktörü (BF) saklamayan bir ikili arama ağacıdır. Temel fikri basittir: her arama, ekleme veya silme işleminde erişilen düğüm splay() rotasyonlarıyla doğrudan KÖKE taşınır! Tekil bir işlem en kötü O(n) sürebilir ancak ardışık m işlemin ortalama (amortize) maliyeti kesin olarak O(log n)’dir.',
@@ -294,6 +323,7 @@ export const topic08: TopicData = {
     },
     {
       id: 't08-c3',
+      focusLabel: 'B-Tree (Split)',
       title: '3. B-Ağaçları (B-Trees): Veritabanları Neden AVL Yerine B-Tree Kullanır?',
       summary:
         'AVL ve Splay ikili ağaçlardır (her düğüm en fazla 2 çocuk). 1 milyar kaydı bir AVL ağacında tutarsanız yükseklik ~30 olur — her düğüm diskte ayrı bir bloktaysa tek bir SQL sorgusu için 30 yavaş disk okuması (Disk I/O) gerekir! B-Ağacı (Balanced Multi-Way Search Tree) ise her düğümde yüzlerce anahtar ve çocuk tutarak (4KB/8KB disk sayfasına tam hizalanarak) yüksekliği 3–4 seviyeye indirir!',
@@ -386,6 +416,7 @@ export const topic08: TopicData = {
     },
     {
       id: 't08-c4',
+      focusLabel: 'BST vs AVL vs Splay vs B-Tree',
       title: '4. Büyük Karşılaştırma: BST vs AVL vs Splay vs B-Tree (Ne Zaman Hangisi?)',
       summary:
         'Sınavlarda ve sistem tasarımı mülakatlarında "Bu 4 ağaç arasındaki fark nedir, hangisini nerede kullanırsınız?" sorusu sıkça gelir. Aşağıdaki özet tablo tüm karar kriterlerini tek bakışta verir.',
@@ -399,6 +430,20 @@ export const topic08: TopicData = {
           ['Denge Mekanizması', 'Yok', 'LL / RR / LR / RL', 'Zig / Zig-Zig / Zig-Zag', 'Split (Bölme) & Merge'],
         ],
       },
+      sims: [
+        {
+          engine: 'tree',
+          defaultMode: 'bst',
+          defaultInput: '10, 20, 30, 40, 50, 60',
+          title: 'Canlı Karşılaştırma 1 — Sıralı Eklemede Standart BST (Sağa Yatık Zincir, O(n))',
+        },
+        {
+          engine: 'tree',
+          defaultMode: 'avl',
+          defaultInput: '10, 20, 30, 40, 50, 60',
+          title: 'Canlı Karşılaştırma 2 — Aynı Sıralı Veride AVL Ağacı (Otomatik Dengeli, O(log n))',
+        },
+      ],
       codeKey: 't08-karar-ozeti',
       codeTitle: 'DengeliAgacKararOzeti.java — AVL Minimum Düğüm (Fibonacci) Hesaplayıcı',
       code: `public class DengeliAgacKararOzeti {

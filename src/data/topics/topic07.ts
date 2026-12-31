@@ -12,6 +12,7 @@ export const topic07: TopicData = {
   concepts: [
     {
       id: 't07-c1',
+      focusLabel: 'Ağaç Mantığı & Türleri',
       title: '1. Ağaç Terminolojisi, Matematiksel Formüller ve 5 İkili Ağaç Türü',
       summary:
         'Bir ağaç döngü (cycle) içermeyen, tek bir kök (root) düğümden başlayıp dallanan bağlantılı hiyerarşik yapıdır. İkili ağaçta (Binary Tree) her düğümün en fazla 2 çocuğu (sol, sag) vardır. Sınavlarda ağaç türleri arasındaki farklar ve n + 1 null bağlantısı formülü doğrudan sorulur.',
@@ -45,6 +46,20 @@ export const topic07: TopicData = {
           ['Balanced Binary Tree (Dengeli)', 'Sol ve sağ alt ağaç yükseklikleri farkı |BF| ≤ 1', 'AVL (Konu 08): Yükseklik O(log n) garantilidir'],
         ],
       },
+      sims: [
+        {
+          engine: 'tree',
+          defaultMode: 'bst',
+          defaultInput: '50, 25, 75, 12, 37, 62, 87',
+          title: 'Canlı Görsel 1 — Mükemmel İkili Ağaç (Perfect Binary Tree: n = 7, h = 2, O(log n))',
+        },
+        {
+          engine: 'tree',
+          defaultMode: 'bst',
+          defaultInput: '10, 20, 30, 40, 50',
+          title: 'Canlı Görsel 2 — Sağa Yatık / Bozuk Ağaç (Skewed BST: h = n - 1, Arama O(n))',
+        },
+      ],
       codeKey: 't07-tree-metrics',
       codeTitle: 'AgacOlcumVeSiniflandirma.java — Yükseklik, Düğüm/Yaprak Sayısı ve Konum Bulma',
       code: `public class AgacOlcumVeSiniflandirma {
@@ -127,6 +142,7 @@ export const topic07: TopicData = {
     },
     {
       id: 't07-c2',
+      focusLabel: '4 Gezinme (Pre/In/Post/Level)',
       title: '2. 4 Ağaç Gezinmesi (Pre/In/Post/Level-Order) ve Gezinmeden BST Yeniden Kurma',
       summary:
         'Ağaçlar doğrusal olmadığı için düğümleri ziyaret etmenin 4 temel yolu vardır: 3 tanesi Derinlik Öncelikli (DFS — Preorder, Inorder, Postorder) ve 1 tanesi Genişlik Öncelikli (BFS — Level-Order, kuyruk kullanır). BST’de Inorder gezinme daima artan sıralı olduğu için, yalnızca Preorder (veya Postorder) dizisi verilmesi ağacı tekil olarak yeniden kurmaya yeter!',
@@ -261,6 +277,7 @@ export const topic07: TopicData = {
     },
     {
       id: 't07-c3',
+      focusLabel: 'BST Ekleme, Arama & 3 Durumlu Silme',
       title: '3. BST Arama, Ekleme, 3 Durumlu Silme (Hibbard Deletion) ve Sınav Metotları',
       summary:
         'BST’nin temel kuralı: her düğüm için sol alt ağaçtaki TÜM değerler kökten küçük, sağ alt ağaçtaki TÜM değerler kökten büyüktür. Ekleme ve arama dengeli ağaçta O(log n), yatık ağaçta en kötü O(n) sürer. En çok sorulan ve en kritik işlem ise 3 durumlu BST silmedir (Hibbard Deletion).',
@@ -283,6 +300,26 @@ export const topic07: TopicData = {
         },
         conclusion: 'Silme sonrası Inorder: 1, 3, 5, 9, 10 — BST sıralama özelliği eksiksiz korundu!',
       },
+      sims: [
+        {
+          engine: 'tree',
+          defaultMode: 'bst',
+          defaultInput: '50, 30, 70, 20, 40, 60, 80|del=20',
+          title: 'Durum 1 Simülasyonu — Yaprak Düğüm Silme (0 Çocuk: 20 Silinir)',
+        },
+        {
+          engine: 'tree',
+          defaultMode: 'bst',
+          defaultInput: '50, 30, 70, 20, 60, 80|del=30',
+          title: 'Durum 2 Simülasyonu — Tek Çocuklu Düğüm Silme (1 Çocuk: 30 Silinir, 20 Yukarı Çıkar)',
+        },
+        {
+          engine: 'tree',
+          defaultMode: 'bst',
+          defaultInput: '50, 30, 70, 20, 40, 60, 80, 65|del=50',
+          title: 'Durum 3 Simülasyonu — İki Çocuklu Kök Silme (50 Yerine Inorder Successor 60 Geçer)',
+        },
+      ],
       codeKey: 't07-bst-core',
       codeTitle: 'BSTSilmeVeSinavMetotlari.java — 3 Durumlu Silme, yaprakSil, enKucukAtasi, maksimumSil, bstMi',
       code: `public class BSTSilmeVeSinavMetotlari {
@@ -413,6 +450,7 @@ export const topic07: TopicData = {
     },
     {
       id: 't07-c4',
+      focusLabel: 'İfade Ağaçları (Expression Trees)',
       title: '4. İfade Ağaçları (Expression Trees) — Postfix’ten Ağaç Kurma ve Değerlendirme',
       summary:
         'İfade Ağacı (Expression Tree), aritmetik ifadeleri ikili ağaç olarak temsil eder: tüm yaprak düğümler operand (sayı/değişken), tüm iç düğümler ise operatör (+, -, *, /) olur. Bu ağaç üzerinde Inorder gezinme Infix, Preorder gezinme Prefix, Postorder gezinme ise Postfix ifadeyi verir!',
@@ -434,6 +472,20 @@ export const topic07: TopicData = {
         },
         conclusion: 'İfade ağacında parantez düğümü hiç bulunmaz; işlem önceliği doğrudan ağacın derinliğiyle (yapraklara yakın olan önce hesaplanır) belirlenir.',
       },
+      sims: [
+        {
+          engine: 'stack-expr',
+          defaultMode: 'infix-postfix',
+          defaultInput: '(3+4)*2/7',
+          title: 'Canlı Görsel 1 — ((3+4)*2)/7 İfadesinin Postorder (Postfix) Karşılığı: 3 4 + 2 * 7 /',
+        },
+        {
+          engine: 'stack-expr',
+          defaultMode: 'postfix-eval',
+          defaultInput: '3 4 + 2 * 7 /',
+          title: 'Canlı Görsel 2 — İfade Ağacı Postorder Değerlendirmesi: 3 4 + 2 * 7 / = 2',
+        },
+      ],
       codeKey: 't07-expression-tree',
       codeTitle: 'IfadeAgaci.java — Postfix’ten İfade Ağacı Kurma (İlkel Node[] Yığıt) ve Postorder Hesaplama',
       code: `public class IfadeAgaci {
