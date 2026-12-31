@@ -3,6 +3,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Code2,
+  FileQuestion,
   Menu,
   Search,
   Shuffle,
@@ -12,6 +13,7 @@ import {
 import { TOPICS } from './data/topics';
 import { TopicView } from './components/TopicView';
 import { CodeLibraryView } from './components/CodeLibraryView';
+import { ExamLibraryView } from './components/ExamLibraryView';
 import { RandomExamModal } from './components/RandomExamModal';
 import { StarredQuestionsModal } from './components/StarredQuestionsModal';
 import { collectAllCodes } from './utils/codeLibrary';
@@ -34,6 +36,9 @@ function getInitialTopicId(): string {
     if (hash === 'codes') {
       return 'codes';
     }
+    if (hash === 'exams') {
+      return 'exams';
+    }
     if (hash && TOPICS.some((t) => t.id === hash)) {
       return hash;
     }
@@ -52,6 +57,9 @@ export const App: React.FC = () => {
   const [starredModalOpen, setStarredModalOpen] = useState<boolean>(false);
   const [starredIds, setStarredIds] = useState<string[]>(() =>
     safeGetJson<string[]>('starred_ids', [])
+  );
+  const [solvedExamIds, setSolvedExamIds] = useState<string[]>(() =>
+    safeGetJson<string[]>('solved_exam_ids', [])
   );
 
   const allExamEntries = useMemo(() => collectAllExamEntries(TOPICS), []);
@@ -94,12 +102,22 @@ export const App: React.FC = () => {
     [activeTopicId]
   );
   const isCodeLibrary = activeTopicId === 'codes';
+  const isExamLibrary = activeTopicId === 'exams';
   const totalCodeCount = useMemo(() => collectAllCodes(TOPICS).length, []);
+  const totalExamCount = allExamIds.length;
 
   const toggleStar = (id: string) => {
     setStarredIds((prev) => {
       const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
       safeSetJson('starred_ids', next);
+      return next;
+    });
+  };
+
+  const toggleSolvedExam = (id: string) => {
+    setSolvedExamIds((prev) => {
+      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
+      safeSetJson('solved_exam_ids', next);
       return next;
     });
   };
@@ -139,7 +157,7 @@ export const App: React.FC = () => {
             setActiveTopicId('codes');
             setMobileMenuOpen(false);
           }}
-          className={`w-full flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs transition cursor-pointer mb-2 ${
+          className={`w-full flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs transition cursor-pointer mb-1.5 ${
             isCodeLibrary
               ? 'bg-emerald-600/20 border border-emerald-500/40 text-emerald-200 font-semibold'
               : 'border border-slate-800 bg-slate-900/70 text-emerald-300 hover:bg-slate-900'
@@ -154,8 +172,29 @@ export const App: React.FC = () => {
           </span>
         </button>
 
+        <button
+          type="button"
+          onClick={() => {
+            setActiveTopicId('exams');
+            setMobileMenuOpen(false);
+          }}
+          className={`w-full flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs transition cursor-pointer mb-2 ${
+            isExamLibrary
+              ? 'bg-sky-600/20 border border-sky-500/40 text-sky-200 font-semibold'
+              : 'border border-slate-800 bg-slate-900/70 text-sky-300 hover:bg-slate-900'
+          }`}
+        >
+          <div className="flex items-center gap-2 min-w-0">
+            <FileQuestion className="h-3.5 w-3.5 text-sky-400 shrink-0" />
+            <span className="truncate">Çıkmışlar Kütüphanesi</span>
+          </div>
+          <span className="rounded-full bg-sky-500/20 px-1.5 py-0.5 text-[10px] font-mono text-sky-300 shrink-0">
+            {solvedExamIds.length}/{totalExamCount}
+          </span>
+        </button>
+
         {filteredSidebarTopics.map((t) => {
-          const isActive = !isCodeLibrary && t.id === activeTopic.id;
+          const isActive = !isCodeLibrary && !isExamLibrary && t.id === activeTopic.id;
           const tTheme = getTopicTheme(t.id);
           return (
             <button
@@ -196,8 +235,8 @@ export const App: React.FC = () => {
   );
 
   const activeCssVars = useMemo(
-    () => getTopicCssVars(isCodeLibrary ? 'codes' : activeTopic.id),
-    [isCodeLibrary, activeTopic.id]
+    () => getTopicCssVars(isCodeLibrary ? 'codes' : isExamLibrary ? 'exams' : activeTopic.id),
+    [isCodeLibrary, isExamLibrary, activeTopic.id]
   );
 
   return (
@@ -303,6 +342,17 @@ export const App: React.FC = () => {
             <CodeLibraryView
               topics={TOPICS}
               globalSearch={searchQuery}
+              onSelectTopic={(id) => setActiveTopicId(id)}
+            />
+          ) : isExamLibrary ? (
+            <ExamLibraryView
+              topics={TOPICS}
+              globalSearch={searchQuery}
+              globalYearFilter={yearFilter}
+              starredIds={starredIds}
+              onToggleStar={toggleStar}
+              solvedExamIds={solvedExamIds}
+              onToggleSolved={toggleSolvedExam}
               onSelectTopic={(id) => setActiveTopicId(id)}
             />
           ) : (

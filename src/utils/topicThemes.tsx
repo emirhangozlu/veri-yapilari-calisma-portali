@@ -26,6 +26,18 @@ const THEME_MAP: Record<string, TopicTheme> = {
     cardBg: 'rgba(7, 24, 20, 0.78)',
     dotColor: 'rgba(16, 185, 129, 0.12)',
   },
+  exams: {
+    id: 'exams',
+    accent: '#38bdf8',
+    accent2: '#f59e0b',
+    soft: 'rgba(56, 189, 248, 0.16)',
+    glow: 'rgba(245, 158, 11, 0.26)',
+    border: 'rgba(56, 189, 248, 0.42)',
+    pageBg: '#040814',
+    sidebarBg: '#060c1c',
+    cardBg: 'rgba(12, 20, 38, 0.80)',
+    dotColor: 'rgba(56, 189, 248, 0.12)',
+  },
   '01-asymptotic-arrays': {
     id: '01-asymptotic-arrays',
     accent: '#38bdf8',
@@ -305,6 +317,18 @@ export const TopicMotif: React.FC<{ topicId: string }> = ({ topicId }) => {
           <rect x="74" y="44" width="18" height="50" rx="3" stroke="var(--accent-2)" strokeWidth="2.4" />
           <rect x="100" y="30" width="18" height="64" rx="3" stroke="var(--accent)" strokeWidth="2.4" />
           <rect x="126" y="16" width="18" height="78" rx="3" stroke="var(--accent-2)" strokeWidth="2.4" />
+        </svg>
+      );
+    case 'exams':
+      return (
+        <svg viewBox="0 0 180 110" className={common} fill="none">
+          <circle cx="96" cy="55" r="34" stroke="var(--accent)" strokeWidth="2.4" strokeDasharray="72 142" />
+          <circle cx="96" cy="55" r="34" stroke="var(--accent-2)" strokeWidth="2.4" strokeDasharray="52 162" strokeDashoffset="-78" />
+          <circle cx="96" cy="55" r="18" stroke="var(--accent)" strokeWidth="1.6" strokeDasharray="4 4" />
+          <rect x="20" y="24" width="32" height="62" rx="5" stroke="var(--accent)" strokeWidth="2" />
+          <line x1="27" y1="38" x2="45" y2="38" stroke="var(--accent-2)" strokeWidth="2" strokeLinecap="round" />
+          <line x1="27" y1="50" x2="45" y2="50" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" />
+          <line x1="27" y1="62" x2="41" y2="62" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" />
         </svg>
       );
     case '11-graphs':
